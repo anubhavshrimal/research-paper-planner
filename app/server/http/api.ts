@@ -108,7 +108,7 @@ export function createApi({ store, room, agents, settings }: ApiDeps) {
       folder: store.dir(id),
       threads: threads.list(id),
       approvals: approvals.of(id),
-      isPolicyAsked: policy.isAsked(id),
+      policyAsked: policy.asked(id),
     };
   }
 
@@ -343,8 +343,12 @@ export function createApi({ store, room, agents, settings }: ApiDeps) {
         return send(res, {});
       }
       case "POST policy": {
-        const { venue, isConfirmed } = await parse(req, { venue: z.string(), isConfirmed: z.boolean() });
-        policy.answer(id, venue, isConfirmed);
+        const { asked, venue, isConfirmed } = await parse(req, {
+          asked: z.string(),
+          venue: z.string(),
+          isConfirmed: z.boolean(),
+        });
+        policy.answer(id, asked, venue, isConfirmed);
         return send(res, {});
       }
       case "DELETE decisions":

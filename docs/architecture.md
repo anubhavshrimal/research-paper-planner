@@ -29,7 +29,7 @@ The app is a web server for one person, on their own computer. It keeps papers a
 7. When the agent asks for permission, the request waits in `approvals.ts` until the author answers, the author stops the reply, or the agent ends.
 8. The reply is saved, and the next message in the queue starts.
 
-Before step 5, an agent that may edit the paper waits in `policy.ts` until the author has confirmed that they reviewed the AI guidelines of the venue. The wait is in the server, so it also covers a writer that the moderator starts. A PDF build waits in the same way. `project.json` keeps one confirmation for each venue.
+Before step 5, an agent that may edit the paper waits in `policy.ts` until the author has confirmed that they reviewed the AI guidelines of the venue. The wait is in the server, so it also covers a writer that the moderator starts. A PDF build waits in the same way. The explorer, and the citation expert who adds a reference, do not wait, because they do not write the text of the paper. `project.json` keeps one confirmation for each venue.
 
 When the moderator asks a teammate, the teammate's reply is a turn of its own in its own chat. Stopping the moderator stops it too, unless it was background work.
 

@@ -389,7 +389,8 @@ export interface ProjectState {
   threads: ThreadInfo[];
   approvals: Approval[];
   /** Something waits until the author has reviewed the AI guidelines of the venue. */
-  isPolicyAsked: boolean;
+  /** The id of the open question about the AI guidelines. */
+  policyAsked?: string;
 }
 
 export type RoomEvent =

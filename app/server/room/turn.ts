@@ -123,10 +123,11 @@ async function askTeammate(
 async function buildPdf({ builds, approvals, policy }: TurnTools, live: LiveChat, access: Access, signal: AbortSignal) {
   const engine = await findEngine();
   if (!engine) throw new UserError(NO_LATEX);
-  if (!(await policy.confirm(live.projectId, signal))) throw new UserError(NOT_CONFIRMED);
   const request = { title: "Build the PDF", detail: NATIVE_BUILD, always: "PDF builds" };
   if (engine.id !== "docker" && access !== "full" && !(await approvals.ask(live, request, signal)))
     throw new UserError("The author did not allow this build.");
+  // Last, because the venue can change while the author decides.
+  if (!(await policy.confirm(live.projectId, signal))) throw new UserError(NOT_CONFIRMED);
   return builds.startNext(live.projectId, { engine, signal });
 }
 
@@ -203,8 +204,7 @@ export async function runTurn(tools: TurnTools, live: LiveChat, text: string, op
     transcript.addCard(extra);
     chats.projectChanged(projectId);
   };
-  const base: Omit<Turn, "cwd" | "prompt" | "resume"> = {
-    system: systemPrompt(role, chats.settings(), project),
+  const base: Omit<Turn, "system" | "cwd" | "prompt" | "resume"> = {
     model: role.model,
     effort: role.effort,
     access,
@@ -260,6 +260,8 @@ export async function runTurn(tools: TurnTools, live: LiveChat, text: string, op
         throw abort.signal.aborted ? new StoppedError() : new UserError(NOT_CONFIRMED);
       base.onActivity("");
     }
+    // The venue can change while the question waits.
+    const system = systemPrompt(role, chats.settings(), project);
     Object.assign(record, takeSnapshot(tools.history, projectId));
     writeGuides(store, project, chats.settings());
     const cwd = role.kind === "reviewer" ? reviewFolder(chats, live, Boolean(options.fresh)) : store.dir(projectId);
@@ -269,14 +271,14 @@ export async function runTurn(tools: TurnTools, live: LiveChat, text: string, op
       const resume = last?.session
         ? { session: last.session, branch: Boolean(last.shared), cursor: last.cursor }
         : undefined;
-      await harness.run({ ...base, cwd, prompt: buildPrompt(parts, last, missed), resume });
+      await harness.run({ ...base, system, cwd, prompt: buildPrompt(parts, last, missed), resume });
     } catch (error) {
       const canRestart =
         error instanceof HarnessError && error.lostSession && last && !transcript.reply && !abort.signal.aborted;
       if (!canRestart) throw error;
       delete record.session;
       seen = project.log.at(-1)?.seq ?? 0;
-      await harness.run({ ...base, cwd, prompt: buildPrompt(parts, undefined, earlier) });
+      await harness.run({ ...base, system, cwd, prompt: buildPrompt(parts, undefined, earlier) });
     }
     if (abort.signal.aborted) throw new StoppedError();
     record.seen = seen;

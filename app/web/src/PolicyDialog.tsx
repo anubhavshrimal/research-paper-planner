@@ -4,17 +4,19 @@ import { Dialog } from "./ui/Dialog.tsx";
 
 export function PolicyDialog() {
   const { state } = useApp();
-  if (!state.isPolicyAsked) return null;
-  return <Policy key={state.project.venue} venue={state.project.venue} />;
+  if (!state.policyAsked) return null;
+  return (
+    <Policy key={`${state.policyAsked} ${state.project.venue}`} asked={state.policyAsked} venue={state.project.venue} />
+  );
 }
 
-function Policy({ venue }: { venue: string }) {
+function Policy({ asked, venue }: { asked: string; venue: string }) {
   const { act } = useApp();
   const [isReviewed, setReviewed] = useState(false);
   const box = useRef<HTMLInputElement>(null);
   // Enter or a click meant for the page behind must not answer this.
   useEffect(() => box.current?.focus(), []);
-  const answer = (isConfirmed: boolean) => void act("POST", "policy", { venue, isConfirmed });
+  const answer = (isConfirmed: boolean) => void act("POST", "policy", { asked, venue, isConfirmed });
   return (
     <Dialog title="Review the AI guidelines first" onClose={() => answer(false)}>
       <p>
