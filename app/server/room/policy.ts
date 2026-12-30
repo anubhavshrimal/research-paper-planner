@@ -4,11 +4,11 @@ import { UserError } from "../errors.ts";
 import type { Store } from "../paper/store.ts";
 
 export const NOT_CONFIRMED =
-  "This did not start, because you have not confirmed the venue's AI policy. Read it, and try again.";
+  "This did not start, because you have not confirmed that you reviewed the AI guidelines. Review them, and try again.";
 
 type Answer = (isConfirmed: boolean) => void;
 
-/** Before agents write a paper or the app builds it, the author confirms the AI policy of its venue. */
+/** Before agents write a paper or the app builds it, the author confirms that they reviewed the AI guidelines. */
 export class Policy {
   private readonly store: Store;
   private readonly changed: (projectId: string) => void;
@@ -53,7 +53,7 @@ export class Policy {
   answer(projectId: string, venue: string, isConfirmed: boolean) {
     const project = this.store.get(projectId);
     if (isConfirmed && venue !== project.venue)
-      throw new UserError(`The venue is ${venueName(project.venue)} now. Read its AI policy first.`);
+      throw new UserError(`The venue is ${venueName(project.venue)} now. Review its AI guidelines first.`);
     if (isConfirmed) {
       project.aiPolicy = { ...project.aiPolicy, [venue]: now() };
       this.store.save(project);

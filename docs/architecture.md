@@ -8,7 +8,7 @@ The app is a web server for one person, on their own computer. It keeps papers a
 |---|---|---|
 | `app/server/main.ts` | Starts the server, stops a second copy for the same folder, and prints the link | |
 | `app/server/http/` | Access checks, the web API, file serving, and the tools endpoint for agents | `app.ts`, `guard.ts`, `api.ts`, `files.ts`, `mcp.ts` |
-| `app/server/room/` | Conversations | `room.ts` (post, queue, stop), `turn.ts` (one reply), `threads.ts` (fork, settle), `rewind.ts`, `approvals.ts`, `policy.ts` (the venue's AI policy), `chats.ts` (what is open now) |
+| `app/server/room/` | Conversations | `room.ts` (post, queue, stop), `turn.ts` (one reply), `threads.ts` (fork, settle), `rewind.ts`, `approvals.ts`, `policy.ts` (asks the author to review the AI guidelines), `chats.ts` (what is open now) |
 | `app/server/team/` | Roles, tasks and tools | `team.ts`, `tasks.ts`, `tools.ts` |
 | `app/server/harness/` | Agent programs | `claude.ts`, `codex.ts`, `acp.ts` (any agent that speaks the Agent Client Protocol, ACP), `kiro.ts` and `antigravity.ts` (what differs for these two), `agents.ts` (what is installed), `process.ts`, `types.ts` |
 | `app/server/paper/` | Papers on disk | `store.ts`, `history.ts`, `copy.ts` (for reviewers), `guides.ts`, `story.ts`, `checks.ts`, `literature.ts`, `builds.ts` (one PDF build at a time for each paper), `latex.ts` (finds the LaTeX program, sets its flags and reads its errors) |
@@ -29,7 +29,7 @@ The app is a web server for one person, on their own computer. It keeps papers a
 7. When the agent asks for permission, the request waits in `approvals.ts` until the author answers, the author stops the reply, or the agent ends.
 8. The reply is saved, and the next message in the queue starts.
 
-Before step 5, an agent that may edit the paper waits in `policy.ts` until the author has confirmed the AI policy of the venue. The wait is in the server, so it also covers a writer that the moderator starts. A PDF build waits in the same way. `project.json` keeps one confirmation for each venue. The links are in `shared/venues.js`.
+Before step 5, an agent that may edit the paper waits in `policy.ts` until the author has confirmed that they reviewed the AI guidelines of the venue. The wait is in the server, so it also covers a writer that the moderator starts. A PDF build waits in the same way. `project.json` keeps one confirmation for each venue.
 
 When the moderator asks a teammate, the teammate's reply is a turn of its own in its own chat. Stopping the moderator stops it too, unless it was background work.
 
@@ -46,7 +46,7 @@ Everything is in `~/.research-paper-planner`, or in `RPP_HOME`.
 | `access-key` | The key in the link. Only the author's account can read it. |
 | `running.pid` | The process that uses this folder |
 | `settings.json` | The team, rules for every paper and for each venue, and favourite models |
-| `projects/<paper>/project.json` | Title, venue, confirmed AI policies, answers, suggestions, decisions, rules for this paper, and a log of changes |
+| `projects/<paper>/project.json` | Title, venue, confirmed AI guidelines, answers, suggestions, decisions, rules for this paper, and a log of changes |
 | `projects/<paper>/STORY.md`, `guides/` | Written by the app for the agents |
 | `projects/<paper>/library/`, `notes/`, `paper/` | The author's and the agents' files |
 | `projects/<paper>/build/` | The last good PDF, and the result and the log of the last build |

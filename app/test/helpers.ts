@@ -21,7 +21,7 @@ export function tempHome() {
   return folder;
 }
 
-/** Papers whose author has confirmed every AI policy, so that a test does not have to. */
+/** Papers whose author has confirmed the AI guidelines of every venue, so that a test does not have to. */
 export class ConfirmedStore extends Store {
   private confirm(project: Project) {
     project.aiPolicy = Object.fromEntries(Object.keys(VENUES).map((venue) => [venue, "2026-01-01"]));

@@ -255,7 +255,7 @@ export async function runTurn(tools: TurnTools, live: LiveChat, text: string, op
   try {
     const harness = harnessFor(role, tools.harnesses);
     if (canWritePaper(role) && !tools.policy.isConfirmed(projectId)) {
-      base.onActivity("Waiting until you confirm the AI policy");
+      base.onActivity("Waiting until you confirm the AI guidelines");
       if (!(await tools.policy.confirm(projectId, abort.signal)))
         throw abort.signal.aborted ? new StoppedError() : new UserError(NOT_CONFIRMED);
       base.onActivity("");

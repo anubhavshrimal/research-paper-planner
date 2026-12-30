@@ -20,7 +20,7 @@ function setup(t: TestContext) {
   return { app, store, room, claude, id, thread, send, messages };
 }
 
-test("the writer starts once the author has confirmed the venue's AI policy, and then never asks again", async (t) => {
+test("the writer starts once the author has confirmed the AI guidelines, and then never asks again", async (t) => {
   const { room, claude, id, send } = setup(t);
   const first = send("writer");
   await settle();
@@ -34,7 +34,7 @@ test("the writer starts once the author has confirmed the venue's AI policy, and
 
 test("without the confirmation the writer does not start, and the message stays in the chat", async (t) => {
   const { room, claude, id, send, messages } = setup(t);
-  const refused = assert.rejects(send("writer"), /not confirmed the venue's AI policy/);
+  const refused = assert.rejects(send("writer"), /not confirmed that you reviewed the AI guidelines/);
   await settle();
   room.policy.answer(id, "neurips", false);
   await refused;

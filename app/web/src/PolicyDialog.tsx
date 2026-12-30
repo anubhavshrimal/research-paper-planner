@@ -1,49 +1,36 @@
 import { useEffect, useRef, useState } from "react";
-import { VENUES } from "../../questionnaire.ts";
 import { useApp } from "./context.ts";
 import { Dialog } from "./ui/Dialog.tsx";
 
 export function PolicyDialog() {
   const { state } = useApp();
   if (!state.isPolicyAsked) return null;
-  return <Policy key={state.project.venue} venueId={state.project.venue} />;
+  return <Policy key={state.project.venue} venue={state.project.venue} />;
 }
 
-function Policy({ venueId }: { venueId: string }) {
+function Policy({ venue }: { venue: string }) {
   const { act } = useApp();
-  const [isRead, setRead] = useState(false);
+  const [isReviewed, setReviewed] = useState(false);
   const box = useRef<HTMLInputElement>(null);
   // Enter or a click meant for the page behind must not answer this.
   useEffect(() => box.current?.focus(), []);
-  const venue = VENUES[venueId];
-  const isPreprint = venueId === "arxiv";
-  const name = isPreprint ? "arXiv" : (venue?.name ?? venueId);
-  const answer = (isConfirmed: boolean) => void act("POST", "policy", { venue: venueId, isConfirmed });
+  const answer = (isConfirmed: boolean) => void act("POST", "policy", { venue, isConfirmed });
   return (
-    <Dialog title={`Check the AI policy of ${name}`} onClose={() => answer(false)}>
+    <Dialog title="Review the AI guidelines first" onClose={() => answer(false)}>
       <p>
-        AI is about to write or build your paper. Not every venue accepts a paper that AI wrote, and many ask you to say
-        how you used it.
+        AI is about to write or build your paper. Conferences and journals have their own rules for generative AI. Some
+        limit what it may write, and many ask you to disclose it.
       </p>
-      {venue && (
-        <p>
-          <a href={venue.aiPolicy.url} target="_blank" rel="noreferrer">
-            {venue.aiPolicy.name}
-          </a>
-        </p>
-      )}
-      <p className="muted small">
-        {isPreprint
-          ? "If you will also submit to a conference or journal, read its policy too."
-          : "Policies change. If this one is not for the year you submit, find the one that is."}{" "}
-        You are responsible for everything in the paper, also for what AI wrote.
+      <p>
+        As the owner of this paper, review the current guidelines of the place where you will submit it. You are
+        responsible for everything in the paper, including what AI writes.
       </p>
       <label className="agree">
-        <input ref={box} type="checkbox" checked={isRead} onChange={(e) => setRead(e.target.checked)} />
-        <span>I have read the AI policy that applies to this paper, and I will follow it.</span>
+        <input ref={box} type="checkbox" checked={isReviewed} onChange={(e) => setReviewed(e.target.checked)} />
+        <span>I have reviewed the guidelines on generative AI, and I will follow them.</span>
       </label>
       <div className="actions">
-        <button className="button primary" disabled={!isRead} onClick={() => answer(true)}>
+        <button className="button primary" disabled={!isReviewed} onClick={() => answer(true)}>
           Continue
         </button>
         <button className="button" onClick={() => answer(false)}>
