@@ -68,6 +68,38 @@ test("two messages being sent both come back after a reload if the app never got
   await release();
 });
 
+test("opening a second tab does not cancel a message being sent", async ({ planner, page, context }) => {
+  await planner.openPaper();
+  const { held, release } = await hold(page, "**/messages/**", "POST");
+  await planner.say("precious");
+  await expect.poll(() => held.length).toBe(1);
+  const other = await context.newPage();
+  const asked: string[] = [];
+  other.on("request", (request) => asked.push(request.url()));
+  await other.goto(page.url());
+  await expect(other.getByRole("textbox", { name: "Message Moderator" })).toHaveValue("");
+  expect(asked.filter((url) => url.includes("submissions"))).toEqual([]);
+  await release();
+  await expect(page.getByText("ok", { exact: true })).toBeVisible();
+  await expect(other.locator(".bubble.mine")).toHaveText(/precious/);
+  await expect(planner.box("Moderator")).toHaveValue("");
+});
+
+test("an open tab gets back the message that a closed tab was sending", async ({ planner, page, context }) => {
+  await planner.openPaper();
+  const other = await context.newPage();
+  await other.goto(page.url());
+  await other.route("**/messages/**", (route) => route.abort());
+  const { held } = await hold(other, "**/submissions", "POST");
+  const box = other.getByRole("textbox", { name: "Message Moderator" });
+  await box.fill("precious");
+  await box.press("Enter");
+  await expect.poll(() => held.length).toBe(1);
+  await expect(planner.box("Moderator")).toHaveValue("");
+  await other.close();
+  await expect(planner.box("Moderator")).toHaveValue("precious");
+});
+
 test("a rule typed on the Guides page is kept until it is saved", async ({ planner, page }) => {
   await planner.openPaper();
   await planner.goto("guides");

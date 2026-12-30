@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import type { EditStep } from "../../model.ts";
 import { numberOf } from "../../questionnaire.ts";
 import { call } from "./api.ts";
+import { PAGE, whenClosed } from "./pages.ts";
 import { forget, remember, remembered, storedKeys } from "./storage.ts";
 
 const SAVE_DELAY = 700;
@@ -23,11 +24,7 @@ export interface Edit extends Typed {
   other?: string;
 }
 
-// Each open page keeps its own unsaved answers and holds a lock while it lives.
-// When it closes or reloads, the lock is free, and another page takes the answers over.
-const PAGE = crypto.randomUUID();
-const lockOf = (page: string) => `rpp-page-${page}`;
-void navigator.locks.request(lockOf(PAGE), () => new Promise(() => {}));
+// Each open page keeps its own unsaved answers. When it closes or reloads, another page takes them over.
 const BEFORE_RELOAD = replacePage();
 
 function replacePage() {
@@ -138,9 +135,7 @@ function waitFor(name: string) {
     closedPages.add(page);
     takeOver();
   };
-  void navigator.locks
-    .request(lockOf(page), () => {})
-    .then(() => setTimeout(take, page === BEFORE_RELOAD ? 0 : RELOAD_TIME));
+  void whenClosed(page).then(() => setTimeout(take, page === BEFORE_RELOAD ? 0 : RELOAD_TIME));
 }
 
 /** Saves what is still unsaved in this paper, also from pages that closed before they could. */
