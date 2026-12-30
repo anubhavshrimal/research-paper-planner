@@ -440,3 +440,24 @@ test("what returns to the box keeps its order, and undo leaves no blank line", a
   tab.drafts.afterUndo(MAIN);
   assert.equal(tab.box().text, "next");
 });
+
+test("a tab that cannot reach the app leaves what another tab just wrote", async () => {
+  const w = new World();
+  const sender = w.tab(0);
+  const [first, second] = [new Tab(w), new Tab(w)];
+  sender.drafts.change(BOX, { text: "sent" });
+  void sender.drafts.send(BOX, { text: "sent" }, () => new Promise(() => {}));
+  await settle();
+  sender.close();
+  await settle();
+  const [asked, failed] = [first, second].map((tab) => w.requests.find((r) => r.tab === tab)!);
+  asked!.answer(asked!.arrive());
+  await Promise.resolve()
+    .then(() => {})
+    .then(() => {})
+    .then(() => {});
+  first.drafts.change(BOX, (now) => ({ text: `${now.text} and more` }));
+  failed!.answer(undefined);
+  await settle();
+  for (const tab of [first, second]) assert.equal(tab.box().text, "sent and more");
+});

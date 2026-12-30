@@ -225,6 +225,7 @@ export class Drafts {
       for (const { key, id } of moves.toReversed()) this.settle(key, id, received.includes(id));
       return received;
     }
+    this.kept.refresh();
     for (const { key, id } of moves) {
       this.awaited.delete(id);
       this.change(key, ({ sending = {} }) => {
