@@ -1,0 +1,45 @@
+{
+  "name": "research-paper-planner",
+  "version": "0.1.0",
+  "description": "Plan and write a research paper with the AI agents you already use, on your computer.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "npm run build --silent && node server/main.ts",
+    "build": "vite build --logLevel warn",
+    "dev": "vite build --watch",
+    "lint": "cd .. && app/node_modules/.bin/biome check .",
+    "format": "cd .. && app/node_modules/.bin/biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-timeout=600000 --test-force-exit test/unit/*.test.ts",
+    "test:ui": "npm run build --silent && playwright test",
+    "film": "npm run build --silent && node test/film/render.mjs",
+    "drive": "npm run build --silent && node test/drive.ts",
+    "test:live": "node test/live/agents.ts",
+    "test:live:pdf": "node test/live/pdf.ts",
+    "check": "node test/check.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.358",
+    "dompurify": "3.5.2",
+    "marked": "18.4.4",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
