@@ -1,0 +1,40 @@
+{
+ "roleId": "advisor-1",
+ "turns": [
+  {
+   "id": "e1a",
+   "at": "2026-12-02T17:10:20.000Z",
+   "endedAt": "2026-12-02T17:11:00.000Z",
+   "harness": "claude",
+   "cwd": "",
+   "seen": 1,
+   "askedBy": "e1",
+   "shared": true
+  }
+ ],
+ "messages": [
+  {
+   "id": "e00000000009",
+   "from": "moderator",
+   "text": "What does the architecture change? Is 'attention alone' a fair description?",
+   "at": "2026-12-02T17:10:20.000Z",
+   "status": "done",
+   "turn": "e1a",
+   "via": {
+    "harness": "claude",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000010",
+   "from": "advisor-1",
+   "text": "It removes the recurrent path between positions. In the encoder one word can draw information directly from another in the same layer. (§4, Table 1)",
+   "at": "2026-12-02T17:11:00.000Z",
+   "status": "done",
+   "turn": "e1a"
+  }
+ ],
+ "queue": [],
+ "news": [],
+ "inherited": 2
+}

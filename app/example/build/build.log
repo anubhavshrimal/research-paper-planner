@@ -1,0 +1,226 @@
+Rc files read (in order):
+  NONE
+Latexmk: This is Latexmk, John Collins, 25 November 2026. Version 4.90.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Category 'other':
+  Rerun of 'pdflatex' forced or previously required:
+    Reason or flag: 'Initial setup'
+
+------------
+Run number 1 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -no-shell-escape -interaction=nonstopmode -file-line-error -recorder  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(texlive/texmf-dist/tex/latex/base/size11.clo)) (texlive/texmf-dist/tex/latex/geometry/geometry.sty (texlive/texmf-dist/tex/latex/graphics/keyval.sty) (texlive/texmf-dist/tex/generic/iftex/ifvtex.sty (texlive/texmf-dist/tex/generic/iftex/iftex.sty))) (texlive/texmf-dist/tex/latex/base/fontenc.sty) (texlive/texmf-dist/tex/latex/lm/lmodern.sty) (texlive/texmf-dist/tex/latex/booktabs/booktabs.sty) (texlive/texmf-dist/tex/latex/graphics/graphicx.sty (texlive/texmf-dist/tex/latex/graphics/graphics.sty (texlive/texmf-dist/tex/latex/graphics/trig.sty) (texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (texlive/texmf-dist/tex/latex/graphics-def/pdftex.def))) (texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (texlive/texmf-dist/tex/latex/microtype/microtype.cfg)) (texlive/texmf-dist/tex/latex/xcolor/xcolor.sty (texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg) (texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (texlive/texmf-dist/tex/latex/natbib/natbib.sty) (texlive/texmf-dist/tex/latex/hyperref/hyperref.sty (texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty (texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(texlive/texmf-dist/tex/latex/hycolor/hycolor.sty) (texlive/texmf-dist/tex/latex/nameref/nameref.sty (texlive/texmf-dist/tex/latex/refcount/refcount.sty) (texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (texlive/texmf-dist/tex/generic/stringenc/stringenc.sty) (texlive/texmf-dist/tex/latex/hyperref/pd1enc.def) (texlive/texmf-dist/tex/generic/intcalc/intcalc.sty) (texlive/texmf-dist/tex/latex/hyperref/puenc.def) (texlive/texmf-dist/tex/latex/url/url.sty) (texlive/texmf-dist/tex/generic/bitset/bitset.sty (texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (texlive/texmf-dist/tex/latex/hyperref/hpdftex.def (texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (texlive/texmf-dist/tex/latex/lm/t1lmr.fd) (texlive/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+
+Package epstopdf Warning: Shell escape feature is not enabled.
+
+(texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (texlive/texmf-dist/tex/latex/lm/t1lmss.fd)
+
+Package natbib Warning: Citation `vaswani2017attention' on page 1 undefined on input line 25.
+
+(./sections/introduction.tex) (./sections/related_work.tex
+
+Package natbib Warning: Citation `bahdanau2014align' on page 1 undefined on input line 2.
+
+
+Package natbib Warning: Citation `gehring2017conv' on page 1 undefined on input line 4.
+
+) (./sections/method.tex) [1{texlive/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{texlive/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] (./sections/experiments.tex (texlive/texmf-dist/tex/latex/lm/ot1lmr.fd) (texlive/texmf-dist/tex/latex/lm/omllmm.fd) (texlive/texmf-dist/tex/latex/lm/omslmsy.fd) (texlive/texmf-dist/tex/latex/lm/omxlmex.fd)
+
+LaTeX Warning: Reference `tab:results' on page 2 undefined on input line 5.
+
+
+LaTeX Warning: Reference `fig:cost' on page 2 undefined on input line 5.
+
+(./tables/results.tex)) (./sections/discussion.tex)
+No file main.bbl.
+
+Package natbib Warning: There were undefined citations.
+
+[2{texlive/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc} <./figures/translation-cost.png>] (./main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )<texlive/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmr10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmr17.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmr8.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmri12.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmsy10.pfb>
+Output written on main.pdf (2 pages, 207669 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: Missing bbl file 'main.bbl' in following:
+ No file main.bbl.
+Latexmk: References changed.
+Latexmk: References changed.
+Latexmk: Log file says output to 'main.pdf'
+  ===Source file 'main.bbl' for 'pdflatex'
+Latexmk: Creating rule bibtex main
+Latexmk: Using bibtex to make bibliography file(s).
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex main'...
+Rule 'bibtex main':  Reasons for rerun
+Category 'other':
+  Rerun of 'bibtex main' forced or previously required:
+    Reason or flag: 'Initial set up of rule'
+
+------------
+Run number 1 of rule 'bibtex main'
+------------
+------------
+Running 'bibtex  "main.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: main.aux
+The style file: plainnat.bst
+Database file #1: references.bib
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  main.aux
+  main.bbl
+  main.out
+
+------------
+Run number 2 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -no-shell-escape -interaction=nonstopmode -file-line-error -recorder  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(texlive/texmf-dist/tex/latex/base/size11.clo)) (texlive/texmf-dist/tex/latex/geometry/geometry.sty (texlive/texmf-dist/tex/latex/graphics/keyval.sty) (texlive/texmf-dist/tex/generic/iftex/ifvtex.sty (texlive/texmf-dist/tex/generic/iftex/iftex.sty))) (texlive/texmf-dist/tex/latex/base/fontenc.sty) (texlive/texmf-dist/tex/latex/lm/lmodern.sty) (texlive/texmf-dist/tex/latex/booktabs/booktabs.sty) (texlive/texmf-dist/tex/latex/graphics/graphicx.sty (texlive/texmf-dist/tex/latex/graphics/graphics.sty (texlive/texmf-dist/tex/latex/graphics/trig.sty) (texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (texlive/texmf-dist/tex/latex/graphics-def/pdftex.def))) (texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (texlive/texmf-dist/tex/latex/microtype/microtype.cfg)) (texlive/texmf-dist/tex/latex/xcolor/xcolor.sty (texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg) (texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (texlive/texmf-dist/tex/latex/natbib/natbib.sty) (texlive/texmf-dist/tex/latex/hyperref/hyperref.sty (texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty (texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(texlive/texmf-dist/tex/latex/hycolor/hycolor.sty) (texlive/texmf-dist/tex/latex/nameref/nameref.sty (texlive/texmf-dist/tex/latex/refcount/refcount.sty) (texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (texlive/texmf-dist/tex/generic/stringenc/stringenc.sty) (texlive/texmf-dist/tex/latex/hyperref/pd1enc.def) (texlive/texmf-dist/tex/generic/intcalc/intcalc.sty) (texlive/texmf-dist/tex/latex/hyperref/puenc.def) (texlive/texmf-dist/tex/latex/url/url.sty) (texlive/texmf-dist/tex/generic/bitset/bitset.sty (texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (texlive/texmf-dist/tex/latex/hyperref/hpdftex.def (texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (texlive/texmf-dist/tex/latex/lm/t1lmr.fd) (texlive/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+
+Package epstopdf Warning: Shell escape feature is not enabled.
+
+(texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (./main.out) (./main.out) (texlive/texmf-dist/tex/latex/lm/t1lmss.fd)
+
+Package natbib Warning: Citation `vaswani2017attention' on page 1 undefined on input line 25.
+
+(./sections/introduction.tex) (./sections/related_work.tex
+
+Package natbib Warning: Citation `bahdanau2014align' on page 1 undefined on input line 2.
+
+
+Package natbib Warning: Citation `gehring2017conv' on page 1 undefined on input line 4.
+
+) (./sections/method.tex) [1{texlive/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{texlive/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] (./sections/experiments.tex (texlive/texmf-dist/tex/latex/lm/ot1lmr.fd) (texlive/texmf-dist/tex/latex/lm/omllmm.fd) (texlive/texmf-dist/tex/latex/lm/omslmsy.fd) (texlive/texmf-dist/tex/latex/lm/omxlmex.fd) (./tables/results.tex)) (./sections/discussion.tex) (./main.bbl (texlive/texmf-dist/tex/latex/lm/t1lmtt.fd))
+
+Package natbib Warning: There were undefined citations.
+
+[2{texlive/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc} <./figures/translation-cost.png>] (./main.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+) )<texlive/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmr10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmr17.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmr8.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmri10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmri12.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+Output written on main.pdf (2 pages, 252356 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: Found input bbl file 'main.bbl'
+Latexmk: References changed.
+Latexmk: Log file says output to 'main.pdf'
+  ===Source file 'main.bbl' for 'pdflatex'
+Latexmk: Using bibtex to make bibliography file(s).
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: applying rule 'bibtex main'...
+Rule 'bibtex main':  Reasons for rerun
+Changed files or newly in use/created:
+  main.aux
+
+------------
+Run number 2 of rule 'bibtex main'
+------------
+------------
+Running 'bibtex  "main.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: main.aux
+The style file: plainnat.bst
+Database file #1: references.bib
+Latexmk: applying rule 'pdflatex'...
+Rule 'pdflatex':  Reasons for rerun
+Changed files or newly in use/created:
+  main.aux
+
+------------
+Run number 3 of rule 'pdflatex'
+------------
+------------
+Running 'pdflatex  -no-shell-escape -interaction=nonstopmode -file-line-error -recorder  "main.tex"'
+------------
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+entering extended mode
+(./main.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(texlive/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(texlive/texmf-dist/tex/latex/base/size11.clo)) (texlive/texmf-dist/tex/latex/geometry/geometry.sty (texlive/texmf-dist/tex/latex/graphics/keyval.sty) (texlive/texmf-dist/tex/generic/iftex/ifvtex.sty (texlive/texmf-dist/tex/generic/iftex/iftex.sty))) (texlive/texmf-dist/tex/latex/base/fontenc.sty) (texlive/texmf-dist/tex/latex/lm/lmodern.sty) (texlive/texmf-dist/tex/latex/booktabs/booktabs.sty) (texlive/texmf-dist/tex/latex/graphics/graphicx.sty (texlive/texmf-dist/tex/latex/graphics/graphics.sty (texlive/texmf-dist/tex/latex/graphics/trig.sty) (texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (texlive/texmf-dist/tex/latex/graphics-def/pdftex.def))) (texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def) (texlive/texmf-dist/tex/latex/microtype/microtype.cfg)) (texlive/texmf-dist/tex/latex/xcolor/xcolor.sty (texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg) (texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (texlive/texmf-dist/tex/latex/natbib/natbib.sty) (texlive/texmf-dist/tex/latex/hyperref/hyperref.sty (texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty (texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(texlive/texmf-dist/tex/latex/hycolor/hycolor.sty) (texlive/texmf-dist/tex/latex/nameref/nameref.sty (texlive/texmf-dist/tex/latex/refcount/refcount.sty) (texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (texlive/texmf-dist/tex/generic/stringenc/stringenc.sty) (texlive/texmf-dist/tex/latex/hyperref/pd1enc.def) (texlive/texmf-dist/tex/generic/intcalc/intcalc.sty) (texlive/texmf-dist/tex/latex/hyperref/puenc.def) (texlive/texmf-dist/tex/latex/url/url.sty) (texlive/texmf-dist/tex/generic/bitset/bitset.sty (texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))) (texlive/texmf-dist/tex/latex/hyperref/hpdftex.def (texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (texlive/texmf-dist/tex/latex/lm/t1lmr.fd) (texlive/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def) (./main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+
+Package epstopdf Warning: Shell escape feature is not enabled.
+
+(texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg) (./main.out) (./main.out) (texlive/texmf-dist/tex/latex/lm/t1lmss.fd) (./sections/introduction.tex) (./sections/related_work.tex) (./sections/method.tex) [1{texlive/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{texlive/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}] (./sections/experiments.tex (texlive/texmf-dist/tex/latex/lm/ot1lmr.fd) (texlive/texmf-dist/tex/latex/lm/omllmm.fd) (texlive/texmf-dist/tex/latex/lm/omslmsy.fd) (texlive/texmf-dist/tex/latex/lm/omxlmex.fd) (./tables/results.tex)) (./sections/discussion.tex) (./main.bbl (texlive/texmf-dist/tex/latex/lm/t1lmtt.fd)) [2{texlive/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/tex
+live/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc} <./figures/translation-cost.png>] (./main.aux) )<texlive/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmmi10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmr10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmr17.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmr8.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmri10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmri12.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmssbx10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><texlive/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+Output written on main.pdf (2 pages, 252302 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'main.log'
+Latexmk: Examining 'main.fls'
+Latexmk: Examining 'main.log'
+Latexmk: Found input bbl file 'main.bbl'
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+  ===Source file 'main.bbl' for 'pdflatex'
+Latexmk: Found bibliography file(s):
+  ./references.bib
+Latexmk: All targets (main.pdf) are up-to-date

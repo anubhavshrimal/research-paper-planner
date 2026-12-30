@@ -1,0 +1,68 @@
+{
+ "roleId": "advisor-1",
+ "turns": [
+  {
+   "id": "e1a",
+   "at": "2026-12-02T17:10:20.000Z",
+   "endedAt": "2026-12-02T17:11:00.000Z",
+   "harness": "claude",
+   "cwd": "",
+   "seen": 1,
+   "askedBy": "e1"
+  },
+  {
+   "id": "e4a",
+   "at": "2026-12-09T16:06:00.000Z",
+   "endedAt": "2026-12-09T16:07:00.000Z",
+   "harness": "claude",
+   "cwd": "",
+   "seen": 1,
+   "askedBy": "e4"
+  }
+ ],
+ "messages": [
+  {
+   "id": "e00000000009",
+   "from": "moderator",
+   "text": "What does the architecture change? Is 'attention alone' a fair description?",
+   "at": "2026-12-02T17:10:20.000Z",
+   "status": "done",
+   "turn": "e1a",
+   "via": {
+    "harness": "claude",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000010",
+   "from": "advisor-1",
+   "text": "It removes the recurrent path between positions. In the encoder one word can draw information directly from another in the same layer. (§4, Table 1)",
+   "at": "2026-12-02T17:11:00.000Z",
+   "status": "done",
+   "turn": "e1a"
+  },
+  {
+   "id": "e00000000028",
+   "from": "moderator",
+   "text": "For English-to-German, which result would you put in the first sentence? Read Table 2.",
+   "at": "2026-12-09T16:06:00.000Z",
+   "status": "done",
+   "turn": "e4a",
+   "via": {
+    "harness": "claude",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000029",
+   "from": "advisor-1",
+   "text": "Lead with the score. The big Transformer reaches 28.4 BLEU. The best earlier ensemble in Table 2 reaches 26.36. Name the test set so a reader can check the comparison.",
+   "at": "2026-12-09T16:07:00.000Z",
+   "status": "done",
+   "turn": "e4a"
+  }
+ ],
+ "queue": [],
+ "news": [],
+ "inherited": 0
+}

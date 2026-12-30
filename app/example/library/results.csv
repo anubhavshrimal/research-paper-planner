@@ -1,0 +1,5 @@
+model,bleu,training_flops
+ConvS2S,25.16,9.6e18
+ConvS2S ensemble,26.36,7.7e19
+Transformer base,27.3,3.3e18
+Transformer big,28.4,2.3e19

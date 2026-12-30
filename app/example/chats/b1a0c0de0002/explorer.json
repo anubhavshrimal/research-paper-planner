@@ -1,0 +1,38 @@
+{
+ "roleId": "explorer",
+ "turns": [
+  {
+   "id": "e6",
+   "at": "2026-12-03T18:00:00.000Z",
+   "endedAt": "2026-12-03T18:40:00.000Z",
+   "harness": "codex",
+   "cwd": "",
+   "seen": 1
+  }
+ ],
+ "messages": [
+  {
+   "id": "e00000000034",
+   "from": "you",
+   "text": "**Deep research**\n\nIdentify the earlier translation models discussed in the published paper.",
+   "at": "2026-12-03T18:00:00.000Z",
+   "status": "done",
+   "turn": "e6",
+   "via": {
+    "harness": "codex",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000035",
+   "from": "explorer",
+   "text": "Bahdanau and colleagues align a decoder with source states. Gehring and colleagues use convolutional layers and decoder attention. The [reading notes](notes/related-work.md) link to the official records. (§§1, 2, 3.2.3, references 2 and 9)",
+   "at": "2026-12-03T18:40:00.000Z",
+   "status": "done",
+   "turn": "e6"
+  }
+ ],
+ "queue": [],
+ "news": [],
+ "inherited": 0
+}

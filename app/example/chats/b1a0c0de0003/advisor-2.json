@@ -1,0 +1,40 @@
+{
+ "roleId": "advisor-2",
+ "turns": [
+  {
+   "id": "e1b",
+   "at": "2026-12-02T17:10:20.000Z",
+   "endedAt": "2026-12-02T17:11:20.000Z",
+   "harness": "codex",
+   "cwd": "",
+   "seen": 1,
+   "askedBy": "e1",
+   "shared": true
+  }
+ ],
+ "messages": [
+  {
+   "id": "e00000000011",
+   "from": "moderator",
+   "text": "What does the architecture change? Is 'attention alone' a fair description?",
+   "at": "2026-12-02T17:10:20.000Z",
+   "status": "done",
+   "turn": "e1b",
+   "via": {
+    "harness": "codex",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000012",
+   "from": "advisor-2",
+   "text": "Attention replaces recurrent steps between input positions. Feed-forward layers and positional encodings still help represent each word. (§§3.3, 3.5, 4) When generating a translation, the decoder still produces one token at a time. (§3)",
+   "at": "2026-12-02T17:11:20.000Z",
+   "status": "done",
+   "turn": "e1b"
+  }
+ ],
+ "queue": [],
+ "news": [],
+ "inherited": 2
+}

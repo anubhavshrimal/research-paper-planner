@@ -1,0 +1,38 @@
+{
+ "roleId": "moderator",
+ "turns": [
+  {
+   "id": "e7",
+   "at": "2026-12-03T19:00:00.000Z",
+   "endedAt": "2026-12-03T19:08:00.000Z",
+   "harness": "claude",
+   "cwd": "",
+   "seen": 1
+  }
+ ],
+ "messages": [
+  {
+   "id": "e00000000036",
+   "from": "you",
+   "text": "Which earlier papers would help me explain what changed?",
+   "at": "2026-12-03T19:00:00.000Z",
+   "status": "done",
+   "turn": "e7",
+   "via": {
+    "harness": "claude",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000037",
+   "from": "moderator",
+   "text": "Compare attention in a recurrent translation model with attention in a convolutional one. Then show how the Transformer represents each input word using self-attention. [See the reading notes](notes/related-work.md). (§§1, 2, 3.2.3)",
+   "at": "2026-12-03T19:08:00.000Z",
+   "status": "done",
+   "turn": "e7"
+  }
+ ],
+ "queue": [],
+ "news": [],
+ "inherited": 0
+}
