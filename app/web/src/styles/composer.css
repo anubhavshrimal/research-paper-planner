@@ -1,0 +1,310 @@
+.composer-wrap {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 6px 20px 16px;
+}
+
+.composer {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.composer > * {
+  flex: none;
+}
+
+.composer-wrap > .suggestion {
+  flex: none;
+  max-height: 20dvh;
+  overflow-y: auto;
+}
+
+.composer:focus-within {
+  border-color: var(--muted);
+}
+
+.composer > textarea {
+  border: 0;
+  background: none;
+  resize: none;
+  outline: 0;
+  padding: 11px 14px 4px;
+  display: block;
+  flex: 0 1 auto;
+  min-height: 62px;
+}
+
+.composer > .bar {
+  padding: 4px 8px 8px 8px;
+}
+
+.composer > .added {
+  flex: 0 1 auto;
+  min-height: 44px;
+  overflow-y: auto;
+}
+
+.added {
+  padding: 9px 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.model {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 7px;
+  min-width: 0;
+}
+
+.model:hover {
+  background: var(--sunk);
+  color: var(--text);
+}
+
+.model.alert {
+  color: var(--bad);
+}
+
+.composer .bar {
+  gap: 4px;
+}
+
+.composer > .bar > :last-child {
+  margin-left: auto;
+}
+
+.model .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.round {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  background: var(--sunk);
+}
+
+.composer > .ask-card {
+  flex: 0 100 auto;
+  min-height: 0;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--line);
+  background: var(--sunk);
+}
+
+.ask-card header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 7px 8px 7px 14px;
+}
+
+.ask-card header b {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.ask-card .inner {
+  padding: 0 10px 10px;
+  display: grid;
+  gap: 8px;
+  max-height: min(44dvh, 420px);
+  overflow-y: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ask-card .inner > p,
+.ask-card .inner > details {
+  padding: 0 4px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+}
+
+.flip {
+  display: inline-flex;
+  rotate: 180deg;
+}
+
+.options {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding-right: 4px;
+}
+
+.option:hover {
+  border-color: var(--muted);
+}
+
+.option.on {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+.option > .ib {
+  margin-top: 5px;
+}
+
+.pick {
+  display: flex;
+  gap: 10px;
+  padding: 9px 4px 9px 11px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.pick .body {
+  flex: 1;
+  min-width: 0;
+}
+
+.mark {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  flex: none;
+  display: grid;
+  place-content: center;
+}
+
+.mark.box {
+  border-radius: 5px;
+}
+
+.on > .pick .mark {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.mark .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+kbd {
+  font:
+    11px ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+  align-self: start;
+  margin-top: 2px;
+}
+
+.editing {
+  grid-column: 1 / -1;
+  padding: 0 7px 9px 11px;
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+}
+
+.picker {
+  position: absolute;
+  z-index: 5;
+  bottom: 62px;
+  left: 20px;
+  right: 20px;
+  max-width: 440px;
+  max-height: min(430px, 60dvh);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shade);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.picker .seg {
+  align-self: flex-start;
+}
+
+.picker ul {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.picker li {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+}
+
+.picker li:hover,
+.picker li.on {
+  background: var(--sunk);
+}
+
+.picker li > button:first-child {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+}
+
+.picker li > button .icon {
+  vertical-align: -3px;
+  margin-left: 6px;
+}
+
+.picker .none {
+  padding: 10px;
+}
+
+.picker footer {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.picker select {
+  width: auto;
+  padding: 3px 6px;
+}

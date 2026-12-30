@@ -1,0 +1,203 @@
+.shell {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+
+.side {
+  border-right: 1px solid var(--line);
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--sunk);
+  overflow: auto;
+  min-width: 0;
+}
+
+.side > * {
+  flex: none;
+}
+
+.back {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 2px 4px;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.side .title {
+  font-weight: 650;
+  line-height: 1.35;
+  background: none;
+  border-color: transparent;
+  padding: 4px 6px;
+  resize: none;
+  field-sizing: content;
+  max-height: 9em;
+}
+
+.side .title:hover {
+  border-color: var(--line);
+}
+
+.venue select {
+  background: none;
+  font-size: 13px;
+  padding: 5px 4px;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.venue select:hover {
+  border-color: var(--line);
+}
+
+.pages,
+.threads {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.threads {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.pages button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+
+.pages button:hover,
+.trow:hover {
+  background: var(--line);
+}
+
+.pages .count {
+  margin-left: auto;
+}
+
+.pages .on,
+.pages .on:hover,
+.trow.on,
+.trow.on:hover {
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--line);
+  font-weight: 600;
+}
+
+.thead {
+  display: flex;
+  align-items: center;
+}
+
+.thead .tname {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 9px;
+  font-weight: 600;
+}
+
+.side .ib:hover {
+  background: var(--panel);
+}
+
+.trow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding-right: 6px;
+  min-height: 32px;
+  position: relative;
+  font-size: 14px;
+}
+
+.tname {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 0 5px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trow.child .tname {
+  padding-left: 28px;
+  font-size: 13px;
+}
+
+.trow.child::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--muted);
+  opacity: 0.4;
+}
+
+.trow.settled {
+  color: var(--muted);
+  min-height: 27px;
+  font-size: 13px;
+}
+
+.hov {
+  display: none;
+}
+
+.trow:hover .hov,
+.trow:has(:focus-visible) .hov {
+  display: flex;
+}
+
+.hov .ib {
+  width: 24px;
+  height: 24px;
+}
+
+.rename {
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+.settledhead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 8px 9px 4px;
+}
+
+.settledhead .icon {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+}
+
+.hint {
+  font-size: 13px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.hint.bad {
+  color: var(--bad);
+}

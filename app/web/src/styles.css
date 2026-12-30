@@ -1,0 +1,11 @@
+@import "../../../shared/theme.css";
+@import "./styles/base.css";
+@import "./styles/sidebar.css";
+@import "./styles/room.css";
+@import "./styles/chat.css";
+@import "./styles/composer.css";
+@import "./styles/panes.css";
+@import "./styles/panel.css";
+@import "./styles/pages.css";
+@import "./styles/files.css";
+@import "./styles/small-screens.css";

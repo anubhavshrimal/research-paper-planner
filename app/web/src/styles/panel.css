@@ -1,0 +1,166 @@
+.tabstrip {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px 0 10px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+  background: var(--sunk);
+}
+
+.tabscroll {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  align-self: flex-end;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabstrip .ib:hover {
+  background: var(--line);
+}
+
+.cut {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 22ch;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex: none;
+}
+
+.tab [role="tab"] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 28px 7px 12px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tab [aria-selected="true"] {
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tab .ib {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  opacity: 0;
+}
+
+.tab:hover .ib,
+.tab .ib:focus-visible {
+  opacity: 1;
+}
+
+@media (any-pointer: coarse) {
+  .tab .ib {
+    opacity: 1;
+  }
+}
+
+.sidehead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 8px 0 14px;
+  flex: none;
+}
+
+.sidehead b {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+
+.qlist {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.qlist > * {
+  flex: none;
+}
+
+.qlist h4 {
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.qlist h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.qrow summary {
+  display: flex;
+  gap: 2px;
+  align-items: baseline;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.qrow summary::-webkit-details-marker {
+  display: none;
+}
+
+.qrow summary:hover {
+  color: var(--accent);
+}
+
+.qrow > p {
+  padding: 7px 10px;
+  background: var(--sunk);
+  border-radius: 8px;
+  margin: 2px 0 6px;
+}
+
+.saved b {
+  font-weight: 550;
+}
+
+.saved {
+  padding: 9px 11px;
+  background: var(--tint);
+  border-radius: 9px;
+  margin-top: 6px;
+  display: grid;
+  gap: 4px;
+}
+
+.decisions li {
+  padding-left: 11px;
+  border-left: 2px solid var(--line);
+  margin-top: 6px;
+}
+
+.qlist > .link {
+  align-self: flex-start;
+}
