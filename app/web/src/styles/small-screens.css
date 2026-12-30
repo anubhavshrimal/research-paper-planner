@@ -1,0 +1,143 @@
+@media (max-width: 900px) {
+  .room:has(> .panel) > .talk,
+  .room > .divide {
+    display: none;
+  }
+  .room > .panel {
+    flex: 1;
+    width: auto !important;
+    min-width: 0;
+    max-width: none;
+    border-left: 0;
+  }
+  .withguide.open.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guides nav {
+    display: flex;
+    overflow-x: auto;
+  }
+  .guides nav button {
+    white-space: nowrap;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .side {
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    flex-flow: row wrap;
+    align-content: flex-start;
+    align-items: center;
+    gap: 6px;
+    max-height: 24dvh;
+  }
+  .side > * {
+    width: 100%;
+  }
+  .side .back {
+    width: auto;
+  }
+  .side .title {
+    flex: 1;
+    width: 0;
+    max-height: calc(2.7em + 4px);
+    padding-block: 2px 0;
+    font-size: 14px;
+  }
+  .side .venue {
+    display: none;
+  }
+  .composer > .ask-card {
+    max-height: 32dvh;
+  }
+  .ask-card header b {
+    flex-basis: 120px;
+  }
+  .ask-card .inner {
+    max-height: none;
+    overflow: visible;
+  }
+  .messages {
+    min-height: 48px;
+  }
+  .threads {
+    padding-top: 4px;
+  }
+  .pages {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .pages button {
+    font-size: 14px;
+  }
+  .people,
+  .panes-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .people > *,
+  .panes-bar > * {
+    flex: none;
+  }
+  .people [aria-selected="true"] {
+    position: sticky;
+    inset-inline: 0;
+  }
+  .people:has(.ask),
+  .panes-bar:has(.ask) {
+    flex-wrap: wrap;
+  }
+  .panes {
+    overflow-y: auto;
+  }
+  .prow {
+    flex-shrink: 0;
+    min-height: min(300px, 100%);
+  }
+  .pages .icon,
+  .pages .count {
+    display: none;
+  }
+  .new form,
+  .role .row {
+    grid-template-columns: 1fr;
+  }
+  .withguide.open.wide {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .withguide.open.wide > .column {
+    display: none;
+  }
+  .welcome {
+    padding: 32px 16px;
+  }
+  .taskline,
+  .example {
+    flex-wrap: wrap;
+  }
+  .messages {
+    padding: 16px 12px 8px;
+  }
+  .composer-wrap {
+    padding: 4px 12px 10px;
+  }
+  .roombar {
+    flex-wrap: wrap;
+  }
+  .bubble.mine,
+  .handed,
+  .queued {
+    max-width: 92%;
+  }
+}

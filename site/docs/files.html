@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files and privacy - Research Paper Planner</title>
+  <meta name="description" content="Where Research Paper Planner keeps your papers, what leaves your computer, and what protects your files.">
+  <link rel="icon" href="../../shared/icon.svg">
+  <link rel="stylesheet" href="../../shared/theme.css">
+  <link rel="stylesheet" href="../page.css">
+  <link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="../../index.html"><img src="../../shared/icon.svg" width="26" height="26" alt="">Research Paper Planner</a>
+      <ul>
+        <li><a href="../../index.html#features">Features</a></li>
+        <li><a href="index.html">Docs</a></li>
+        <li><a href="../../questionnaire.html">Questionnaire</a></li>
+        <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      </ul>
+      <a class="button primary" href="index.html#install">Install</a>
+    </nav>
+  </header>
+  <main class="docs wrap" id="main">
+    <nav class="pages" aria-label="Docs">
+      <ul>
+          <li><a href="index.html">Get started</a></li>
+          <li><a href="plan.html">Plan</a></li>
+          <li><a href="write.html">Write</a></li>
+          <li><a href="review.html">Review</a></li>
+          <li><a href="control.html">Stay in control</a></li>
+          <li><a href="agents.html">Agents and permissions</a></li>
+          <li><a href="files.html" aria-current="page">Files and privacy</a></li>
+          <li><a href="problems.html">Problems and fixes</a></li>
+      </ul>
+    </nav>
+    <article>
+      <h1>Files and privacy</h1>
+      <p class="lede">Each paper is a plain folder on your computer. The app collects nothing. The agents send what they read to their providers.</p>
+      <ul class="contents" aria-label="On this page">
+          <li><a href="#where">Where your papers are</a></li>
+          <li><a href="#leaves">What leaves your computer</a></li>
+          <li><a href="#protects">What protects your files</a></li>
+          <li><a href="#share">Share and back up a paper</a></li>
+        </ul>
+
+      <section id="where">
+        <h2>Where your papers are</h2>
+        <p>Your papers are in <code>~/.research-paper-planner/projects</code>. The <strong>Files</strong> page shows the exact folder. To use another place, set <code>RPP_HOME</code> in the <a href="index.html#settings">start-up settings</a>.</p>
+        <table class="stack">
+          <thead><tr><th scope="col">Path</th><th scope="col">Contents</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>library/</code></th><td>The files that you added</td></tr>
+            <tr><th scope="row"><code>paper/</code></th><td>The LaTeX, figures, tables and references</td></tr>
+            <tr><th scope="row"><code>notes/</code></th><td>Literature notes and reviews</td></tr>
+            <tr><th scope="row"><code>build/</code></th><td>The PDF and the log of the last build</td></tr>
+            <tr><th scope="row"><code>chats/</code></th><td>The conversations</td></tr>
+            <tr><th scope="row"><code>project.json</code></th><td>The title, venue, answers, suggestions and decisions</td></tr>
+            <tr><th scope="row"><code>STORY.md</code></th><td>Your accepted answers and decisions, for the agents to read</td></tr>
+            <tr><th scope="row"><code>guides/</code></th><td>The writing guides with your rules, for the agents to read</td></tr>
+          </tbody>
+        </table>
+        <p>The copies for <a href="control.html#go-back">going back</a> are in <code>~/.research-paper-planner/history</code>.</p>
+        <p>You can edit <code>library/</code>, <code>paper/</code> and <code>notes/</code> in any editor. The app writes the others itself, so change answers and rules in the app.</p>
+      </section>
+
+      <section id="leaves">
+        <h2>What leaves your computer</h2>
+        <ul>
+          <li><strong>To the provider of your agent:</strong> your messages, and what the agent reads to answer them. This happens under your own account, and the provider's terms apply.</li>
+          <li><strong>To OpenAlex, Semantic Scholar and arXiv:</strong> the words of a literature search.</li>
+          <li><strong>To arXiv and doi.org:</strong> the ID of a paper, to get its reference.</li>
+          <li><strong>To other websites:</strong> what an agent looks up, when it uses its own web search or runs a command.</li>
+        </ul>
+        <p>Answers in the <a href="../../questionnaire.html">online questionnaire</a> stay in your browser.</p>
+      </section>
+
+      <section id="protects" data-covers="Only this computer, with the key, from the app's own page | No path leads out of the paper's folder | Pages and replies cannot run code or reach the network">
+        <h2>What protects your files</h2>
+        <ul>
+          <li>Only your own computer can reach the app, and only with the key in the link. Other websites in your browser cannot use it.</li>
+          <li>The app shows files only from the folder of the paper. It does not follow links that lead out of it.</li>
+          <li>HTML pages, PDFs and chat replies cannot run scripts. HTML pages and replies cannot reach the network, the app or your files.</li>
+          <li>By default, only the writer and the literature explorer can edit files, and only in the folder of the paper. You can <a href="agents.html#permissions">change what each agent may do</a>.</li>
+        </ul>
+        <p>These limits do not hold for an agent with <strong>Full access</strong>. An agent with <strong>Read only</strong> may still be able to read other files on your computer. LaTeX outside Docker can read them too, so <a href="write.html#pdf">build only papers that you trust</a>.</p>
+      </section>
+
+      <section id="share">
+        <h2>Share and back up a paper</h2>
+        <p>To back up everything, close the app and copy <code>~/.research-paper-planner</code>. Do not share this folder, because it has your access key and all your papers.</p>
+        <p>To share the draft, copy its <code>paper</code> folder. You can upload the same folder to Overleaf. To share only your answers, select <strong>Export</strong> on the <strong>Questions</strong> page.</p>
+        <p>Deleted papers and chats stay in <code>~/.research-paper-planner/trash</code> until you delete them there. To get a paper back, move its folder to <code>projects</code> and remove the long number at the end of the folder's name. Then reload the start page.</p>
+      </section>
+      <nav class="next" aria-label="Other pages">
+          <a href="agents.html">Previous: Agents and permissions</a>
+          <a href="problems.html">Next: Problems and fixes</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="wrap">
+    <p>The questions and guidance come from Michael Black's <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91">Writing a good scientific paper</a>.</p>
+    <ul>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner/blob/main/LICENSE">MIT License</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,299 @@
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.badtext {
+  color: var(--bad);
+}
+
+.grow {
+  flex: 1;
+}
+
+.quiet {
+  color: var(--muted);
+  padding: 7px;
+  border-radius: 8px;
+  display: inline-flex;
+}
+
+.quiet:hover {
+  background: var(--sunk);
+  color: var(--bad);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.center {
+  min-height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+}
+
+.notice.bad {
+  color: var(--bad);
+}
+
+.toast {
+  position: fixed;
+  z-index: 9;
+  bottom: 22px;
+  left: 50%;
+  translate: -50% 0;
+  max-width: min(620px, 92vw);
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: 0 8px 30px #0004;
+  overflow-wrap: anywhere;
+}
+
+.pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
+.welcome {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  display: grid;
+  gap: 36px;
+}
+
+.welcome h1 {
+  font-size: 34px;
+}
+
+.welcome h2 {
+  margin-bottom: 12px;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.new form {
+  display: grid;
+  grid-template-columns: 1fr 190px auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.papers li {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+
+.papers li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.papers .open {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 4px;
+  display: grid;
+}
+
+.papers .open:hover b {
+  color: var(--accent);
+}
+
+.papers b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.papers .quiet:hover {
+  color: var(--text);
+}
+
+.papers .quiet:last-child:hover {
+  color: var(--bad);
+}
+
+.example {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.example h2 {
+  margin-bottom: 4px;
+}
+
+.agents {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.dot.good {
+  background: var(--good);
+}
+
+.button.small {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.button.danger {
+  color: var(--bad);
+}
+
+.split {
+  display: inline-flex;
+}
+
+.split .button:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.split .button:last-of-type {
+  border-radius: 0 8px 8px 0;
+  padding-inline: 7px;
+  margin-left: -1px;
+}
+
+.split .primary:last-of-type {
+  border-left-color: var(--on-accent);
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+  background: var(--panel);
+  flex: none;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.seg button {
+  padding: 3px 11px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.seg [aria-pressed="true"] {
+  background: var(--sunk);
+  color: var(--text);
+  font-weight: 600;
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  box-shadow: var(--shade);
+}
+
+dialog::backdrop {
+  background: #0007;
+}
+
+dialog.wide {
+  width: min(1500px, calc(100vw - 48px));
+  max-width: none;
+}
+
+dialog .inside {
+  padding: 18px 20px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.end {
+  justify-content: flex-end;
+}
+
+.changes {
+  display: grid;
+  gap: 8px;
+}
+
+.changes ul {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--sunk);
+  border-radius: 8px;
+  font-size: 14px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+.tag {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ok {
+  color: var(--good);
+}

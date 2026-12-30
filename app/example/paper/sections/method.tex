@@ -1,0 +1,13 @@
+\section*{Where word order enters}
+Self-attention lets each encoder position draw information from every
+input position in a single layer. The model adds a position signal to
+the embedding of each token and transforms the resulting states with
+feed-forward layers (Sections~3.2.3, 3.3, and 3.5).
+
+During training, decoder self-attention masks later positions in the
+target sentence (Section~3.1). At generation time, the next token
+depends on the tokens already produced (Section~3).
+
+For long inputs, a direct connection comes at a price. The number of
+position pairs in dense self-attention grows quadratically with
+sequence length (Section~4).

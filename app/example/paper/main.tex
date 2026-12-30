@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,graphicx,microtype}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{302620}
+\definecolor{redink}{HTML}{983D2A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\hypersetup{pdftitle={Attention Is All You Need: a reader's reconstruction},pdfauthor={Research Paper Planner}}
+
+\begin{document}
+\color{ink}
+{\small\sffamily\bfseries\color{redink} RESEARCH PAPER PLANNER \hfill EXAMPLE DRAFT}\par\vspace{2pt}
+\hrule
+\vspace{1.3em}
+{\fontsize{34}{38}\selectfont Attention Is All You Need\par}
+{\Large\itshape A reader's reconstruction\par}
+\vspace{0.35em}
+This short draft reconstructs an argument from the published paper for
+Research Paper Planner. The original authors did not write or endorse it.
+All source section and table numbers refer to Vaswani et al.,
+arXiv:1706.03762v7~\cite{vaswani2017attention}.
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\newpage
+\input{sections/experiments}
+\input{sections/discussion}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{0pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

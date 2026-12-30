@@ -1,0 +1,127 @@
+:root {
+  --paper-type: "Iowan Old Style", "Palatino Linotype", Palatino, "P052", "Book Antiqua", Georgia, "Noto Serif", serif;
+  --control-border: light-dark(#837b70, #80786d);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-size: 16px;
+}
+a {
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline-width: 3px;
+  outline-offset: 2px;
+}
+.wrap {
+  width: min(calc(100% - 88px), 1192px);
+  margin-inline: auto;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+.top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 15px;
+}
+.top a:hover {
+  text-decoration: underline;
+}
+.top .name {
+  gap: 9px;
+  margin-right: auto;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.skip {
+  position: fixed;
+  top: 4px;
+  left: 8px;
+  transform: translateY(-140%);
+  z-index: 10;
+  background: var(--panel);
+  padding: 8px;
+}
+.skip:focus {
+  transform: none;
+}
+.note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+footer {
+  padding-block: 24px 36px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+footer a {
+  color: inherit;
+}
+.button {
+  white-space: normal;
+  min-height: 44px;
+  border-radius: 6px;
+}
+code {
+  font-size: 0.9em;
+}
+figure,
+dl,
+dd,
+pre {
+  margin: 0;
+}
+.planner h1 {
+  font-family: var(--paper-type);
+  font-weight: 400;
+  text-wrap: balance;
+}
+@media (max-width: 820px) {
+  .wrap {
+    width: calc(100% - 40px);
+  }
+  .top {
+    gap: 16px;
+    min-height: 60px;
+  }
+  .top a {
+    font-size: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .top .name {
+    gap: 6px;
+  }
+  .top img {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-width: 380px) {
+  .top {
+    gap: 10px;
+  }
+  .top a {
+    font-size: 13px;
+  }
+  .wrap {
+    width: calc(100% - 32px);
+  }
+}

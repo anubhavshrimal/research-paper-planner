@@ -1,841 +1,338 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="A comprehensive questionnaire tool to help researchers structure and plan their research papers based on Michael Black's writing guidance.">
-    <meta name="keywords"
-        content="research paper, scientific writing, paper structure, academic writing, questionnaire">
-    <meta name="author" content="Research Paper Questionnaire Tool">
-
-    <!-- Open Graph / Social Media -->
-    <meta property="og:title" content="Research Paper Planning Questionnaire Tool">
-    <meta property="og:description"
-        content="A comprehensive questionnaire tool to help researchers structure and plan their research papers.">
-    <meta property="og:type" content="website">
-
-    <title>Research Paper Planning Questionnaire</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-            color: #333;
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        h1,
-        h2,
-        h3 {
-            color: #2c3e50;
-        }
-
-        .section {
-            margin-bottom: 30px;
-            padding: 20px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            background-color: #f9f9f9;
-        }
-
-        .question {
-            margin-bottom: 20px;
-        }
-
-        .question-text {
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            min-height: 100px;
-            font-family: inherit;
-            font-size: 14px;
-            box-sizing: border-box;
-            /* Ensures padding is included in width calculation */
-            max-width: 100%;
-            /* Prevents textarea from extending beyond its container */
-            resize: vertical;
-            /* Allows only vertical resizing */
-            overflow-x: auto;
-            /* Adds horizontal scrollbar if content is too wide */
-        }
-
-        .nav-buttons {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-        }
-
-        button {
-            padding: 10px 15px;
-            background-color: #3498db;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        button:hover {
-            background-color: #2980b9;
-        }
-
-        .tab-buttons {
-            display: flex;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #ddd;
-            position: sticky;
-            top: 60px;
-            /* Height of the status bar plus padding */
-            background-color: white;
-            z-index: 99;
-            padding-top: 10px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-        }
-
-        .tab-button {
-            padding: 10px 20px;
-            background-color: #f1f1f1;
-            border: none;
-            border-radius: 4px 4px 0 0;
-            cursor: pointer;
-            margin-right: 5px;
-            color: #333;
-        }
-
-        .tab-button.active {
-            background-color: #3498db;
-            color: white;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .status-bar {
-            background-color: #f1f1f1;
-            padding: 10px;
-            margin-bottom: 20px;
-            border-radius: 4px;
-            display: flex;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        .export-button {
-            background-color: #27ae60;
-        }
-
-        .export-button:hover {
-            background-color: #2ecc71;
-        }
-
-        /* Info button and sidebar styles */
-        .info-button {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            background-color: #3498db;
-            color: white;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 20px;
-            margin-left: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-            vertical-align: middle;
-        }
-
-        .info-button:hover {
-            background-color: #2980b9;
-        }
-
-        .info-sidebar {
-            position: fixed;
-            top: 0;
-            right: -400px;
-            width: 380px;
-            height: 100%;
-            background-color: white;
-            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
-            padding: 20px;
-            overflow-y: auto;
-            transition: right 0.3s ease;
-            z-index: 1000;
-        }
-
-        .info-sidebar.active {
-            right: 0;
-        }
-
-        .info-sidebar-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .info-sidebar-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-
-        .info-sidebar-close {
-            cursor: pointer;
-            font-size: 24px;
-            color: #7f8c8d;
-        }
-
-        .info-sidebar-content {
-            line-height: 1.6;
-        }
-
-        .info-sidebar-content h3 {
-            color: #3498db;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-
-        .info-sidebar-content p {
-            margin-bottom: 15px;
-        }
-
-        .info-sidebar-content blockquote {
-            border-left: 3px solid #3498db;
-            padding-left: 15px;
-            margin-left: 0;
-            color: #555;
-            font-style: italic;
-        }
-
-        .info-sidebar-content .example {
-            background-color: #f8f9fa;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-        }
-
-        .info-sidebar-content .highlight {
-            background-color: #fffacd;
-            padding: 2px 4px;
-        }
-
-        /* Notification styles */
-        .notification {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #2ecc71;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 4px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            z-index: 1000;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-
-        .notification.show {
-            opacity: 1;
-        }
-
-        /* Color-coded text fields - only for empty fields */
-        .textarea-empty {
-            border: 1px solid rgba(231, 76, 60, 0.5);
-            background-color: rgba(231, 76, 60, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        /* Section progress indicators */
-        .section-progress {
-            margin-bottom: 15px;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .section-progress-bar {
-            height: 6px;
-            background-color: #eee;
-            border-radius: 3px;
-            margin-top: 5px;
-            overflow: hidden;
-        }
-
-        .section-progress-fill {
-            height: 100%;
-            background-color: #3498db;
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-
-        /* Tab progress indicators */
-        .tab-progress {
-            display: inline-block;
-            margin-left: 5px;
-            font-size: 12px;
-            color: #666;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Paper Planner: plan, draft and review a paper with your AI agents</title>
+  <meta name="description" content="An open-source app on your own computer. Claude Code, Codex or Kiro help you plan, draft and review a research paper in LaTeX.">
+  <meta property="og:title" content="Research Paper Planner">
+  <meta property="og:description" content="An app on your own computer where your AI agents help you plan, draft and review a research paper.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://anubhavshrimal.github.io/research-paper-planner/site/media/poster-light.webp">
+  <link rel="icon" href="shared/icon.svg">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="site/page.css">
+  <link rel="stylesheet" href="site/landing.css">
 </head>
-
 <body>
-    <!-- GitHub Corner -->
-    <a href="https://github.com/anubhavshrimal/research-paper-planner" class="github-corner"
-        aria-label="View source on GitHub" target="_blank" rel="noopener noreferrer"
-        style="position: absolute; top: 0; right: 0; z-index: 102;">
-        <svg width="80" height="80" viewBox="0 0 250 250"
-            style="fill:#151513; color:#fff; position: absolute; top: 0; border: 0; right: 0;" aria-hidden="true">
-            <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
-            <path
-                d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
-                fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path>
-            <path
-                d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
-                fill="currentColor" class="octo-body"></path>
-        </svg>
-    </a>
-    <style>
-        .github-corner:hover .octo-arm {
-            animation: octocat-wave 560ms ease-in-out
-        }
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="./index.html"><img src="shared/icon.svg" width="26" height="26" alt="">Research Paper Planner</a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="site/docs/index.html">Docs</a></li>
+        <li><a href="questionnaire.html">Questionnaire</a></li>
+        <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      </ul>
+      <a class="button primary" href="#install">Install</a>
+    </nav>
+  </header>
 
-        @keyframes octocat-wave {
-
-            0%,
-            100% {
-                transform: rotate(0)
-            }
-
-            20%,
-            60% {
-                transform: rotate(-25deg)
-            }
-
-            40%,
-            80% {
-                transform: rotate(10deg)
-            }
-        }
-
-        @media (max-width:500px) {
-            .github-corner:hover .octo-arm {
-                animation: none
-            }
-
-            .github-corner .octo-arm {
-                animation: octocat-wave 560ms ease-in-out
-            }
-        }
-    </style>
-
-    <h1 style="position: relative; z-index: 101; margin-top: 10px;">Research Paper Planning Questionnaire</h1>
-
-    <!-- Introduction Section -->
-    <div class="intro-section"
-        style="margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 5px; background-color: #f0f7fb; position: relative;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
-            <h2 style="margin-top: 0; color: #2c3e50; display: flex; align-items: center;">
-                <span style="display: inline-block; margin-right: 10px; font-size: 24px;">ℹ️</span>
-                About This Tool
-            </h2>
-            <button id="toggle-intro"
-                style="background: none; border: none; color: #3498db; cursor: pointer; font-size: 14px; padding: 5px;">
-                Hide Details ▲
-            </button>
+  <main id="main">
+    <section class="hero wrap">
+      <h1>The app where your AI agents help you plan, draft and review a research paper</h1>
+      <div class="intro">
+        <p>It runs on your own computer with the agents you already have. You decide what the paper claims. They draft it in LaTeX from the answers you accept.</p>
+        <div class="actions">
+          <a class="button primary big" href="#install">Install the app</a>
+          <a class="quiet" id="start" href="questionnaire.html">Open the questionnaire</a>
         </div>
+      </div>
+      <div class="film">
+        <figure class="clip" data-video="site/media/film" style="--ratio: 1440 / 900">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="site/media/poster-dark.webp">
+            <img src="site/media/poster-light.webp" width="1440" height="900" fetchpriority="high" alt="The app with the example paper open. The moderator compares what two advisors suggest, and asks which result to keep in the opening.">
+          </picture>
+        </figure>
+        <ol class="unseen" aria-label="What the film shows">
+          <li>Plan your paper with 49 guided questions</li>
+          <li>Compare answers from advisors using Kiro and Codex</li>
+          <li>Choose the answer your writer will use</li>
+          <li>Switch agents and keep the conversation</li>
+          <li>Your writer drafts the paper in LaTeX</li>
+          <li>Build and read the PDF beside your files</li>
+          <li>Check the table and figure together</li>
+          <li>Get a fresh review of the paper</li>
+          <li>Pick an agent for each role</li>
+          <li>The app follows your system theme</li>
+        </ol>
+      </div>
+    </section>
 
-        <div id="intro-content">
-            <p>
-                This questionnaire helps researchers structure and plan their scientific papers through guided
-                reflection questions.
-                Based on <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91"
-                    target="_blank" style="color: #3498db; text-decoration: none; font-weight: bold;">Michael Black's
-                    writing guidance</a>,
-                this tool walks you through the process of:
-            </p>
+    <section class="agents wrap" aria-labelledby="agents-title">
+      <div>
+        <h2 id="agents-title">Works with the agents you already use</h2>
+        <p>Each one keeps its own sign-in and plan. You can give every role a different agent.</p>
+      </div>
+      <ul>
+        <li>Claude Code</li>
+        <li>Codex</li>
+        <li>Kiro</li>
+        <li>Antigravity</li>
+      </ul>
+    </section>
 
-            <ul style="padding-left: 25px; margin-bottom: 20px;">
-                <li><strong>Part 1: Idea Formulation</strong> - Clarify your research idea, core contribution, and
-                    narrative</li>
-                <li><strong>Part 2: Content Preparation</strong> - Plan each section of your paper methodically</li>
-                <li><strong>Part 3: Best Practices</strong> - Consider the reviewer perspective and anticipate questions
-                </li>
-            </ul>
+    <div id="features">
+      <section class="stage wrap" aria-labelledby="plan">
+        <h2 id="plan">Plan the argument</h2>
 
-            <p>
-                Your answers are automatically saved in your browser. You can export your work as PDF, Markdown, or
-                JSON,
-                and import previously saved work. You can also manage multiple questionnaires for different papers.
-            </p>
+        <article class="feature">
+          <header>
+            <h3>Answer 49 questions about your paper</h3>
+            <p>They cover the idea, each section and the final checks. Every question has guidance from Michael Black's writing guide.</p>
+          </header>
+          <figure class="clip" data-video="site/media/clips/01-questions" style="--ratio: 1056 / 640">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/01-questions-dark.webp">
+              <img src="site/media/clips/01-questions-light.webp" width="1056" height="640" loading="lazy" alt="The author's answer to question 1.1, with its guidance below.">
+            </picture>
+          </figure>
+        </article>
 
-            <div style="display: flex; margin-top: 20px; gap: 15px; flex-wrap: wrap;">
-                <button id="get-started"
-                    style="background-color: #3498db; color: white; border: none; border-radius: 4px; padding: 10px 15px; cursor: pointer; display: flex; align-items: center;">
-                    Get Started <span style="margin-left: 5px;">▼</span>
-                </button>
-                <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91" target="_blank"
-                    style="background-color: #f1f1f1; color: #333; text-decoration: none; border: none; border-radius: 4px; padding: 10px 15px; cursor: pointer; display: flex; align-items: center;">
-                    Read Original Blog Post <span style="margin-left: 5px;">↗</span>
-                </a>
-                <!-- GitHub Star Button - (Introduction Section) -->
-                <div style="display: flex; align-items: center;">
-                    <iframe
-                        src="https://ghbtns.com/github-btn.html?user=anubhavshrimal&repo=research-paper-planner&type=star&count=true&size=large"
-                        frameborder="0" scrolling="0" width="170" height="30" title="GitHub Star Button"></iframe>
-                </div>
-            </div>
-        </div>
+        <article class="feature">
+          <header>
+            <h3>Get separate opinions from two advisors</h3>
+            <p>A moderator leads the conversation and asks each advisor on its own. Put them on different agents, such as Kiro and Codex, and compare what they say.</p>
+          </header>
+          <figure class="clip" data-video="site/media/clips/02-advisors" style="--ratio: 1056 / 640">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/02-advisors-dark.webp">
+              <img src="site/media/clips/02-advisors-light.webp" width="1056" height="640" loading="lazy" alt="Two advisors answer the same question side by side. Advisor 1 runs on Kiro and prefers to lead with quality. Advisor 2 runs on Codex and prefers to lead with cost.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <header>
+            <h3>Pick a suggested answer, or edit it</h3>
+            <p>Suggestions wait for you above the message box. Choose one, change its wording, reject it, or send it back with a note. The writer works from the answers you accept.</p>
+          </header>
+          <figure class="clip" data-video="site/media/clips/03-answer" style="--ratio: 1700 / 1040">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/03-answer-dark.webp">
+              <img src="site/media/clips/03-answer-light.webp" width="1700" height="1040" loading="lazy" alt="Two suggested answers to question 2.12. The author changes the wording of the first one and uses it.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <header>
+            <h3>Find related work and check your citations</h3>
+            <p>The literature explorer searches OpenAlex, Semantic Scholar and arXiv, and writes notes on what it finds. The citation expert checks that each reference is real and supports your claim.</p>
+          </header>
+          <figure class="clip" data-video="site/media/clips/09-literature" style="--ratio: 1576 / 900">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/09-literature-dark.webp">
+              <img src="site/media/clips/09-literature-light.webp" width="1576" height="900" loading="lazy" alt="The literature explorer found one match on arXiv for attention in recurrent translation. It links to the paper and to its research notes.">
+            </picture>
+          </figure>
+        </article>
+      </section>
+
+      <div class="band">
+        <section class="stage wrap" aria-labelledby="write">
+          <h2 id="write">Write the paper</h2>
+
+          <article class="feature">
+            <header>
+              <h3>Draft in LaTeX from your answers</h3>
+              <p>The writer drafts every section from the answers you accepted. Where a value is missing, it leaves a red placeholder.</p>
+            </header>
+            <figure class="clip" data-video="site/media/clips/05-draft" style="--ratio: 1056 / 640">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/05-draft-dark.webp">
+                <img src="site/media/clips/05-draft-light.webp" width="1056" height="640" loading="lazy" alt="The introduction that the writer drafted, open as a LaTeX file.">
+              </picture>
+            </figure>
+          </article>
+
+          <article class="feature">
+            <header>
+              <h3>Read the PDF beside your files</h3>
+              <p>Build it with TeX Live, Tectonic or Docker. When a build fails, the error opens the line that caused it, and the last good PDF stays.</p>
+            </header>
+            <figure class="clip" data-video="site/media/clips/06-pdf" style="--ratio: 1056 / 640">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/06-pdf-dark.webp">
+                <img src="site/media/clips/06-pdf-light.webp" width="1056" height="640" loading="lazy" alt="The built PDF. It shows a table and a figure with translation scores and training costs.">
+              </picture>
+            </figure>
+          </article>
+
+          <article class="feature">
+            <header>
+              <h3>Make tables and plots from your results</h3>
+              <p>Add a results file. The agents read the numbers with code, show the figure in the chat, and keep the script beside the paper so you can run it again.</p>
+            </header>
+            <figure class="clip" data-video="site/media/clips/10-results" style="--ratio: 1576 / 900">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/10-results-dark.webp">
+                <img src="site/media/clips/10-results-light.webp" width="1576" height="900" loading="lazy" alt="A plot in the chat, drawn from the results. It compares the translation scores of four models with their training cost.">
+              </picture>
+            </figure>
+          </article>
+        </section>
+      </div>
+
+      <section class="stage wrap" aria-labelledby="review">
+        <h2 id="review">Review it before you submit</h2>
+
+        <article class="feature">
+          <header>
+            <h3>Get reviews from agents that never saw your notes</h3>
+            <p>Reviewers get a copy of the paper and the venue guide, and nothing you said in the chats. The moderator can then compare their reviews with the weaknesses you expected.</p>
+          </header>
+          <figure class="clip" data-video="site/media/clips/07-review" style="--ratio: 1056 / 640">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/07-review-dark.webp">
+              <img src="site/media/clips/07-review-light.webp" width="1056" height="640" loading="lazy" alt="Reviewer 1 gives a strength, a weakness and scores for clarity and evidence.">
+            </picture>
+          </figure>
+        </article>
+      </section>
+
+      <section class="stage wrap" aria-labelledby="control">
+        <h2 id="control">Stay in control</h2>
+
+        <article class="feature">
+          <header>
+            <h3>Change agents mid-conversation</h3>
+            <p>Pick another agent, model or effort under the message box. The new agent gets the conversation so far.</p>
+          </header>
+          <figure class="clip" data-video="site/media/clips/04-model" style="--ratio: 1056 / 640">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/04-model-dark.webp">
+              <img src="site/media/clips/04-model-light.webp" width="1056" height="640" loading="lazy" alt="The menu under the message box lists agents and models. The author opens Codex to move the moderator there.">
+            </picture>
+          </figure>
+        </article>
+
+          <article class="feature">
+            <header>
+              <h3>Ask in a side chat</h3>
+              <p>It knows the conversation and leaves it unchanged until you add it. You can also fork from any reply to try another direction.</p>
+            </header>
+            <figure class="clip" data-video="site/media/clips/11-side-chat" style="--ratio: 1416 / 1050">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/11-side-chat-dark.webp">
+                <img src="site/media/clips/11-side-chat-light.webp" width="1416" height="1050" loading="lazy" alt="A side chat about one sentence of the main chat. The author asks about the base model, and the moderator answers.">
+              </picture>
+            </figure>
+          </article>
+          <article class="feature">
+            <header>
+              <h3>Go back to an earlier message</h3>
+              <p>Restore the files and answers from that moment too, or keep them. You can undo this until you send the next message.</p>
+            </header>
+            <figure class="clip" data-video="site/media/clips/12-go-back" style="--ratio: 1416 / 1120">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/12-go-back-dark.webp">
+                <img src="site/media/clips/12-go-back-light.webp" width="1416" height="1120" loading="lazy" alt="The app asks how to go back. It names introduction.tex as the file that changed since the message, and offers to restore it.">
+              </picture>
+            </figure>
+          </article>
+          <article class="feature">
+            <header>
+              <h3>Choose what each agent may do</h3>
+              <p>The moderator and advisors start as read only, and the writer can edit the paper. Reviewers can never change a file.</p>
+            </header>
+            <figure class="clip" data-video="site/media/clips/13-permissions" style="--ratio: 1416 / 1020">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/13-permissions-dark.webp">
+                <img src="site/media/clips/13-permissions-light.webp" width="1416" height="1020" loading="lazy" alt="The writer asks to edit the outline. The author can allow it once or refuse.">
+              </picture>
+            </figure>
+          </article>
+          <article class="feature">
+            <header>
+              <h3>Set your own writing rules</h3>
+              <p>Add them for every paper, for one venue or for this paper. Guides for NeurIPS, ICML, ACL, EMNLP, AAAI and others are included.</p>
+            </header>
+            <figure class="clip" data-video="site/media/clips/14-guides" style="--ratio: 1288 / 936">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="site/media/clips/14-guides-dark.webp">
+                <img src="site/media/clips/14-guides-light.webp" width="1288" height="936" loading="lazy" alt="A writing rule for this paper. Below it is what the writer gets.">
+              </picture>
+            </figure>
+          </article>
+      </section>
+
+      <section class="stage more wrap" aria-labelledby="more">
+        <h2 id="more">Also in the app</h2>
+        <ul>
+          <li><h3>Open what agents mention</h3><p>Select a file name in a reply to read the file beside the chat.</p></li>
+          <li><h3>Cite a passage</h3><p>Select text in a chat and send it with your comment.</p></li>
+          <li><h3>Queue messages</h3><p>Write the next message while an agent works.</p></li>
+          <li><h3>Start from a task</h3><p>Outlines, titles, captions, a method diagram, a writing check and more.</p></li>
+          <li><h3>Paper checks</h3><p>Lists missing citations, missing figures and leftover placeholders.</p></li>
+          <li><h3>Decisions</h3><p>What you decided, and why, stays beside the chat.</p></li>
+          <li><h3>Work side by side</h3><p>Open several teammates at once, and move or resize them.</p></li>
+          <li><h3>Plain files</h3><p>Each paper is a folder with your LaTeX, notes and chats.</p></li>
+        </ul>
+      </section>
     </div>
 
-    <div class="paper-title-container" style="margin-bottom: 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-            <label for="paper-title" style="font-weight: bold;">Paper/Idea Title:</label>
-            <div class="questionnaire-selector" style="display: flex; align-items: center;">
-                <select id="questionnaire-select"
-                    style="padding: 5px; border: 1px solid #ddd; border-radius: 4px; margin-right: 5px;">
-                    <!-- Will be populated dynamically -->
-                </select>
-                <button id="new-questionnaire" title="Create new questionnaire"
-                    style="padding: 5px 10px; margin-right: 5px;">+</button>
-                <button id="delete-questionnaire" title="Delete current questionnaire"
-                    style="padding: 5px 10px; background-color: #e74c3c;">🗑️</button>
-            </div>
-        </div>
-        <input type="text" id="paper-title" placeholder="Enter the title of your paper or research idea"
-            style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px; box-sizing: border-box;">
-    </div>
-
-    <div class="status-bar">
-        <div>Progress: <span id="progress">0%</span></div>
+    <section class="how wrap" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ol>
+        <li><h3>Start the app</h3><p>It opens in your browser and runs on your computer. Only your computer can reach it, with the key in the link.</p></li>
+        <li><h3>Add your material</h3><p>Notes, drafts, results and figures go into the folder of your paper. You can also start from an empty page.</p></li>
+        <li><h3>Work with your agents</h3><p>The app starts the agents you have installed. You talk to them, accept answers, and read the paper as it grows.</p></li>
+      </ol>
+      <dl>
         <div>
-            <button id="save-button">Save Progress</button>
-            <button id="clear-button" style="background-color: #e74c3c;">Clear Progress</button>
-            <button id="import-button" style="background-color: #9b59b6; margin-right: 5px;">Import</button>
-            <input type="file" id="import-file" accept=".json" style="display: none;">
-            <div class="dropdown" style="display: inline-block; position: relative;">
-                <button id="export-button" class="export-button">Export ▼</button>
-                <div class="dropdown-content"
-                    style="display: none; position: absolute; background-color: #f9f9f9; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 101; right: 0;">
-                    <a href="#" id="export-pdf"
-                        style="color: black; padding: 12px 16px; text-decoration: none; display: block;">Export as
-                        PDF</a>
-                    <a href="#" id="export-markdown"
-                        style="color: black; padding: 12px 16px; text-decoration: none; display: block;">Export as
-                        Markdown</a>
-                    <a href="#" id="export-json"
-                        style="color: black; padding: 12px 16px; text-decoration: none; display: block;">Export as
-                        JSON</a>
-                </div>
-            </div>
+          <dt>Stays on your computer</dt>
+          <dd>Your papers, chats, answers and PDF builds. The app collects nothing.</dd>
         </div>
-    </div>
-
-    <div class="tab-buttons">
-        <button class="tab-button active" data-section="part1">Part 1: Idea Formulation</button>
-        <button class="tab-button" data-section="part2">Part 2: Content Preparation</button>
-        <button class="tab-button" data-section="part3">Part 3: Best Practices</button>
-    </div>
-
-    <!-- Part 1: Idea Formulation and Core Story -->
-    <div id="part1" class="section">
-        <h2>Part 1: Idea Formulation and Core Story</h2>
-        <p>This section focuses on clarifying your research idea, identifying your core contribution, and mapping out
-            your narrative.</p>
-
-        <h3>1. Defining Your Core Idea</h3>
-
-        <div class="question">
-            <div class="question-text">What is the central problem you are trying to solve? (Be specific and concise)
-            </div>
-            <textarea id="q1_1" placeholder="Your answer here..."></textarea>
+        <div>
+          <dt>Goes to your agent's provider</dt>
+          <dd>What you share with an agent, under your own account. It counts toward your plan.</dd>
         </div>
-
-        <div class="question">
-            <div class="question-text">Why is this problem important, and why should anyone care? (Focus on impact and
-                relevance)</div>
-            <textarea id="q1_2" placeholder="Your answer here..."></textarea>
+        <div>
+          <dt>Goes to literature services</dt>
+          <dd>Searches go to OpenAlex, Semantic Scholar and arXiv. Reference lookups go to arXiv and doi.org.</dd>
         </div>
-
-        <div class="question">
-            <div class="question-text">What specific impediment has prevented this from being solved effectively by
-                previous work? (Identify the bottleneck or limitation)</div>
-            <textarea id="q1_3" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What is your hypothesis? Is it clearly testable, and how will you verify its
-                truth or falsity? (Must be a falsifiable statement)</div>
-            <textarea id="q1_4" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What is your "Nugget"? (Your single most important key insight that makes the
-                impossible, possible. This is the "how you see the world differently" aspect.)</div>
-            <textarea id="q1_5" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>2. Understanding Your Audience and Impact</h3>
-
-        <div class="question">
-            <div class="question-text">Who is your primary audience for this paper? (e.g., specific sub-field, general
-                AI/ML researchers, practitioners)</div>
-            <textarea id="q1_6" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">Who will likely build upon your work? (Consider the future impact and potential
-                follow-up research)</div>
-            <textarea id="q1_7" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>3. Crafting Your Narrative (Goal, Problem, Solution)</h3>
-
-        <div class="question">
-            <div class="question-text">What is the "Goal" you will define for the reader, and why is it desirable? (What
-                do you want the reader to desire?)</div>
-            <textarea id="q1_8" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What is the "Problem" you will present that prevents this goal from being
-                achieved? (What creates tension/drama?)</div>
-            <textarea id="q1_9" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What is your "Solution" (your clever idea/Nugget) that overcomes this obstacle?
-                (How do you become the hero?)</div>
-            <textarea id="q1_10" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">Can you outline a layered Goal → Problem → Solution cycle if your paper has
-                multiple insights?</div>
-            <textarea id="q1_11" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>4. Distilling Your Message</h3>
-
-        <div class="question">
-            <div class="question-text">What is your elevator pitch? (Describe your paper's core idea in three sentences
-                or fewer)</div>
-            <textarea id="q1_12" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What is your "teaser" image/figure? (What single visual would explain your core
-                idea to someone instantly?)</div>
-            <textarea id="q1_13" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>5. Related Work and Evaluation</h3>
-
-        <div class="question">
-            <div class="question-text">What are the key previous works directly relevant to your research?</div>
-            <textarea id="q1_14" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">Specifically, where do these previous works fall short, creating a gap for your
-                research? (This illuminates your path forward)</div>
-            <textarea id="q1_15" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">How will you quantitatively evaluate your method? (What metrics, datasets,
-                comparisons?)</div>
-            <textarea id="q1_16" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What is your "demo"? How will you convincingly show that your idea works? (Beyond
-                quantitative metrics, what qualitative demonstration?)</div>
-            <textarea id="q1_17" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="nav-buttons">
-            <div></div> <!-- Empty div for spacing -->
-            <button class="next-button" data-next="part2">Next: Content Preparation</button>
-        </div>
-    </div>
-
-    <!-- Part 2: Section-by-Section Content Preparation -->
-    <div id="part2" class="section hidden">
-        <h2>Part 2: Section-by-Section Content Preparation</h2>
-        <p>This section guides you through preparing the specific content for each part of your paper.</p>
-
-        <h3>1. Title and Acronym</h3>
-
-        <div class="question">
-            <div class="question-text">Brainstorm 3-5 potential titles for your paper. (Aim for short, suggestive
-                poetry)</div>
-            <textarea id="q2_1" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What relevant nouns and verbs describe your method? (For acronym generation)
-            </div>
-            <textarea id="q2_2" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">Based on the above, brainstorm 3-5 potential acronyms. (Aim for catchy,
-                pronounceable, semantic, and searchable)</div>
-            <textarea id="q2_3" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>2. Abstract</h3>
-        <p><em>Using the "Mad Libs" template as a guide, fill in the blanks with your specific content.</em></p>
-
-        <div class="question">
-            <div class="question-text">[Your topic] is widely used in computer vision/AI/etc. and has applications in
-                [your application].</div>
-            <textarea id="q2_4" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">Recent work has addressed this problem by [describe previous approach].</div>
-            <textarea id="q2_5" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">Unfortunately, all of these approaches [describe their key limitation].</div>
-            <textarea id="q2_6" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">In contrast, we [insert your nugget/key insight].</div>
-            <textarea id="q2_7" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">This fixes [the previous problem], however, it does not solve [a new, smaller
-                problem].</div>
-            <textarea id="q2_8" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">Consequently, we develop a novel [your technical contribution].</div>
-            <textarea id="q2_9" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">While promising, [describe a challenge with your solution] is non-trivial.</div>
-            <textarea id="q2_10" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">Therefore, we further [describe your final technical piece].</div>
-            <textarea id="q2_11" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">We evaluate [your method] qualitatively and quantitatively on [your datasets] and
-                find that it is more accurate than the state of the art.</div>
-            <textarea id="q2_12" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>3. Introduction</h3>
-
-        <div class="question">
-            <div class="question-text">How will you state why your topic (X) is important and why it remains unsolved?
-                (Focus on the problem, not your interest)</div>
-            <textarea id="q2_13" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What are your explicit contributions that you will state in the introduction?
-                (e.g., "Our contributions are...")</div>
-            <textarea id="q2_14" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">How will you introduce your "Nugget" and frame it as the solution to the core
-                problem?</div>
-            <textarea id="q2_15" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>4. Previous / Related Work</h3>
-
-        <div class="question">
-            <div class="question-text">What are the main themes or common approaches that group the previous papers
-                you've identified?</div>
-            <textarea id="q2_16" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">How will you structure this section to provide insight into the field's history,
-                leading up to your work, rather than just a list of citations?</div>
-            <textarea id="q2_17" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>5. Experiments / Results / Evaluation</h3>
-
-        <div class="question">
-            <div class="question-text">What are the specific quantitative metrics you will use to evaluate your method?
-            </div>
-            <textarea id="q2_18" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What datasets will you use, and why are they appropriate?</div>
-            <textarea id="q2_19" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What baseline methods or state-of-the-art approaches will you compare against?
-            </div>
-            <textarea id="q2_20" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">How will you present your qualitative results or "demo" to convincingly show your
-                idea works? (e.g., specific examples, visualizations)</div>
-            <textarea id="q2_21" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What are the key findings or takeaways from your experiments that you want to
-                highlight?</div>
-            <textarea id="q2_22" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>6. Discussion / Limitations / Future Work</h3>
-
-        <div class="question">
-            <div class="question-text">What are the clear limitations or weaknesses of your current work? (Be honest and
-                objective)</div>
-            <textarea id="q2_23" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">How will you frame these limitations as clear opportunities for future research?
-            </div>
-            <textarea id="q2_24" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What broader implications or interesting discussions can arise from your results?
-            </div>
-            <textarea id="q2_25" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>7. Conclusion</h3>
-
-        <div class="question">
-            <div class="question-text">How will you succinctly summarize the main contribution and findings of your
-                paper?</div>
-            <textarea id="q2_26" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What is the single most important message you want the reader to take away from
-                your paper?</div>
-            <textarea id="q2_27" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="nav-buttons">
-            <button class="prev-button" data-prev="part1">Previous: Idea Formulation</button>
-            <button class="next-button" data-next="part3">Next: Best Practices</button>
-        </div>
-    </div>
-
-    <!-- Part 3: General Best Practices & Strategy -->
-    <div id="part3" class="section hidden">
-        <h2>Part 3: General Best Practices & Strategy</h2>
-        <p>This section helps you consider the overall approach and reviewer's perspective.</p>
-
-        <h3>1. Thinking Like a Reviewer</h3>
-
-        <div class="question">
-            <div class="question-text">What do you anticipate a reviewer will identify as the key ideas and significance
-                of your work?</div>
-            <textarea id="q3_1" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What do you expect a reviewer to highlight as the strengths of your paper?</div>
-            <textarea id="q3_2" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What potential weaknesses or unsupported claims might a reviewer question? (How
-                will you address or mitigate these?)</div>
-            <textarea id="q3_3" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <h3>2. Readiness and Risks</h3>
-
-        <div class="question">
-            <div class="question-text">Do you have all the necessary data to support your claims and evaluations?</div>
-            <textarea id="q3_4" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="question">
-            <div class="question-text">What are the key risks to completing this paper on time or with the desired
-                results? (e.g., missing data, unresolved bugs, lack of specific expertise)</div>
-            <textarea id="q3_5" placeholder="Your answer here..."></textarea>
-        </div>
-
-        <div class="nav-buttons">
-            <button class="prev-button" data-prev="part2">Previous: Content Preparation</button>
-            <div></div> <!-- Empty div for spacing -->
-        </div>
-    </div>
-
-    <!-- Info Sidebar -->
-    <div class="info-sidebar" id="info-sidebar">
-        <div class="info-sidebar-header">
-            <div class="info-sidebar-title">Writing Guidance</div>
-            <div class="info-sidebar-close" id="info-sidebar-close">&times;</div>
-        </div>
-        <div class="info-sidebar-content" id="info-sidebar-content">
-            <!-- Content will be dynamically populated -->
-        </div>
-    </div>
-
-    <!-- Load guidance content -->
-    <script src="guidance-part1.js"></script>
-    <script src="guidance-part2.js"></script>
-    <script src="guidance-part3.js"></script>
-    <script src="guidance-loader.js"></script>
-    <script src="script.js"></script>
-
-    <!-- Footer -->
-    <footer
-        style="margin-top: 40px; padding: 20px; text-align: center; border-top: 1px solid #ddd; color: #666; font-size: 14px;">
-        <p>
-            <!-- GitHub Star Button - (Footer) -->
-            <span style="margin: 0 5px; display: inline-block; vertical-align: middle;">
-                <iframe
-                    src="https://ghbtns.com/github-btn.html?user=anubhavshrimal&repo=research-paper-planner&type=star&count=true&size=large"
-                    frameborder="0" scrolling="0" width="170" height="30" title="GitHub Star Button"></iframe>
-            </span> |
-            Based on <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91"
-                target="_blank" rel="noopener noreferrer" style="color: #3498db; text-decoration: none;">Michael Black's
-                writing guidance</a> |
-            &copy; 2025
-        </p>
-    </footer>
+      </dl>
+    </section>
+
+    <section class="install wrap" id="install" aria-labelledby="install-title">
+      <div>
+        <h2 id="install-title">Install the app</h2>
+        <p>You need <a href="https://nodejs.org/">Node.js</a> 22.18 or later, and <a href="https://claude.com/product/claude-code">Claude Code</a>, <a href="https://github.com/openai/codex">Codex</a>, <a href="https://kiro.dev/cli">Kiro</a> or <a href="https://antigravity.google">Antigravity</a>, already signed in. LaTeX is optional.</p>
+        <p>Then open the link that the terminal prints, and choose <strong>Open the example</strong> to look around.</p>
+        <p><a href="site/docs/index.html">Read how to get started</a></p>
+      </div>
+      <div class="commands">
+        <div class="bar"><span>Terminal</span><button class="button" type="button" id="copy" aria-live="polite" hidden>Copy commands</button></div>
+        <pre><code id="commands">git clone https://github.com/anubhavshrimal/research-paper-planner.git
+cd research-paper-planner/app
+npm install
+npm start</code></pre>
+      </div>
+    </section>
+
+    <section class="online wrap" aria-labelledby="online">
+      <div>
+        <h2 id="online">Use the questionnaire online</h2>
+        <p>Fill in the same 49 questions in your browser, without an account or an agent. Your answers stay in your browser, and you can import them into the app later.</p>
+      </div>
+      <a class="button big" href="questionnaire.html">Fill it in online</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>The questions and guidance come from Michael Black's <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91">Writing a good scientific paper</a>.</p>
+    <ul>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      <li><a href="site/docs/index.html">Docs</a></li>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner/blob/main/LICENSE">MIT License</a></li>
+    </ul>
+  </footer>
+  <script src="site/papers.js"></script>
+  <script src="site/clips.js"></script>
+  <script src="site/copy.js"></script>
+  <script src="site/landing.js"></script>
 </body>
-
 </html>

@@ -1,0 +1,184 @@
+.pdf {
+  flex: 1;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdfbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  flex: none;
+}
+
+.pdfbar .button {
+  margin-inline: 4px;
+}
+
+.pdfbar [aria-pressed="true"] {
+  background: var(--sunk);
+}
+
+.pdfpage {
+  white-space: nowrap;
+}
+
+.pdfpage input {
+  width: 38px;
+  padding: 2px 4px;
+  text-align: center;
+}
+
+.pdfscale {
+  min-width: 40px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pdfpages {
+  position: relative;
+  flex: 1;
+  background: var(--sunk);
+}
+
+.pdfscroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+/* What PDF.js needs for its pages, text and links. Its own stylesheet (Apache License 2.0) also styles the page around them. */
+.pdfViewer {
+  --scale-factor: 1;
+  color-scheme: only light;
+  padding-top: 10px;
+}
+
+.pdfViewer .page {
+  --user-unit: 1;
+  --total-scale-factor: calc(var(--scale-factor) * var(--user-unit));
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  position: relative;
+  direction: ltr;
+  margin: 0 auto 10px;
+  background: #fff;
+}
+
+.pdfViewer .canvasWrapper {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.pdfViewer canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  contain: content;
+}
+
+.pdf .textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.pdf .textLayer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.pdf .textLayer > :not(.markedContent),
+.pdf .textLayer .markedContent span:not(.markedContent) {
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  z-index: 1;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.pdf .textLayer .markedContent {
+  display: contents;
+}
+
+.pdf .textLayer ::selection {
+  background: color-mix(in srgb, AccentColor, transparent 50%);
+  color: transparent;
+}
+
+.pdf .textLayer br::selection {
+  background: transparent;
+}
+
+.pdf .textLayer .endOfContent {
+  position: absolute;
+  inset: 100% 0 0;
+  z-index: 0;
+  cursor: default;
+  user-select: none;
+}
+
+.pdf .textLayer.selecting .endOfContent {
+  top: 0;
+}
+
+.pdf .annotationLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+.pdf .annotationLayer section {
+  position: absolute;
+  pointer-events: auto;
+  box-sizing: border-box;
+  transform-origin: 0 0;
+}
+
+.pdf .textLayer.selecting ~ .annotationLayer section {
+  pointer-events: none;
+}
+
+.pdf .annotationLayer .linkAnnotation > a {
+  position: absolute;
+  inset: 0;
+}
+
+.pdf .annotationLayer .linkAnnotation > a:hover {
+  background: rgb(255 255 0 / 0.2);
+}
+
+.pdf [data-main-rotation="90"] {
+  transform: rotate(90deg) translateY(-100%);
+}
+
+.pdf [data-main-rotation="180"] {
+  transform: rotate(180deg) translate(-100%, -100%);
+}
+
+.pdf [data-main-rotation="270"] {
+  transform: rotate(270deg) translateX(-100%);
+}

@@ -1,0 +1,17 @@
+\section*{What did the training buy?}
+The base Transformer scored 27.3 BLEU at an estimated training cost of
+$3.3\times10^{18}$ floating-point operations. The larger model added
+1.1 BLEU at about seven times the estimated computation.
+Table~\ref{tab:results} and Figure~\ref{fig:cost} use four entries
+from the source paper's Table~2 for English-to-German translation.
+
+\input{tables/results}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/translation-cost.png}
+\caption{Translation score versus estimated training cost. Farther left
+means less computation. The horizontal axis uses a logarithmic scale. Data from
+Vaswani et al., arXiv:1706.03762v7, Table~2.}
+\label{fig:cost}
+\end{figure}

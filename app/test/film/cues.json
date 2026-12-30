@@ -1,0 +1,12 @@
+[
+  {"shot":"01-questions","text":"Plan your paper with 49 guided questions","camera":[0,0,1440,900],"edge":"bottom","span":0.35,"subjects":["question","answer-box","guidance"]},
+  {"shot":"02-advisors","text":"Compare answers from advisors using Kiro and Codex","camera":[242,0,1198,748.75],"edge":"bottom","span":0.40,"subjects":["advisor-1-answer","advisor-1-composer","advisor-1-model","advisor-2-answer","advisor-2-composer","advisor-2-model"]},
+  {"shot":"03-answer","text":"Choose the answer your writer will use","camera":[360,245,1048,655],"edge":"top","span":0.40,"subjects":["option-1","option-2","picked-option","moderator-composer","moderator-model","use-answer"]},
+  {"shot":"04-model","text":"Switch agents and keep the conversation","camera":[310,235,1064,665],"edge":"top","span":0.40,"subjects":["moderator-composer","moderator-model","model-menu"]},
+  {"shot":"05-draft","text":"Your writer drafts the paper in LaTeX","camera":[400,0,1040,650],"edge":"bottom","span":0.38,"subjects":["latex"]},
+  {"shot":"06-pdf","text":"Build and read the PDF beside your files","camera":[515,0,925,578.125],"edge":"bottom","span":0.38,"subjects":["rebuild","build-status","page-title"]},
+  {"shot":"06-pdf","text":"Check the table and figure together","camera":[456,182,984,615],"edge":"bottom","span":0.38,"subjects":["results-table","results-figure"]},
+  {"shot":"07-review","text":"Get a fresh review of the paper","camera":[325,0,1000,625],"edge":"bottom","span":0.40,"subjects":["review"]},
+  {"shot":"08-team","text":"Pick an agent for each role","camera":[120,0,1320,825],"edge":"bottom","span":0.38,"subjects":["moderator-name","moderator-agent","moderator-model","advisor-1-name","advisor-1-agent","advisor-1-model","advisor-2-name","advisor-2-agent","advisor-2-model","literature-explorer-name","literature-explorer-agent","literature-explorer-model"]},
+  {"shot":"08-team","text":"The app follows your system theme","camera":[120,0,1320,825],"edge":"bottom","span":0.38,"subjects":["appearance","moderator-model","advisor-1-model","advisor-2-model","literature-explorer-model"]}
+]

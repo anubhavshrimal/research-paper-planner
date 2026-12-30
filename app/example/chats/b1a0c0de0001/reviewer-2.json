@@ -1,0 +1,38 @@
+{
+ "roleId": "reviewer-2",
+ "turns": [
+  {
+   "id": "e3b",
+   "at": "2026-12-08T17:00:00.000Z",
+   "endedAt": "2026-12-08T17:06:00.000Z",
+   "harness": "codex",
+   "cwd": "",
+   "seen": 1
+  }
+ ],
+ "messages": [
+  {
+   "id": "e00000000020",
+   "from": "you",
+   "text": "**Fresh review**",
+   "at": "2026-12-08T17:00:00.000Z",
+   "status": "done",
+   "turn": "e3b",
+   "via": {
+    "harness": "codex",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000021",
+   "from": "reviewer-2",
+   "text": "Why replace convolution as well as recurrence? Your draft explains how one encoder position can reach another, but ConvS2S already trains across positions in parallel. Compare how many layers a distant word must cross under local convolutions and under self-attention. (Source §4, Table 1)",
+   "at": "2026-12-08T17:06:00.000Z",
+   "status": "done",
+   "turn": "e3b"
+  }
+ ],
+ "queue": [],
+ "news": [],
+ "inherited": 0
+}

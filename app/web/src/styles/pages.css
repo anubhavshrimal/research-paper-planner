@@ -1,0 +1,260 @@
+.withguide.open.wide {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 52%);
+}
+
+.taskline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--sunk);
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.taskline p {
+  flex: 1;
+}
+
+.ghead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.ghead .button {
+  font-size: 13px;
+  padding-block: 4px;
+}
+
+.question .split .button {
+  font-size: 13px;
+  padding-block: 3px;
+}
+
+.suggestion {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  display: grid;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.suggestion kbd {
+  display: none;
+}
+
+.suggestion .md,
+.options .md {
+  font-size: 14px;
+}
+
+.drop {
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.drop span {
+  flex-basis: 100%;
+  text-align: center;
+  font-weight: 400;
+}
+
+.drop:hover,
+.drop.over {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+.checks {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+
+.checks b {
+  display: inline-block;
+  min-width: 48px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.checks .problem b {
+  color: var(--bad);
+}
+
+.filelist {
+  margin-top: 8px;
+}
+
+.filelist li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.filelist button {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.filelist button:hover,
+.filelist .on {
+  color: var(--accent);
+}
+
+.filelist .icon {
+  color: var(--muted);
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+}
+
+.task {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px;
+}
+
+.task > p {
+  flex: 1;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.task .pre {
+  max-height: 240px;
+  overflow: auto;
+  margin: 6px 0;
+}
+
+.task .button {
+  padding-block: 5px;
+}
+
+.guides {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 28px;
+}
+
+.guides nav {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+.guides nav button {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.guides nav button:hover {
+  background: var(--sunk);
+}
+
+.guides nav [aria-current] {
+  background: var(--sunk);
+  font-weight: 600;
+}
+
+.guides section {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.guides section > .seg {
+  justify-self: start;
+}
+
+.guides h3 {
+  margin-top: 12px;
+}
+
+.levels {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lv {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 5px;
+  padding: 1px 8px;
+  background: var(--sunk);
+}
+
+.lv.every {
+  background: light-dark(#d7f0dd, #1f4a2c);
+}
+
+.lv.venue {
+  background: light-dark(#d3e6f1, #1d3c4e);
+}
+
+.lv.paper {
+  background: light-dark(#fdeab0, #53430f);
+}
+
+.levels .pre {
+  margin-top: 4px;
+}
+
+.roles {
+  display: grid;
+  gap: 10px;
+}
+
+.role {
+  padding: 12px 14px;
+}
+
+.role .row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.3fr 1fr 32px;
+  gap: 8px;
+}
+
+.role .name {
+  font-weight: 600;
+}
+
+.role details,
+.role > p {
+  margin-top: 9px;
+  color: var(--muted);
+}
+
+.role textarea {
+  margin-top: 7px;
+  color: var(--text);
+}
+
+.at-team section > p {
+  margin-top: 10px;
+}

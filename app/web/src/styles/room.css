@@ -1,0 +1,154 @@
+.page {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.page.at-room,
+.page.at-questions,
+.page.at-files {
+  overflow: hidden;
+}
+
+.column.wide {
+  max-width: 1060px;
+}
+
+.room {
+  height: 100%;
+  display: flex;
+}
+
+.talk {
+  flex: 1;
+}
+
+.panel {
+  width: 340px;
+  max-width: 70vw;
+  flex: none;
+  border-left: 1px solid var(--line);
+}
+
+.panel:has(> .sidehead, > .fileview) {
+  width: 42%;
+  min-width: 380px;
+}
+
+.talk,
+.chat,
+.panel,
+.splitview {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.chat {
+  flex: 1;
+}
+
+.splitview {
+  flex: 1;
+}
+
+.roombar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 5px;
+  flex: none;
+  min-height: 44px;
+}
+
+.threadname {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.maintag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 5px;
+  padding: 1px 6px;
+  flex: none;
+}
+
+.divide {
+  flex: none;
+  width: 7px;
+  margin: 0 -3px;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.divide.down {
+  width: auto;
+  height: 7px;
+  margin: -3px 0;
+  cursor: row-resize;
+}
+
+.divide:hover,
+.divide:focus-visible,
+.dragging .divide:active {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  outline: 0;
+}
+
+.dragging {
+  user-select: none;
+}
+
+.dragging iframe {
+  pointer-events: none;
+}
+
+.parent {
+  display: flex;
+  align-items: center;
+  max-width: 180px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-width: 0;
+}
+
+.talk > .people,
+.panel > .people {
+  padding: 4px 12px 7px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.people button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.people button:hover {
+  background: var(--sunk);
+}
+
+.people [aria-selected="true"],
+.people [aria-selected="true"]:hover {
+  background: var(--text);
+  color: var(--bg);
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review the paper - Research Paper Planner</title>
+  <meta name="description" content="Get reviews from agents that see only the paper, compare them with your own view, and check the writing.">
+  <link rel="icon" href="../../shared/icon.svg">
+  <link rel="stylesheet" href="../../shared/theme.css">
+  <link rel="stylesheet" href="../page.css">
+  <link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="../../index.html"><img src="../../shared/icon.svg" width="26" height="26" alt="">Research Paper Planner</a>
+      <ul>
+        <li><a href="../../index.html#features">Features</a></li>
+        <li><a href="index.html">Docs</a></li>
+        <li><a href="../../questionnaire.html">Questionnaire</a></li>
+        <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      </ul>
+      <a class="button primary" href="index.html#install">Install</a>
+    </nav>
+  </header>
+  <main class="docs wrap" id="main">
+    <nav class="pages" aria-label="Docs">
+      <ul>
+          <li><a href="index.html">Get started</a></li>
+          <li><a href="plan.html">Plan</a></li>
+          <li><a href="write.html">Write</a></li>
+          <li><a href="review.html" aria-current="page">Review</a></li>
+          <li><a href="control.html">Stay in control</a></li>
+          <li><a href="agents.html">Agents and permissions</a></li>
+          <li><a href="files.html">Files and privacy</a></li>
+          <li><a href="problems.html">Problems and fixes</a></li>
+      </ul>
+    </nav>
+    <article>
+      <h1>Review the paper</h1>
+      <p class="lede">A fresh reviewer sees the paper as a stranger would. It gets a copy of the paper, and none of your notes, answers or chats.</p>
+      <ul class="contents" aria-label="On this page">
+          <li><a href="#fresh">Get a fresh review</a></li>
+          <li><a href="#sees">What a reviewer can see</a></li>
+          <li><a href="#compare">Compare the reviews with your view</a></li>
+          <li><a href="#writing">Check the writing</a></li>
+        </ul>
+
+      <section id="fresh" data-covers="Fresh reviews, and the comparison with the author's view">
+        <h2>Get a fresh review</h2>
+        <ol>
+          <li><a href="write.html#draft">Draft the paper</a>, or put a PDF in the <code>paper</code> folder of your paper.</li>
+          <li>In <strong>Tasks</strong>, open <strong>Fresh review</strong>.</li>
+          <li>Press Enter to start it. You cannot add a message, because it could influence the reviewers.</li>
+        </ol>
+        <figure class="clip" data-video="../media/clips/07-review" style="--ratio: 1056 / 640">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../media/clips/07-review-dark.webp">
+            <img src="../media/clips/07-review-light.webp" width="1056" height="640" loading="lazy" alt="Reviewer 1 gives a strength, a weakness and scores for clarity and evidence.">
+          </picture>
+        </figure>
+        <p>Each reviewer writes a separate report with strengths, weaknesses, missing experiments, questions and scores. The reports are saved in <code>notes/reviews/</code>. After the review, you can ask a reviewer about it in the same chat.</p>
+        <p>Start a fresh review again after you change the paper. The reviewers start over with the new version. The scores are one reader's estimate, not a prediction.</p>
+      </section>
+
+      <section id="sees" data-covers="Reviewers are read only and see only the paper">
+        <h2>What a reviewer can see</h2>
+        <p>A reviewer works in a separate folder. The folder has a copy of the paper without its outline, and the guide for your venue. You cannot give a reviewer permission to change files.</p>
+        <p>The app also tells each agent to block a reviewer from reading other files. This keeps the review unbiased, but it is not a security boundary. <a href="agents.html#limits">What each agent cannot do</a> says which agents can review.</p>
+      </section>
+
+      <section id="compare">
+        <h2>Compare the reviews with your view</h2>
+        <ol>
+          <li>In <strong>Questions</strong>, open <strong>Final checks</strong> and answer the five questions. Write what you expect the reviewers to say.</li>
+          <li>Select <strong>Compare with a fresh review</strong>.</li>
+          <li>Press Enter to start it.</li>
+        </ol>
+        <p>The reviewers judge the paper first, without your answers. Then the moderator puts your view beside theirs and says what you missed and what to fix first.</p>
+        <p>If the app closes before the reviews finish, the waiting message says so. Select <strong>Run the reviews again</strong> to continue.</p>
+      </section>
+
+      <section id="writing">
+        <h2>Check the writing</h2>
+        <p>Open <strong>Writing check</strong> in <strong>Tasks</strong>. The writer lists vague, exaggerated or machine-sounding text, with a better version of each. It changes nothing until you ask. For missing citations, figures and values, use the <a href="write.html#checks">paper checks</a>.</p>
+      </section>
+      <nav class="next" aria-label="Other pages">
+          <a href="write.html">Previous: Write</a>
+          <a href="control.html">Next: Stay in control</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="wrap">
+    <p>The questions and guidance come from Michael Black's <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91">Writing a good scientific paper</a>.</p>
+    <ul>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner/blob/main/LICENSE">MIT License</a></li>
+    </ul>
+  </footer>
+  <script src="../clips.js"></script>
+</body>
+</html>

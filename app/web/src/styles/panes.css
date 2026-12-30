@@ -1,0 +1,104 @@
+.panes-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panes-bar .chip {
+  padding: 3px 11px;
+  font-size: 13px;
+}
+
+.panes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.prow {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.prow + .divide.down + .prow {
+  border-top: 1px solid var(--line);
+}
+
+.pane {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 260px;
+  position: relative;
+  container-type: size;
+}
+
+.pane + .divide + .pane {
+  border-left: 1px solid var(--line);
+}
+
+.pane.lifted {
+  opacity: 0.5;
+}
+
+.droparea {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border: 2px solid var(--accent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.droparea.left {
+  right: 50%;
+}
+
+.droparea.right {
+  left: 50%;
+}
+
+.droparea.top {
+  bottom: 65%;
+}
+
+.droparea.bottom {
+  top: 65%;
+}
+
+.pane > header {
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px 5px 14px;
+  min-height: 36px;
+  border-bottom: 1px solid var(--line);
+  background: var(--sunk);
+  font-size: 14px;
+}
+
+.pane > header b {
+  flex: 1;
+}
+
+.pane .ask-card .inner {
+  max-height: min(36dvh, max(84px, 100cqh - 330px));
+}
+
+.panes .messages {
+  padding: 14px;
+  font-size: 14px;
+}
+
+.panes .composer-wrap {
+  padding: 4px 10px 10px;
+}

@@ -1,0 +1,38 @@
+{
+ "roleId": "reviewer-1",
+ "turns": [
+  {
+   "id": "e3a",
+   "at": "2026-12-08T17:00:00.000Z",
+   "endedAt": "2026-12-08T17:05:00.000Z",
+   "harness": "claude",
+   "cwd": "",
+   "seen": 1
+  }
+ ],
+ "messages": [
+  {
+   "id": "e00000000018",
+   "from": "you",
+   "text": "**Fresh review**",
+   "at": "2026-12-08T17:00:00.000Z",
+   "status": "done",
+   "turn": "e3a",
+   "via": {
+    "harness": "claude",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000019",
+   "from": "reviewer-1",
+   "text": "Does big save training computation against a single convolutional model? Your table puts big at 2.3 × 10¹⁹ operations and single ConvS2S at 9.6 × 10¹⁸. Big scores higher but costs more on this comparison. The text only compares big with base. Name the baseline before making a cost claim. (Source Table 2)",
+   "at": "2026-12-08T17:05:00.000Z",
+   "status": "done",
+   "turn": "e3a"
+  }
+ ],
+ "queue": [],
+ "news": [],
+ "inherited": 0
+}

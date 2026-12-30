@@ -1,0 +1,209 @@
+{
+ "roleId": "moderator",
+ "turns": [
+  {
+   "id": "e0",
+   "at": "2026-12-01T17:05:00.000Z",
+   "endedAt": "2026-12-01T17:07:00.000Z",
+   "harness": "claude",
+   "cwd": "",
+   "seen": 1
+  },
+  {
+   "id": "e1",
+   "at": "2026-12-02T17:10:00.000Z",
+   "endedAt": "2026-12-02T17:12:00.000Z",
+   "harness": "claude",
+   "cwd": "",
+   "seen": 1
+  },
+  {
+   "id": "e2",
+   "at": "2026-12-05T18:20:00.000Z",
+   "endedAt": "2026-12-05T18:24:00.000Z",
+   "harness": "claude",
+   "cwd": "",
+   "seen": 1
+  },
+  {
+   "id": "e4",
+   "at": "2026-12-09T16:05:00.000Z",
+   "endedAt": "2026-12-09T16:10:00.000Z",
+   "harness": "claude",
+   "cwd": "",
+   "seen": 1
+  }
+ ],
+ "messages": [
+  {
+   "id": "e00000000001",
+   "from": "you",
+   "text": "**Read my material**\n\nI’m rebuilding a plan from the published paper. Which part of my note needs a narrower claim?",
+   "at": "2026-12-01T17:05:00.000Z",
+   "status": "done",
+   "turn": "e0",
+   "via": {
+    "harness": "claude",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000002",
+   "from": "moderator",
+   "text": "Your [notes](library/notes.md) list the feed-forward layers and positional encodings alongside attention. What exactly did attention replace?",
+   "at": "2026-12-01T17:07:00.000Z",
+   "status": "done",
+   "turn": "e0"
+  },
+  {
+   "id": "e00000000003",
+   "from": "you",
+   "text": "Ask the advisors whether I can describe the architecture as attention alone.",
+   "at": "2026-12-02T17:10:00.000Z",
+   "status": "done",
+   "turn": "e1",
+   "via": {
+    "harness": "claude",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000004",
+   "from": "moderator",
+   "text": "I’ll compare their answers against Section 3.",
+   "at": "2026-12-02T17:12:00.000Z",
+   "status": "done",
+   "turn": "e1"
+  },
+  {
+   "id": "e00000000005",
+   "from": "moderator",
+   "text": "What does the architecture change? Is 'attention alone' a fair description?",
+   "at": "2026-12-02T17:12:00.000Z",
+   "status": "done",
+   "turn": "e1",
+   "ask": {
+    "to": "advisor-1",
+    "reply": "It removes the recurrent path between positions. In the encoder one word can draw information directly from another in the same layer. (§4, Table 1)"
+   }
+  },
+  {
+   "id": "e00000000006",
+   "from": "moderator",
+   "text": "What does the architecture change? Is 'attention alone' a fair description?",
+   "at": "2026-12-02T17:12:00.000Z",
+   "status": "done",
+   "turn": "e1",
+   "ask": {
+    "to": "advisor-2",
+    "reply": "Attention replaces recurrent steps between input positions. Feed-forward layers and positional encodings still help represent each word. (§§3.3, 3.5, 4) When generating a translation, the decoder still produces one token at a time. (§3)"
+   }
+  },
+  {
+   "id": "e00000000007",
+   "from": "moderator",
+   "text": "",
+   "at": "2026-12-02T17:12:00.000Z",
+   "status": "done",
+   "turn": "e1",
+   "proposalId": "e0000000000a"
+  },
+  {
+   "id": "e00000000008",
+   "from": "moderator",
+   "text": "Keep the claim about how information moves between words. Section 3 gives attention a specific job inside a larger model.",
+   "at": "2026-12-02T17:12:00.000Z",
+   "status": "done",
+   "turn": "e1"
+  },
+  {
+   "id": "e00000000013",
+   "from": "you",
+   "text": "Which test result should I use to illustrate that claim?",
+   "at": "2026-12-05T18:20:00.000Z",
+   "status": "done",
+   "turn": "e2",
+   "via": {
+    "harness": "claude",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000014",
+   "from": "moderator",
+   "text": "",
+   "at": "2026-12-05T18:24:00.000Z",
+   "status": "done",
+   "turn": "e2",
+   "show": {
+    "path": "notes/shown/translation-cost.html",
+    "title": "Translation score and training cost",
+    "height": 315
+   }
+  },
+  {
+   "id": "e00000000015",
+   "from": "moderator",
+   "text": "The plot uses four English-to-German results from Table 2. Base beats the convolutional ensemble on BLEU while using less estimated training computation. Big scores higher still. [See the data](library/results.csv).",
+   "at": "2026-12-05T18:24:00.000Z",
+   "status": "done",
+   "turn": "e2"
+  },
+  {
+   "id": "e00000000022",
+   "from": "you",
+   "text": "The reviewers asked me to compare costs against ConvS2S and explain what changed beyond parallel training. Which result should lead the introduction?",
+   "at": "2026-12-09T16:05:00.000Z",
+   "status": "done",
+   "turn": "e4",
+   "via": {
+    "harness": "claude",
+    "model": ""
+   }
+  },
+  {
+   "id": "e00000000023",
+   "from": "moderator",
+   "text": "For English-to-German, which result would you put in the first sentence? Read Table 2.",
+   "at": "2026-12-09T16:10:00.000Z",
+   "status": "done",
+   "turn": "e4",
+   "ask": {
+    "to": "advisor-1",
+    "reply": "Lead with the score. The big Transformer reaches 28.4 BLEU. The best earlier ensemble in Table 2 reaches 26.36. Name the test set so a reader can check the comparison."
+   }
+  },
+  {
+   "id": "e00000000024",
+   "from": "moderator",
+   "text": "For English-to-German, which result would you put in the first sentence? Read Table 2.",
+   "at": "2026-12-09T16:10:00.000Z",
+   "status": "done",
+   "turn": "e4",
+   "ask": {
+    "to": "advisor-2",
+    "reply": "Lead with training cost. Base reaches 27.3 BLEU with an estimated 3.3 × 10¹⁸ operations. Big gains 1.1 BLEU but uses about seven times the training computation. Those are different reasons to pick a model. (Table 2)"
+   }
+  },
+  {
+   "id": "e00000000025",
+   "from": "moderator",
+   "text": "",
+   "at": "2026-12-09T16:10:00.000Z",
+   "status": "done",
+   "turn": "e4",
+   "proposalId": "e0000000000b"
+  },
+  {
+   "id": "e00000000027",
+   "from": "moderator",
+   "text": "Advisor 1 leads with big’s score. Advisor 2 leads with base’s cost. Reviewer 1 asks which ConvS2S baseline you mean. Reviewer 2 wants the difference between convolution and self-attention explained. Which result would you keep in the opening?",
+   "at": "2026-12-09T16:10:00.000Z",
+   "status": "done",
+   "turn": "e4"
+  }
+ ],
+ "queue": [],
+ "news": [],
+ "inherited": 0
+}

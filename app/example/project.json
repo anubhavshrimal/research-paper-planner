@@ -1,0 +1,366 @@
+{
+ "id": "example",
+ "title": "Attention Is All You Need (a reader’s reconstruction)",
+ "venue": "neurips",
+ "rules": {
+  "general": "Name the language pair and model size with each score. Cite the table or section. Describe this as a reader’s reconstruction."
+ },
+ "createdAt": "2026-12-01T17:00:00.000Z",
+ "updatedAt": "2026-12-09T16:10:00.000Z",
+ "answers": {
+  "q1_1": {
+   "text": "Can a model translate a sentence without recurrent or convolutional layers? The Transformer tests this on machine translation. (§§1, 3, 6.1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_2": {
+   "text": "Training on long sequences makes the cost of processing one position after another matter. A model that trains across positions in parallel can use the hardware differently. (§§1, 4)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_3": {
+   "text": "In a recurrent layer, the state at a position depends on the state at the previous position. That dependency limits parallel computation within one training example. (§1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_4": {
+   "text": "My hypothesis is that, on WMT 2014 English-to-German translation, the base Transformer beats the single ConvS2S model on test BLEU while using fewer estimated training operations. If either comparison fails, the hypothesis fails. (§6.1, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_5": {
+   "text": "A translation model can connect distant words directly through attention, without passing information along a recurrent chain. (§§3.2, 4)",
+   "at": "2026-12-02T17:12:00.000Z",
+   "by": "moderator",
+   "before": "Self-attention lets one word use information from another. (§3.2.3)",
+   "threadId": "b1a0c0de0001"
+  },
+  "q1_6": {
+   "text": "I would write for researchers comparing architectures for machine translation. Explain what changes in the encoder and decoder before presenting the test scores. (§§3.1, 6.1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_7": {
+   "text": "For a reader working on a different sequence task, point to the English constituency parsing experiment as an example beyond translation. (§6.3, Table 4)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_8": {
+   "text": "Train a translation model efficiently while preserving the information a word needs from the rest of the sentence. (§§1, 4)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_9": {
+   "text": "Recurrent layers transmit information step by step. With ordinary local convolutions, distant words need multiple layers to affect one another. (§§2, 4)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_10": {
+   "text": "Use self-attention to mix information across positions. Give the model positional information separately and keep the decoder from seeing future outputs. (§§3.1, 3.2, 3.5)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_11": {
+   "text": "First remove the recurrent chain. Then supply the word order it used to encode. The Transformer adds position signals to the token embeddings. (§3.5)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_12": {
+   "text": "The Transformer translates without recurrent or convolutional layers. Its big model led the English-to-German systems in Table 2. Its base model took fewer estimated training operations than the single ConvS2S model. (§3, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_13": {
+   "text": "For this example, plot English-to-German BLEU against estimated training operations. Label the base and big models separately so the reader can see the trade-off. (Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_14": {
+   "text": "Bahdanau, Cho, and Bengio add attention to recurrent translation. Gehring and colleagues use a convolutional sequence model. Both appear in the paper’s account of prior work. (§§1, 2, 3.2.3, references 2 and 9)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_15": {
+   "text": "Recurrence limits parallelism over positions during training. Convolution supports parallel computation, but connecting distant positions takes multiple local operations. (§4, Table 1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_16": {
+   "text": "Use BLEU, a translation score based on overlap with reference text, and estimated floating-point operations for training. Name the language pair and model size beside each number. (§6.1, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q1_17": {
+   "text": "Use the published test results and the appendix’s attention examples. A pattern in one sentence illustrates which positions a head attends to. It cannot establish translation quality on its own. (§6.1, appendix)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_1": {
+   "text": "Reader’s working titles: Attention for Translation Without Recurrence; What Does a Recurrent Layer Buy?; Translation Quality and the Cost of Training. The published title is Attention Is All You Need. (Title page, §1, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_2": {
+   "text": "Nouns: token, position, query, key, value, head, encoder, decoder. Verbs: attend, mask, weight, combine, translate. (§§3.1–3.2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_4": {
+   "text": "A translation system maps a sequence in one language to a sequence in another. (§1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_5": {
+   "text": "Recurrent encoder-decoder systems already used attention to select parts of the source sentence during decoding. Convolutional alternatives also supported attention. (§§1, 2, 3.2.3)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_6": {
+   "text": "A recurrent layer must compute earlier states before later ones. Local convolutions can process positions together, but information from distant positions crosses several layers. (§4, Table 1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_7": {
+   "text": "A translation model can connect distant words directly through attention, without passing information along a recurrent chain. (§4)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_8": {
+   "text": "Removing recurrence also removes its built-in notion of position. Attention still needs a way to distinguish the order of the input words. (§3.5)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_9": {
+   "text": "Build an encoder and decoder with attention and position-wise feed-forward layers. Add a positional encoding to each input embedding. (§§3.1, 3.3, 3.5)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_10": {
+   "text": "In training, the decoder has the target sentence available. When predicting the next token, it must avoid looking ahead. (§3.1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_11": {
+   "text": "Shift the target embeddings and mask future positions in decoder self-attention. At inference, generate each next token from the earlier outputs. (§§3, 3.1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_12": {
+   "text": "On the English-to-German test, the Transformer gets a higher BLEU score than the earlier systems in the comparison. (Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_13": {
+   "text": "The time spent waiting for earlier positions limits how a recurrent translation model can use parallel hardware. (§1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_14": {
+   "text": "Describe the architecture, its direct connections between positions, and the translation results with their training costs. Keep the experiment on parsing separate. (§§3, 4, 6)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_15": {
+   "text": "Start with two words far apart in a sentence. In one self-attention layer they can influence each other directly. Contrast that path with a recurrent chain. (§4, Table 1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_16": {
+   "text": "Group prior work by how it moves information between positions: recurrent steps, convolutional layers, or attention. (§§1–2, 4)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_17": {
+   "text": "Begin with attention over a recurrent encoder’s states. Then introduce convolutions as a parallel alternative. End with the question of using attention for the representations themselves. (§§1, 2, 3.2.3)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_18": {
+   "text": "Report test BLEU and estimated training operations for the same language pair. If reporting elapsed time, give the model and hardware as well. (§§5.2, 6.1, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_19": {
+   "text": "WMT 2014 English-to-German and English-to-French supply sentence pairs and established comparisons. This example follows the English-to-German test set throughout. (§§5.1, 6.1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_20": {
+   "text": "Compare the base and big Transformers with the single and ensemble ConvS2S results. The ensemble is the strongest earlier English-to-German entry in Table 2. (Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_21": {
+   "text": "Figure 3 shows several encoder heads attending to the distant words that complete a phrase. Explain what those heads connect in that sentence. Use Table 2 for the evidence about translation quality. (Appendix, Figure 3, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_22": {
+   "text": "On English-to-German, base scores 27.3 BLEU and big scores 28.4. Big uses more estimated training operations than base. These are two operating points, each with its own score and cost. (Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_23": {
+   "text": "Self-attention compares all pairs of positions and its cost grows quadratically with sequence length. Output generation still happens one token at a time. (§3, §4 Table 1)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_24": {
+   "text": "Test restricted attention on longer inputs and explore ways to make decoding less sequential. The conclusion lists both as future work. (§7)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_25": {
+   "text": "The parsing experiment suggests that the same architecture can work beyond translation. Keep the conclusion specific to the tasks evaluated. (§6.3, Table 4)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_26": {
+   "text": "The Transformer replaces recurrent and convolutional layers with attention and feed-forward layers. On WMT 2014 English-to-German translation, the big model scores 28.4 BLEU. (§3, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q2_27": {
+   "text": "A model can translate well without recurrence. How much training it takes depends on the configuration. (§3, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q3_1": {
+   "text": "I expect a reviewer to ask whether the central claim is about the architecture or one score. I would lead with the architecture and support it with Table 2. (§3, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q3_2": {
+   "text": "The result includes both a quality comparison and an estimate of the computation used for training. A reader can compare the models on both. (§6.1, Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q3_3": {
+   "text": "A reviewer could object to saying that attention alone translates a sentence. The model uses feed-forward layers, positional information and an autoregressive decoder. (§§3, 3.3, 3.5)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  },
+  "q3_4": {
+   "text": "The published table supports comparisons of the listed systems. It does not give a matched training budget or a confidence interval for the BLEU difference. (Table 2)",
+   "at": "2026-12-01T17:00:00.000Z",
+   "by": "you",
+   "before": ""
+  }
+ },
+ "proposals": [
+  {
+   "id": "e0000000000a",
+   "questionId": "q1_5",
+   "text": "A translation model can connect distant words directly through attention, without passing information along a recurrent chain. (§§3.2, 4)",
+   "reason": "Name the connection that replaces the recurrent chain.",
+   "options": [
+    {
+     "text": "A translation model can connect distant words directly through attention, without passing information along a recurrent chain. (§§3.2, 4)",
+     "from": "moderator"
+    },
+    {
+     "text": "Self-attention connects words directly across the input sentence. (§4)",
+     "from": "advisor-1"
+    },
+    {
+     "text": "Attention replaces recurrent steps between input positions. Feed-forward layers and positional encodings still help represent each word. (§§3.3, 3.5, 4)",
+     "from": "advisor-2"
+    }
+   ],
+   "many": false,
+   "by": "moderator",
+   "at": "2026-12-02T17:12:00.000Z",
+   "status": "accepted",
+   "threadId": "b1a0c0de0001",
+   "turn": "e1"
+  },
+  {
+   "id": "e0000000000b",
+   "questionId": "q2_12",
+   "text": "The big Transformer scored 28.4 BLEU on WMT 2014 English-to-German translation. (Table 2)",
+   "reason": "Table 2 supports both leads on WMT 2014 English-to-German. Choose which result your introduction should explain first.",
+   "options": [
+    {
+     "text": "The big Transformer scored 28.4 BLEU on WMT 2014 English-to-German translation. (Table 2)",
+     "from": "advisor-1"
+    },
+    {
+     "text": "On WMT 2014 English-to-German translation, the base Transformer scored 27.3 BLEU at an estimated training cost of 3.3 × 10¹⁸ floating-point operations. (Table 2)",
+     "from": "advisor-2"
+    }
+   ],
+   "many": false,
+   "by": "moderator",
+   "at": "2026-12-09T16:09:00.000Z",
+   "status": "open",
+   "threadId": "b1a0c0de0001",
+   "turn": "e4"
+  }
+ ],
+ "decisions": [
+  {
+   "text": "Use English-to-German for the worked example.",
+   "reason": "Table 2 reports both quality and estimated training cost for the base and big Transformers, single ConvS2S, and its ensemble on this task.",
+   "rejected": "Combining different translation tasks in one comparison.",
+   "at": "2026-12-01T17:00:00.000Z"
+  },
+  {
+   "text": "Describe training cost as an estimate.",
+   "reason": "Section 6.1 estimates training operations from time, hardware count and sustained throughput.",
+   "rejected": "Calling the values measured energy use.",
+   "at": "2026-12-01T17:00:00.000Z"
+  }
+ ],
+ "log": [
+  {
+   "seq": 1,
+   "text": "Opened a reader’s reconstruction of the published Transformer paper."
+  }
+ ],
+ "example": true
+}

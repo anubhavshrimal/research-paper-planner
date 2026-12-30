@@ -1,0 +1,365 @@
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --gutter: clamp(20px, 5.55vw, 80px);
+  --gap: 24px;
+  /* The height of the navigation, and what stays free above and below a clip. */
+  --top: 65px;
+  --beside: 48px;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--top) + 24px);
+}
+
+body {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+ol,
+dl,
+dd,
+pre,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ol {
+  list-style: none;
+}
+
+img,
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline-width: 3px;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), 1440px);
+  margin-inline: auto;
+}
+
+/* At 1440 pixels the pictures of the app have their real size. */
+@media (max-width: 1700px) {
+  .wrap {
+    max-width: 1280px;
+  }
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--panel);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.button {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 15px;
+  justify-content: center;
+}
+
+.button.big {
+  min-height: 48px;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+.button.primary:hover {
+  background: color-mix(in srgb, var(--accent), var(--text) 14%);
+  border-color: transparent;
+}
+
+/* Navigation */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 64px;
+}
+
+.top ul {
+  display: flex;
+  gap: 4px;
+}
+
+.top ul a,
+.name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.top ul a {
+  padding-inline: 12px;
+}
+
+.top ul a:hover {
+  color: var(--text);
+}
+
+.name {
+  gap: 10px;
+  margin-right: auto;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.name img {
+  width: 26px;
+}
+
+/* Commands */
+
+.commands {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.commands .bar {
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 9px 10px 9px 24px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.commands pre {
+  padding: 24px;
+  white-space: pre-wrap;
+}
+
+.commands code {
+  font-size: 15px;
+  line-height: 2;
+}
+
+/* A clip: its poster and the video over it. The button to pause it is outside the picture. */
+
+.clip {
+  position: relative;
+  /* The whole clip fits in the window. */
+  width: min(100%, max(260px, 100svh - var(--top) - var(--beside)) * (var(--ratio)));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow:
+    0 1px 2px light-dark(#4a35220d, #0004),
+    0 24px 60px -28px light-dark(#4a352240, #000a);
+}
+
+.clip video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.clip video.on {
+  opacity: 1;
+}
+
+/* On a narrow screen a tap on the clip shows it on the whole screen. */
+.clip .enlarge {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+}
+
+.clip video:fullscreen {
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .clip .enlarge {
+    display: block;
+  }
+}
+
+.pause {
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 12px 0 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sunk);
+  color: var(--text);
+}
+
+.pause[hidden] {
+  display: none;
+}
+
+.pause:hover {
+  color: var(--accent);
+}
+
+.pause::before {
+  content: "";
+  width: 12px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+
+.pause.playing::before {
+  clip-path: polygon(0 0, 33% 0, 33% 100%, 67% 100%, 67% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Footer */
+
+footer.wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 48px;
+  margin-top: clamp(64px, 6vw, 88px);
+  padding-block: 28px 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+footer a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .top nav {
+    gap: 12px;
+  }
+  .top ul {
+    gap: 0;
+  }
+  footer.wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --top: 0px;
+  }
+  .top {
+    position: static;
+  }
+  .top nav {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 10px;
+  }
+  .top ul {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .top ul a {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .commands .bar {
+    padding-left: 18px;
+  }
+  .commands pre {
+    padding: 18px;
+  }
+  .commands code {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}

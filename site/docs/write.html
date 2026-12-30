@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write the paper - Research Paper Planner</title>
+  <meta name="description" content="Add your material, draft the paper in LaTeX, make tables and plots, and build the PDF in Research Paper Planner.">
+  <link rel="icon" href="../../shared/icon.svg">
+  <link rel="stylesheet" href="../../shared/theme.css">
+  <link rel="stylesheet" href="../page.css">
+  <link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="../../index.html"><img src="../../shared/icon.svg" width="26" height="26" alt="">Research Paper Planner</a>
+      <ul>
+        <li><a href="../../index.html#features">Features</a></li>
+        <li><a href="index.html">Docs</a></li>
+        <li><a href="../../questionnaire.html">Questionnaire</a></li>
+        <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      </ul>
+      <a class="button primary" href="index.html#install">Install</a>
+    </nav>
+  </header>
+  <main class="docs wrap" id="main">
+    <nav class="pages" aria-label="Docs">
+      <ul>
+          <li><a href="index.html">Get started</a></li>
+          <li><a href="plan.html">Plan</a></li>
+          <li><a href="write.html" aria-current="page">Write</a></li>
+          <li><a href="review.html">Review</a></li>
+          <li><a href="control.html">Stay in control</a></li>
+          <li><a href="agents.html">Agents and permissions</a></li>
+          <li><a href="files.html">Files and privacy</a></li>
+          <li><a href="problems.html">Problems and fixes</a></li>
+      </ul>
+    </nav>
+    <article>
+      <h1>Write the paper</h1>
+      <p class="lede">The writer drafts in LaTeX from the answers you accepted. You can edit the same files yourself at any time.</p>
+      <ul class="contents" aria-label="On this page">
+          <li><a href="#add-files">Add your material</a></li>
+          <li><a href="#draft">Draft the paper</a></li>
+          <li><a href="#figures">Make tables and figures</a></li>
+          <li><a href="#open-files">Open a file from the chat</a></li>
+          <li><a href="#pdf">Build the PDF</a></li>
+          <li><a href="#build-errors">Fix a build error</a></li>
+          <li><a href="#checks">Check the paper before you submit</a></li>
+        </ul>
+
+      <section id="add-files" data-covers="Add files with the button or by dropping them, and see them by kind">
+        <h2>Add your material</h2>
+        <p>Open <strong>Files</strong>. Drop your files on the page, or click the box to choose them. Notes, drafts, results, figures, PDFs and <code>.bib</code> files all help. A file can be up to 100 MB.</p>
+        <p>The page lists the files of your paper in three groups:</p>
+        <ul>
+          <li><strong>Library</strong> has the files that you added. The agents read them.</li>
+          <li><strong>Paper</strong> has the LaTeX, tables, figures and references.</li>
+          <li><strong>Notes</strong> has the literature notes and reviews that the agents wrote.</li>
+        </ul>
+        <p>Select a file to read it beside the list. You can edit the files in your own editor. If you change a file outside the app, reload the page to see the change.</p>
+      </section>
+
+      <section id="draft">
+        <h2>Draft the paper</h2>
+        <ol>
+          <li>In <strong>Tasks</strong>, open <strong>Outline</strong>. The writer plans the sections and gives each one a number of pages.</li>
+          <li>Read the outline, and tell the writer what to change.</li>
+          <li>Open <strong>Draft the paper</strong>, and press Enter to start it.</li>
+        </ol>
+        <figure class="clip" data-video="../media/clips/05-draft" style="--ratio: 1056 / 640">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../media/clips/05-draft-dark.webp">
+            <img src="../media/clips/05-draft-light.webp" width="1056" height="640" loading="lazy" alt="The introduction that the writer drafted, open as a LaTeX file.">
+          </picture>
+        </figure>
+        <p>The writer works from your accepted answers and decisions. When an answer is too thin for a section, it asks you instead of filling the gap. A value that is not known yet becomes a red placeholder in the PDF.</p>
+        <p>These tasks change a paper that you already have:</p>
+        <ul>
+          <li><strong>Write or revise one part</strong> changes one section, the abstract or a detail that you name. The rest stays as it is.</li>
+          <li><strong>Adapt to my venue</strong> changes the emphasis, length and required sections. Choose the new venue in the sidebar first. The writer keeps a copy of the old version in <code>notes/before-venue-change/</code>.</li>
+        </ul>
+        <p>If your venue has its own LaTeX template, add its files to the library before you start. Without them, the writer uses the standard <code>article</code> class. To set rules for the writing itself, see <a href="control.html#rules">Set your own writing rules</a>.</p>
+      </section>
+
+      <section id="figures" data-covers="See a page or a figure in the chat">
+        <h2>Make tables and figures</h2>
+        <p>Add your results file to the library. Then open one of these tasks and say which file to use and what to show:</p>
+        <ul>
+          <li><strong>Table from my data</strong> makes a LaTeX table with a caption.</li>
+          <li><strong>Plot from my data</strong> makes a figure, and keeps the script beside it so that you can run it again.</li>
+          <li><strong>Method diagram</strong> draws a diagram that you can edit, in TikZ or SVG.</li>
+          <li><strong>Improve captions</strong> rewrites each caption to say what the figure or table shows.</li>
+        </ul>
+        <figure class="clip" data-video="../media/clips/10-results" style="--ratio: 1576 / 900">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../media/clips/10-results-dark.webp">
+            <img src="../media/clips/10-results-light.webp" width="1576" height="900" loading="lazy" alt="A plot in the chat, drawn from the results. It compares the translation scores of four models with their training cost.">
+          </picture>
+        </figure>
+        <p>The writer is told to read every number with code and never to retype it. Still compare the numbers with your data before you submit.</p>
+        <p>An agent can show a figure or a small HTML page in the chat. Select <strong>Open beside the chat</strong> to keep it in view while you talk. HTML pages are shown without scripts. To use a page that needs them, download it and open it in your browser.</p>
+      </section>
+
+      <section id="open-files" data-covers="Open a file that an agent mentions">
+        <h2>Open a file from the chat</h2>
+        <p>When an agent names a file of your paper, the name is a link. Select it to open the file beside the chat, at the line that the agent mentioned. For Markdown, CSV and HTML files, you can switch between <strong>View</strong> and <strong>Source</strong>.</p>
+      </section>
+
+      <section id="pdf" data-covers="Build the PDF and read it beside the paper | LaTeX runs with its safety flags, and without the network in Docker">
+        <h2>Build the PDF</h2>
+        <p>In <strong>Files</strong>, select <strong>Build the PDF</strong>. In the Room, select <strong>+</strong> at the top of the side panel, then <strong>PDF</strong>. You can stop a build while it runs. When the paper changes after a build, the app says so, and you can select <strong>Rebuild</strong>.</p>
+        <figure class="clip" data-video="../media/clips/06-pdf" style="--ratio: 1056 / 640">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../media/clips/06-pdf-dark.webp">
+            <img src="../media/clips/06-pdf-light.webp" width="1056" height="640" loading="lazy" alt="The built PDF. It shows a table and a figure with translation scores and training costs.">
+          </picture>
+        </figure>
+        <p>You need one of the programs below. The app uses the first one that it finds, and never installs one itself.</p>
+        <table class="stack">
+          <thead><tr><th scope="col">Program</th><th scope="col">Good to know</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>latexmk</code></th><td>Comes with <a href="https://tug.org/texlive/">TeX Live</a> and <a href="https://tug.org/mactex/">MacTeX</a>. The result is the same as on Overleaf.</td></tr>
+            <tr><th scope="row"><a href="https://tectonic-typesetting.github.io/">Tectonic</a></th><td>One small program. Spacing and the page count can differ from Overleaf. It asks before it downloads packages.</td></tr>
+            <tr><th scope="row">Docker</th><td>Run <code>docker pull texlive/texlive</code> first. It takes about 6 GB.</td></tr>
+          </tbody>
+        </table>
+        <p class="warning"><strong>Build only papers whose authors you trust.</strong> LaTeX that runs outside Docker can read any file that you can read, and put it in the PDF. An agent asks you before it starts such a build, unless it has <strong>Full access</strong>. In Docker, LaTeX has no network and sees only a copy of the paper.</p>
+        <h3>What the app supports</h3>
+        <ul>
+          <li>Papers build with pdfLaTeX. For XeLaTeX, put <code>% !TEX program = xelatex</code> in the main file. LuaLaTeX is not supported.</li>
+          <li>If several files could be the paper, name the right one <code>main.tex</code>.</li>
+          <li>Shell escape and <code>latexmkrc</code> files are always off. Packages that need them, such as <code>minted</code>, do not work.</li>
+          <li>A build stops after 3 minutes, or after 15 minutes when Tectonic downloads packages.</li>
+        </ul>
+      </section>
+
+      <section id="build-errors" data-covers="See each build error at its line, and keep the last good PDF">
+        <h2>Fix a build error</h2>
+        <p>When a build fails, the app lists the errors. Each error in your own files names the file and line. Select it to open that line. The last PDF that worked stays below the list.</p>
+        <p>To get help, select <strong>Ask the writer to fix it</strong>, then press Enter. For the full output of LaTeX, select <strong>Build log</strong>.</p>
+      </section>
+
+      <section id="checks" data-covers="Checks on the paper">
+        <h2>Check the paper before you submit</h2>
+        <p>Once a paper has LaTeX files, <strong>Files</strong> also shows <strong>Paper checks</strong>. An item marked <strong>Fix</strong> is a problem:</p>
+        <ul>
+          <li>a citation that is not in the bibliography</li>
+          <li>a <code>\ref</code> that points to nothing</li>
+          <li>a figure file that is missing</li>
+          <li>a placeholder without a value</li>
+        </ul>
+        <p>An item marked <strong>Check</strong> may be fine, such as a reference that is never cited, a figure that the text never mentions, or a TODO. The checks do not read your argument, and agents make mistakes, so check every claim, number and citation yourself. For that, <a href="review.html">get a fresh review</a>.</p>
+      </section>
+      <nav class="next" aria-label="Other pages">
+          <a href="plan.html">Previous: Plan</a>
+          <a href="review.html">Next: Review</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="wrap">
+    <p>The questions and guidance come from Michael Black's <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91">Writing a good scientific paper</a>.</p>
+    <ul>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner/blob/main/LICENSE">MIT License</a></li>
+    </ul>
+  </footer>
+  <script src="../clips.js"></script>
+</body>
+</html>
