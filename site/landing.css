@@ -1,0 +1,445 @@
+/* Hero */
+
+.hero {
+  padding-top: clamp(40px, 5vw, 72px);
+}
+
+.hero h1 {
+  font-size: clamp(38px, 4.62vw, 74px);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px 64px;
+  margin-top: 28px;
+}
+
+.intro p {
+  max-width: 35em;
+  color: var(--muted);
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+}
+
+.intro .actions {
+  flex: none;
+  gap: 12px 24px;
+}
+
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.quiet:hover {
+  text-decoration-color: var(--accent);
+}
+
+.film {
+  margin-top: clamp(32px, 3.6vw, 52px);
+}
+
+/* The heading ends where the film does. */
+.hero > .intro {
+  max-width: calc((100svh - var(--top) - var(--beside)) * 1.6);
+  min-width: min(100%, 860px);
+}
+
+/* The button of a clip, beside its heading */
+
+.feature > header {
+  position: relative;
+  padding: 6px 84px 0 0;
+}
+
+.feature .pause {
+  position: absolute;
+  inset: 0 24px auto auto;
+  margin: 0;
+}
+
+.band .pause {
+  background: #3a3632;
+  color: inherit;
+}
+
+/* Agents */
+
+.agents {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 32px var(--gap);
+  margin-top: 56px;
+  padding-block: 48px;
+  border-block: 1px solid var(--line);
+}
+
+.agents h2 {
+  max-width: 15em;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.agents p {
+  max-width: 24em;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.agents ul {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.agents li {
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+
+/* Features */
+
+.stage {
+  padding-top: clamp(88px, 10vw, 152px);
+}
+
+.stage > h2,
+.how h2,
+.install h2 {
+  font-size: clamp(38px, 4.6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.042em;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: 24px;
+  margin-top: max(120px, 26svh);
+}
+
+.feature > .clip {
+  align-self: start;
+}
+
+.stage > h2 + .feature {
+  margin-top: clamp(32px, 3.4vw, 52px);
+}
+
+.feature h3 {
+  font-size: clamp(25px, 2.15vw, 34px);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+.feature header p {
+  max-width: 36em;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.more ul,
+.how ol {
+  display: grid;
+  gap: 40px var(--gap);
+  margin-top: 48px;
+}
+
+.more ul {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.more li,
+.how li {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.more h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.more p {
+  max-width: 17em;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* The one dark part of the page */
+
+.band {
+  margin-top: clamp(88px, 10vw, 152px);
+  padding-block: clamp(72px, 7.5vw, 112px);
+  background: #24211e;
+  color: #f2eee8;
+  --muted: #b8b0a6;
+}
+
+.band .stage,
+.band + .stage {
+  padding-top: 0;
+}
+
+/* How it works */
+
+.how,
+.install {
+  margin-top: clamp(88px, 10vw, 152px);
+}
+
+.how ol {
+  grid-template-columns: repeat(3, 1fr);
+  counter-reset: step;
+}
+
+.how li {
+  counter-increment: step;
+}
+
+.how li::before {
+  content: counter(step);
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.how h3 {
+  margin-top: 8px;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.how li p {
+  max-width: 24em;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.how dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 56px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.how dl div {
+  padding: 28px;
+}
+
+.how dl div + div {
+  border-left: 1px solid var(--line);
+}
+
+.how dt {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.how dd {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* Install */
+
+.install {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 40px var(--gap);
+  align-items: center;
+}
+
+.install p {
+  max-width: 28em;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.install h2 + p {
+  margin-top: 24px;
+}
+
+.install strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Questionnaire and footer */
+
+.online {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px 48px;
+  margin-top: clamp(72px, 8vw, 120px);
+  padding: 40px clamp(24px, 3.4vw, 48px);
+  border-radius: 14px;
+  background: var(--tint);
+}
+
+.online h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.online p {
+  max-width: 40em;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.online .button {
+  flex: none;
+}
+
+@media (max-width: 1080px) {
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .agents,
+  .feature,
+  .install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feature {
+    --beside: 260px;
+  }
+  .feature > header {
+    padding: 0 60px 0 0;
+  }
+  .feature .pause {
+    right: 0;
+  }
+  .more ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .how ol,
+  .how dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .how ol {
+    gap: 28px;
+  }
+  .how dl div {
+    padding: 22px;
+  }
+  .how dl div + div {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .online {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .agents ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .agents {
+    gap: 20px;
+    margin-top: 28px;
+    padding-block: 28px;
+  }
+  .agents ul {
+    gap: 16px;
+  }
+  .stage {
+    padding-top: 72px;
+  }
+  .stage > h2 + .feature {
+    margin-top: 20px;
+  }
+  .feature {
+    gap: 18px;
+    margin-top: 72px;
+  }
+  .feature header p {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .band {
+    margin-top: 64px;
+    padding-block: 56px;
+  }
+  .more ul,
+  .how ol {
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .more li,
+  .how li {
+    padding-top: 0;
+    border: 0;
+  }
+  .more p {
+    max-width: none;
+    margin-top: 2px;
+  }
+  .how,
+  .install {
+    margin-top: 72px;
+  }
+  .how li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+  }
+  .how li p {
+    grid-column: 2;
+    margin-top: 4px;
+    font-size: 16px;
+  }
+  .how h3 {
+    margin: 0;
+    font-size: 19px;
+  }
+  .how dl {
+    margin-top: 28px;
+  }
+  .how dl div {
+    padding: 16px 18px;
+  }
+  .install {
+    gap: 24px;
+  }
+  .online {
+    margin-top: 56px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .more ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get started - Research Paper Planner</title>
+  <meta name="description" content="Install Research Paper Planner, open the example paper, create or import a paper, and change the start-up settings.">
+  <link rel="icon" href="../../shared/icon.svg">
+  <link rel="stylesheet" href="../../shared/theme.css">
+  <link rel="stylesheet" href="../page.css">
+  <link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="../../index.html"><img src="../../shared/icon.svg" width="26" height="26" alt="">Research Paper Planner</a>
+      <ul>
+        <li><a href="../../index.html#features">Features</a></li>
+        <li><a href="index.html">Docs</a></li>
+        <li><a href="../../questionnaire.html">Questionnaire</a></li>
+        <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      </ul>
+      <a class="button primary" href="index.html#install">Install</a>
+    </nav>
+  </header>
+  <main class="docs wrap" id="main">
+    <nav class="pages" aria-label="Docs">
+      <ul>
+          <li><a href="index.html" aria-current="page">Get started</a></li>
+          <li><a href="plan.html">Plan</a></li>
+          <li><a href="write.html">Write</a></li>
+          <li><a href="review.html">Review</a></li>
+          <li><a href="control.html">Stay in control</a></li>
+          <li><a href="agents.html">Agents and permissions</a></li>
+          <li><a href="files.html">Files and privacy</a></li>
+          <li><a href="problems.html">Problems and fixes</a></li>
+      </ul>
+    </nav>
+    <article>
+      <h1>Get started</h1>
+      <p class="lede">Install the app, look around in the example, then create your own paper.</p>
+      <ul class="contents" aria-label="On this page">
+          <li><a href="#install">Install the app</a></li>
+          <li><a href="#start">Start and stop it</a></li>
+          <li><a href="#example">Open the example</a></li>
+          <li><a href="#import">Create or import a paper</a></li>
+          <li><a href="#remote">Run it on another computer</a></li>
+          <li><a href="#settings">Start-up settings</a></li>
+        </ul>
+
+      <section id="install">
+        <h2>Install the app</h2>
+        <p>You need these programs:</p>
+        <ul>
+          <li><a href="https://nodejs.org/">Node.js</a> 22.18 or later.</li>
+          <li>At least one agent, already signed in: <a href="https://claude.com/product/claude-code">Claude Code</a>, <a href="https://github.com/openai/codex">Codex</a>, <a href="https://kiro.dev/cli">Kiro</a> or <a href="https://antigravity.google">Antigravity</a>.</li>
+          <li>LaTeX, only to <a href="write.html#pdf">build the PDF</a>.</li>
+        </ul>
+        <p>Run these commands in a terminal:</p>
+        <div class="commands">
+          <div class="bar"><span>Terminal</span><button class="button" type="button" id="copy" aria-live="polite" hidden>Copy commands</button></div>
+          <pre><code id="commands">git clone https://github.com/anubhavshrimal/research-paper-planner.git
+cd research-paper-planner/app
+npm install
+npm start</code></pre>
+        </div>
+      </section>
+
+      <section id="start" data-covers="Start the app, use another folder or port, refuse a second copy">
+        <h2>Start and stop it</h2>
+        <p>Run <code>npm start</code> in <code>research-paper-planner/app</code>. The app opens in your browser. If it does not, open the link that the terminal prints. The link contains your access key, so do not share it.</p>
+        <p>To stop the app, press Ctrl+C in the terminal. The agents stop with it, and your papers are already saved.</p>
+        <p>To get a newer version, stop the app and run these commands:</p>
+        <div class="commands"><pre><code>git pull
+npm install
+npm start</code></pre></div>
+      </section>
+
+      <section id="example" data-covers="Open the example, duplicate and delete papers">
+        <h2>Open the example</h2>
+        <p>On the start page, select <strong>Open the example</strong>. It follows the published paper <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>, with answers, conversations, a draft and reviews. The conversations are illustrative. The original authors did not write or endorse the example.</p>
+        <p>You can change anything in it, because it is your own copy. If you delete it, you can open it again.</p>
+      </section>
+
+      <section id="import" data-covers="Create a paper | Import the website's file, export it again">
+        <h2>Create or import a paper</h2>
+        <p>To start a new paper, type a working title or idea on the start page. Choose a venue, then select <strong>Create</strong>. You can change both later. The app opens <strong>Files</strong>, where you <a href="write.html#add-files">add your material</a>.</p>
+        <p>To continue from the <a href="../../questionnaire.html">questionnaire on this website</a>:</p>
+        <ol>
+          <li>In the questionnaire, select <strong>Download</strong>, then <strong>JSON, for the app</strong>. You do not need to finish it first.</li>
+          <li>On the start page of the app, select <strong>Import its JSON file</strong>.</li>
+          <li>Choose the file. Your title, venue and answers appear in a new paper.</li>
+        </ol>
+        <p>To go the other way, select <strong>Export</strong> on the <strong>Questions</strong> page. The file has your title, venue and answers, but no files or conversations.</p>
+        <p>The start page lists your papers. The two buttons beside each one duplicate or delete it. A duplicate has the files and answers without the conversations. A deleted paper moves to the <code>trash</code> folder, so you can still get it back.</p>
+      </section>
+
+      <section id="remote">
+        <h2>Run it on another computer</h2>
+        <p>The app accepts connections only from the computer that it runs on. If that is a remote computer, forward the port from your own computer:</p>
+        <div class="commands"><pre><code>ssh -L 4310:127.0.0.1:4310 your-machine</code></pre></div>
+        <p>Then open the link that the app printed on the remote computer.</p>
+      </section>
+
+      <section id="settings">
+        <h2>Start-up settings</h2>
+        <p>Set these environment variables when you start the app. For example, <code>PORT=4311 npm start</code> uses another port.</p>
+        <table class="stack">
+          <thead><tr><th scope="col">Variable</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>PORT</code></th><td>Uses another port. The default is 4310.</td></tr>
+            <tr><th scope="row"><code>RPP_HOME</code></th><td>Keeps your papers in another folder. The default is <code>~/.research-paper-planner</code>.</td></tr>
+            <tr><th scope="row"><code>RPP_NO_OPEN</code></th><td>Set it to <code>1</code> to stop the browser from opening.</td></tr>
+            <tr><th scope="row"><code>RPP_CLAUDE_PATH</code><br><code>RPP_CODEX_PATH</code><br><code>RPP_KIRO_PATH</code><br><code>RPP_ANTIGRAVITY_PATH</code></th><td>The agent program to run, if it is not on your <code>PATH</code>.</td></tr>
+            <tr><th scope="row"><code>RPP_LATEX_PATH</code></th><td>The <code>latexmk</code> or <code>tectonic</code> to use, instead of the first one that the app finds.</td></tr>
+            <tr><th scope="row"><code>S2_API_KEY</code></th><td>Your Semantic Scholar key, for higher search limits.</td></tr>
+            <tr><th scope="row"><code>RPP_ALLOWED_HOST</code></th><td>One extra host name, for a proxy on the same computer that signs people in.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <nav class="next" aria-label="Other pages">
+          <a href="plan.html">Next: Plan</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="wrap">
+    <p>The questions and guidance come from Michael Black's <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91">Writing a good scientific paper</a>.</p>
+    <ul>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner/blob/main/LICENSE">MIT License</a></li>
+    </ul>
+  </footer>
+  <script src="../copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questionnaire · Research Paper Planner</title>
+  <meta name="description" content="49 questions that help you plan a research paper, based on Michael Black's writing guide. Your answers stay in your browser.">
+  <link rel="icon" href="shared/icon.svg">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="site/site.css">
+  <link rel="stylesheet" href="site/questionnaire.css">
+</head>
+<body class="planner">
+  <a class="skip" href="#title">Skip to questionnaire</a>
+  <nav class="top" aria-label="Main">
+    <a class="name" href="index.html"><img src="shared/icon.svg" width="25" height="25" alt="">Research Paper Planner</a>
+    <a href="site/docs/index.html">Docs</a>
+    <a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a>
+  </nav>
+  <noscript><p>Enable JavaScript to fill in the questionnaire and download your answers.</p></noscript>
+  <div class="withguide" id="layout">
+    <main class="column">
+      <header class="head">
+        <h1>Questionnaire</h1>
+        <details class="download">
+          <summary class="button primary">Download</summary>
+          <div class="menu">
+            <button id="json">JSON, for the app</button>
+            <button id="markdown">Markdown</button>
+            <button id="pdf">Print or save as PDF</button>
+          </div>
+        </details>
+      </header>
+      <p class="credit">Based on Michael Black's <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91">Writing a good scientific paper</a>. Your answers are saved in this browser only, so download a copy to keep them safe.</p>
+      <label class="field">Working title<input id="title" placeholder="Working title"></label>
+      <details class="settings">
+        <summary>Manage papers and venue</summary>
+        <div class="bar">
+          <select id="papers" aria-label="Your papers"></select>
+          <button class="button" id="new">New</button>
+          <button class="button" id="import">Import</button>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <button class="button" id="delete">Delete</button>
+        </div>
+        <label class="field">Venue<select id="venue"></select></label>
+      </details>
+      <div>
+        <p class="status small muted"><span id="progress"></span><span id="saved" role="status" tabindex="-1"></span></p>
+        <button id="recover" class="button" hidden>Save as new paper</button>
+        <div class="meter"><i id="meter"></i></div>
+      </div>
+      <section id="conflicts" aria-labelledby="conflict-title" hidden>
+        <h2 id="conflict-title">Choose an answer to keep</h2>
+        <p>Two tabs edited the same answer. Downloads include each version until you choose.</p>
+        <div id="conflict-choices"></div>
+      </section>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Parts of the questionnaire"></div>
+      <div id="parts"></div>
+      <button class="button next" id="next">Next part</button>
+      <p class="note">To continue with agents, <a href="site/docs/index.html#import">import your answers in the local app</a>.</p>
+    </main>
+    <aside class="guidepanel" id="guide" aria-label="Question guidance" hidden>
+      <header><b><span class="n" id="guide-number"></span>Guidance</b><button class="ib" id="guide-close" aria-label="Close guidance" title="Close guidance"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <div class="body"><p class="muted" id="guide-question"></p><div class="md" id="guide-text"></div></div>
+    </aside>
+  </div>
+  <div class="print" id="print"></div>
+  <script src="shared/questions.js"></script>
+  <script src="shared/venues.js"></script>
+  <script src="shared/paper-file.js"></script>
+  <script src="site/papers.js"></script>
+  <script src="site/questionnaire.js"></script>
+</body>
+</html>

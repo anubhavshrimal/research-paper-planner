@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agents and permissions - Research Paper Planner</title>
+  <meta name="description" content="Choose an agent and model for each role, change them in a conversation, and decide what each agent may do.">
+  <link rel="icon" href="../../shared/icon.svg">
+  <link rel="stylesheet" href="../../shared/theme.css">
+  <link rel="stylesheet" href="../page.css">
+  <link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="../../index.html"><img src="../../shared/icon.svg" width="26" height="26" alt="">Research Paper Planner</a>
+      <ul>
+        <li><a href="../../index.html#features">Features</a></li>
+        <li><a href="index.html">Docs</a></li>
+        <li><a href="../../questionnaire.html">Questionnaire</a></li>
+        <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      </ul>
+      <a class="button primary" href="index.html#install">Install</a>
+    </nav>
+  </header>
+  <main class="docs wrap" id="main">
+    <nav class="pages" aria-label="Docs">
+      <ul>
+          <li><a href="index.html">Get started</a></li>
+          <li><a href="plan.html">Plan</a></li>
+          <li><a href="write.html">Write</a></li>
+          <li><a href="review.html">Review</a></li>
+          <li><a href="control.html">Stay in control</a></li>
+          <li><a href="agents.html" aria-current="page">Agents and permissions</a></li>
+          <li><a href="files.html">Files and privacy</a></li>
+          <li><a href="problems.html">Problems and fixes</a></li>
+      </ul>
+    </nav>
+    <article>
+      <h1>Agents and permissions</h1>
+      <p class="lede">The app runs the agent programs that you already have, with their own sign-in. You choose which one does what, and what it may do without asking.</p>
+      <ul class="contents" aria-label="On this page">
+          <li><a href="#supported">Agents that work with the app</a></li>
+          <li><a href="#team">Choose your team</a></li>
+          <li><a href="#change">Change the agent in a conversation</a></li>
+          <li><a href="#permissions">Choose what an agent may do</a></li>
+          <li><a href="#requests">Allow or refuse a request</a></li>
+          <li><a href="#limits">What each agent cannot do</a></li>
+        </ul>
+
+      <section id="supported">
+        <h2>Agents that work with the app</h2>
+        <table class="stack">
+          <thead><tr><th scope="col">Agent</th><th scope="col">How to sign in</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://claude.com/product/claude-code">Claude Code</a></th><td>Run <code>claude</code> once in a terminal.</td></tr>
+            <tr><th scope="row"><a href="https://github.com/openai/codex">Codex</a></th><td>Run <code>codex login</code>.</td></tr>
+            <tr><th scope="row"><a href="https://kiro.dev/cli">Kiro</a></th><td>Run <code>kiro-cli login</code>.</td></tr>
+            <tr><th scope="row"><a href="https://antigravity.google">Antigravity</a></th><td>Run <code>agy acp --login</code>.</td></tr>
+          </tbody>
+        </table>
+        <p>One agent is enough. With two, the advisors and reviewers can give you views from different models. What you share goes to the provider of that agent and counts toward your plan.</p>
+      </section>
+
+      <section id="team" data-covers="Choose the team">
+        <h2>Choose your team</h2>
+        <p>The <strong>Team</strong> page lists the roles. All your papers use this team. For each role you can change the name, agent, model and effort, and add your own instructions. Select <strong>Save</strong> when you finish.</p>
+        <figure class="clip" data-video="../media/clips/08-team" style="--ratio: 1056 / 640">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../media/clips/08-team-dark.webp">
+            <img src="../media/clips/08-team-light.webp" width="1056" height="640" loading="lazy" alt="The Team page. Each role has a name, an agent, a model, an effort and instructions.">
+          </picture>
+        </figure>
+        <table class="stack">
+          <thead><tr><th scope="col">Role</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Moderator</th><td>Leads the conversation and asks the others.</td></tr>
+            <tr><th scope="row">Advisors</th><td>Give independent views on the story, claims and experiments.</td></tr>
+            <tr><th scope="row">Literature explorer</th><td>Searches widely and writes notes on related work.</td></tr>
+            <tr><th scope="row">Citation expert</th><td>Answers questions about prior work and checks citations.</td></tr>
+            <tr><th scope="row">Writer</th><td>Writes the LaTeX, tables and figures.</td></tr>
+            <tr><th scope="row">Reviewers</th><td>Judge a copy of the paper without your notes or chats.</td></tr>
+          </tbody>
+        </table>
+        <p>You can add more advisors and reviewers, or remove them until one of each is left.</p>
+      </section>
+
+      <section id="change" data-covers="Change the agent, model, effort and permission in a conversation">
+        <h2>Change the agent in a conversation</h2>
+        <p>Select the agent name under the message box. Then choose another agent, model or effort. The change applies to this role in this conversation, and the new agent gets the conversation so far.</p>
+        <figure class="clip" data-video="../media/clips/04-model" style="--ratio: 1056 / 640">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../media/clips/04-model-dark.webp">
+            <img src="../media/clips/04-model-light.webp" width="1056" height="640" loading="lazy" alt="The menu under the message box lists agents and models. The author opens Codex to move the moderator there.">
+          </picture>
+        </figure>
+        <p>Select the star beside a model to keep it under <strong>Favourites</strong>.</p>
+      </section>
+
+      <section id="permissions" data-covers="Each permission limits the agent program">
+        <h2>Choose what an agent may do</h2>
+        <p>Select the permission beside the agent name. It applies to this role in this conversation.</p>
+        <table class="stack">
+          <thead><tr><th scope="col">Permission</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Read only</th><td>Reads and talks. The default for the moderator, the advisors and the citation expert.</td></tr>
+            <tr><th scope="row">Supervised</th><td>Asks before commands and file changes.</td></tr>
+            <tr><th scope="row">Auto-accept edits</th><td>Edits files in the paper's folder, and asks before other actions. The default for the writer and the literature explorer.</td></tr>
+            <tr><th scope="row">Auto</th><td>The agent's own check approves routine actions.</td></tr>
+            <tr><th scope="row">Full access</th><td>Runs commands and edits files anywhere on your computer without asking.</td></tr>
+          </tbody>
+        </table>
+        <p>With <strong>Read only</strong>, an agent can still suggest answers, and the citation expert can still add references. These go through the app, not through your files.</p>
+        <p class="warning"><strong>Use Full access only when you accept the risk.</strong> The app does not protect your files from an agent that has it.</p>
+        <p>Agents in different conversations can edit the same paper at the same time. For a large rewrite, run one at a time.</p>
+      </section>
+
+      <section id="requests" data-covers="Allow or refuse a command | See what a file change removes and adds before allowing it">
+        <h2>Allow or refuse a request</h2>
+        <p>When an agent needs permission, the request appears in its chat and its name is marked. The request shows the command, or what a file change removes and adds. The agent waits for your answer.</p>
+        <figure class="clip" data-video="../media/clips/13-permissions" style="--ratio: 1416 / 1020">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../media/clips/13-permissions-dark.webp">
+            <img src="../media/clips/13-permissions-light.webp" width="1416" height="1020" loading="lazy" alt="The writer asks to edit the outline. The author can allow it once or refuse.">
+          </picture>
+        </figure>
+        <p><strong>Allow once</strong> covers this request only. Some requests also offer to allow the same kind of action in this chat. That lasts until you close the app. If you select <strong>Do not allow</strong>, the agent can continue without the action.</p>
+      </section>
+
+      <section id="limits">
+        <h2>What each agent cannot do</h2>
+        <p>The app offers only the permissions that an agent can keep to.</p>
+        <ul>
+          <li><strong>Claude Code</strong> asks before it runs a command that its own rules do not already allow.</li>
+          <li><strong>Codex</strong> runs commands in its sandbox, and asks before it leaves the sandbox.</li>
+          <li><strong>Kiro</strong> has no <strong>Auto</strong>. It asks before every command, unless it has <strong>Full access</strong>. With <strong>Read only</strong>, the app refuses when it asks to open a file outside the paper's folder. The app runs it with its own settings folder, <code>~/.research-paper-planner/kiro</code>, so it does not use your own Kiro rules, hooks, agents or memory.</li>
+          <li><strong>Antigravity</strong> has no <strong>Read only</strong> and no <strong>Auto</strong>, so it cannot review. It follows the rules and hooks that you saved in Antigravity, and can do what those allow without asking you. If the paper's folder has a <code>.agents/hooks.json</code> file, it works only with <strong>Full access</strong>.</li>
+        </ul>
+      </section>
+      <nav class="next" aria-label="Other pages">
+          <a href="control.html">Previous: Stay in control</a>
+          <a href="files.html">Next: Files and privacy</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="wrap">
+    <p>The questions and guidance come from Michael Black's <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91">Writing a good scientific paper</a>.</p>
+    <ul>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner/blob/main/LICENSE">MIT License</a></li>
+    </ul>
+  </footer>
+  <script src="../clips.js"></script>
+</body>
+</html>

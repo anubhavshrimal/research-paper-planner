@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problems and fixes - Research Paper Planner</title>
+  <meta name="description" content="Fix start-up errors, agents that are not ready, missing LaTeX, unsent messages and conflicts between two tabs.">
+  <link rel="icon" href="../../shared/icon.svg">
+  <link rel="stylesheet" href="../../shared/theme.css">
+  <link rel="stylesheet" href="../page.css">
+  <link rel="stylesheet" href="../docs.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main">
+      <a class="name" href="../../index.html"><img src="../../shared/icon.svg" width="26" height="26" alt="">Research Paper Planner</a>
+      <ul>
+        <li><a href="../../index.html#features">Features</a></li>
+        <li><a href="index.html">Docs</a></li>
+        <li><a href="../../questionnaire.html">Questionnaire</a></li>
+        <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      </ul>
+      <a class="button primary" href="index.html#install">Install</a>
+    </nav>
+  </header>
+  <main class="docs wrap" id="main">
+    <nav class="pages" aria-label="Docs">
+      <ul>
+          <li><a href="index.html">Get started</a></li>
+          <li><a href="plan.html">Plan</a></li>
+          <li><a href="write.html">Write</a></li>
+          <li><a href="review.html">Review</a></li>
+          <li><a href="control.html">Stay in control</a></li>
+          <li><a href="agents.html">Agents and permissions</a></li>
+          <li><a href="files.html">Files and privacy</a></li>
+          <li><a href="problems.html" aria-current="page">Problems and fixes</a></li>
+      </ul>
+    </nav>
+    <article>
+      <h1>Problems and fixes</h1>
+      <p class="lede">Find the message that you see. If nothing here helps, <a href="https://github.com/anubhavshrimal/research-paper-planner/issues">open an issue on GitHub</a>.</p>
+      <ul class="contents" aria-label="On this page">
+          <li><a href="#start">The app does not start or open</a></li>
+          <li><a href="#agents">An agent is not ready</a></li>
+          <li><a href="#latex">No LaTeX was found</a></li>
+          <li><a href="#message">A message was not sent</a></li>
+          <li><a href="#versions">"This answer also changed somewhere else"</a></li>
+          <li><a href="#format">A paper cannot be opened</a></li>
+          <li><a href="#stopped">"The app is not responding"</a></li>
+        </ul>
+
+      <section id="start">
+        <h2>The app does not start or open</h2>
+        <h3>"Port 4310 is in use"</h3>
+        <p>The app may already be running in another terminal. If another program uses the port, start the app with <code>PORT=4311 npm start</code>.</p>
+        <h3>"The app is already running"</h3>
+        <p>Two copies cannot use the same folder. Close the first one. If no copy is running, delete the file that the message names, then start the app again.</p>
+        <h3>"Open the link shown in the terminal" or "That link is out of date"</h3>
+        <p>The browser does not have the right key. Open the whole link from the terminal where the app runs.</p>
+      </section>
+
+      <section id="agents" data-covers="See which agents are ready, and check again">
+        <h2>An agent is not ready</h2>
+        <p>The start page lists your agents under <strong>Your agents</strong>. When one has a problem, the page says what to do. Fix it, then select <strong>Check again</strong>.</p>
+        <ul>
+          <li><strong>Not found:</strong> install the agent. If it is not on your <code>PATH</code>, set its path in the <a href="index.html#settings">start-up settings</a>.</li>
+          <li><strong>Not signed in:</strong> sign in with the command in <a href="agents.html#supported">the list of agents</a>.</li>
+          <li><strong>Too old:</strong> update it.</li>
+          <li><strong>Installed, but does not start:</strong> run the agent in a terminal to see why.</li>
+        </ul>
+        <p>If an agent is missing from a menu, it cannot keep to the permission of that role. See <a href="agents.html#limits">What each agent cannot do</a>.</p>
+      </section>
+
+      <section id="latex">
+        <h2>No LaTeX was found</h2>
+        <p>The PDF page shows three programs that you can install. After you install one, select <strong>Check again</strong>. <a href="write.html#pdf">Build the PDF</a> compares them. Everything except the PDF works without LaTeX.</p>
+      </section>
+
+      <section id="message" data-covers="Send a message once, even when its answer is lost | Find unsent messages again after a reload or in another tab | Get back what was written on a suggestion that was replaced or answered">
+        <h2>A message was not sent</h2>
+        <p>A message that did not reach the app goes back to the message box. Send it again from there. Text that you have not sent also survives a reload.</p>
+        <p>If the page says "It is not clear whether the app has this", wait. The page keeps asking, and the message runs only once.</p>
+        <p>If a suggestion was answered or replaced while you wrote about it, your text moves to the message box of the moderator.</p>
+      </section>
+
+      <section id="versions" data-covers="Choose when two tabs changed the same answer | Keep an answer that changed since a suggestion was shown | Edit rules or the team while they are being saved, or in two tabs">
+        <h2>"This answer also changed somewhere else"</h2>
+        <p>Two tabs, or you and an accepted suggestion, changed the same text. The app shows both versions and replaces nothing until you choose. Select <strong>Keep mine</strong> or <strong>Use the other one</strong>. The same choice can appear for a rule or the team. For a title or the name of a conversation, the browser asks in a dialog.</p>
+      </section>
+
+      <section id="format" data-covers="See papers in an unknown format, which stay as they are">
+        <h2>A paper cannot be opened</h2>
+        <p>The start page can list a paper under <strong>Papers this version cannot open</strong>. A newer version of the app may have saved it, or a file may be damaged. The app changes nothing in it. <a href="index.html#start">Get the newest version</a>, then look again.</p>
+      </section>
+
+      <section id="stopped" data-covers="Be told that the app has stopped | A crash leaves whole files, and no message is lost | No agent runs on after the app | No PDF build runs on in Docker after the app | The app's tools work in every message of a conversation">
+        <h2>"The app is not responding"</h2>
+        <p>The app stopped, or the connection to a remote computer ended. Look at the terminal, then run <code>npm start</code> again. If you use a remote computer, also start the <a href="index.html#remote">SSH command</a> again.</p>
+        <p>Your files are safe. The app saves each file in one step, so a crash leaves the old version or the new one. Messages that waited are still there and are held until you send one. The agents and PDF builds stop when the app closes.</p>
+        <p>If an agent says that it could not connect to the app's tools, send the message again.</p>
+      </section>
+      <nav class="next" aria-label="Other pages">
+          <a href="files.html">Previous: Files and privacy</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="wrap">
+    <p>The questions and guidance come from Michael Black's <a href="https://medium.com/@black_51980/writing-a-good-scientific-paper-c0f8af480c91">Writing a good scientific paper</a>.</p>
+    <ul>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner">GitHub</a></li>
+      <li><a href="https://github.com/anubhavshrimal/research-paper-planner/blob/main/LICENSE">MIT License</a></li>
+    </ul>
+  </footer>
+</body>
+</html>

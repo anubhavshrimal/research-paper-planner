@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.300
+Ask the writer for a table and a plot of the published English-to-German results.
+
+00:00:01.300 --> 00:00:04.100
+Four rows from Table 2 compare BLEU scores and estimated training operations.
+
+00:00:04.100 --> 00:00:09.200
+The plot shows the same four models against training cost on a logarithmic scale.
