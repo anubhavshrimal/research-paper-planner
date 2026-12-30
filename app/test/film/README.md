@@ -15,6 +15,8 @@ Chromium opens a temporary copy of *Attention Is All You Need*. Scripted agent s
 
 Edit [cues.json](cues.json) to change the captions, framing, or controls that must stay visible. The renderer checks their positions and the contrast of fading captions.
 
+The README of the repository shows the films as looping pictures. To make them again, run `python3 test/film/loop.py`.
+
 ## Feature clips
 
 Each recorder writes a light and dark MP4, matching WebP posters, and one WebVTT track to `site/media/clips/`. Run the command for the clip you need.

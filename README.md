@@ -1,8 +1,24 @@
-# Research Paper Planner
+<p align="center">
+  <img src="shared/icon.svg" width="64" alt="">
+</p>
+<h1 align="center">Research Paper Planner</h1>
+<p align="center"><b>The app where your AI agents help you plan, draft and review a research paper.</b></p>
+<p align="center">
+  <a href="https://anubhavshrimal.github.io/research-paper-planner/">Website</a> ·
+  <a href="https://anubhavshrimal.github.io/research-paper-planner/site/docs/index.html">Docs</a> ·
+  <a href="https://anubhavshrimal.github.io/research-paper-planner/questionnaire.html">Questionnaire</a>
+</p>
 
-An open-source app where AI agents help you plan, draft and review a research paper. It runs on your own computer with the agents you already have. You answer 49 questions about your argument, and your agents draft LaTeX from the answers you accept.
+<p align="center">
+  <a href="https://anubhavshrimal.github.io/research-paper-planner/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="site/media/film-loop-dark.webp">
+      <img src="site/media/film-loop-light.webp" width="100%" alt="A tour of the app: answer guided questions, compare two advisors on Kiro and Codex, choose an answer, switch agents, draft in LaTeX, build the PDF, get a fresh review, and pick an agent for each role.">
+    </picture>
+  </a>
+</p>
 
-![Two advisors on different agents answer the same question side by side](site/media/clips/02-advisors-light.webp)
+It runs on your own computer with the agents you already have. You answer 49 questions about your argument, and your agents draft LaTeX from the answers you accept.
 
 ## What you need
 
@@ -35,7 +51,18 @@ You can also fill in the [questionnaire online](https://anubhavshrimal.github.io
 
 Papers are plain folders on your computer, and the app collects nothing. What you share with an agent goes to its provider and counts toward your plan. Agents make mistakes, so check every claim, number and citation before you submit.
 
-**[Read the docs](https://anubhavshrimal.github.io/research-paper-planner/site/docs/index.html)** for every feature, [permissions](https://anubhavshrimal.github.io/research-paper-planner/site/docs/agents.html#permissions), [files and privacy](https://anubhavshrimal.github.io/research-paper-planner/site/docs/files.html), [settings](https://anubhavshrimal.github.io/research-paper-planner/site/docs/index.html#settings), and [problems and fixes](https://anubhavshrimal.github.io/research-paper-planner/site/docs/problems.html).
+## Docs
+
+| You want to | Read |
+|---|---|
+| Install and start the app | [Get started](https://anubhavshrimal.github.io/research-paper-planner/site/docs/index.html) |
+| Answer the questions and find related work | [Plan](https://anubhavshrimal.github.io/research-paper-planner/site/docs/plan.html) |
+| Draft, make figures and build the PDF | [Write](https://anubhavshrimal.github.io/research-paper-planner/site/docs/write.html) |
+| Get a fresh review | [Review](https://anubhavshrimal.github.io/research-paper-planner/site/docs/review.html) |
+| Use side chats, go back, set your rules | [Stay in control](https://anubhavshrimal.github.io/research-paper-planner/site/docs/control.html) |
+| Choose agents, models and permissions | [Agents and permissions](https://anubhavshrimal.github.io/research-paper-planner/site/docs/agents.html) |
+| Know where your files are and what leaves your computer | [Files and privacy](https://anubhavshrimal.github.io/research-paper-planner/site/docs/files.html) |
+| Fix a problem | [Problems and fixes](https://anubhavshrimal.github.io/research-paper-planner/site/docs/problems.html) |
 
 ## Work on the code
 
