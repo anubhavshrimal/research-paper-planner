@@ -17,21 +17,41 @@ export class Kept<T extends object> {
   all: Readonly<Record<string, T>> = {};
   private readonly prefix: string;
   private readonly storage: PageStorage;
-  private readonly areaOf: Kind<T>["areaOf"];
+  private readonly kind: Kind<T>;
+  /** What was in the storage when this page last looked. */
+  private readonly lastStored = new Map<string, string>();
   private readonly listeners = new Set<() => void>();
 
-  constructor(projectId: string, storage: PageStorage, { areaOf, read }: Kind<T>) {
+  constructor(projectId: string, storage: PageStorage, kind: Kind<T>) {
     this.prefix = `rpp-draft-${projectId}/`;
     this.storage = storage;
-    this.areaOf = areaOf;
-    const load = (name: string) => {
-      if (!name.startsWith(this.prefix)) return;
-      const key = name.slice(this.prefix.length);
-      const area = areaOf(key);
-      if (area) this.show(key, read(storage.remembered(name, undefined, area), this.all[key]));
-    };
-    for (const area of ["localStorage", "sessionStorage"] as const) storage.storedKeys(this.prefix, area).forEach(load);
-    storage.onOtherTab(load);
+    this.kind = kind;
+    this.refresh();
+    storage.onOtherTab((name) => name.startsWith(this.prefix) && this.load(name.slice(this.prefix.length)));
+  }
+
+  /** Reads what other tabs changed, without waiting until the browser tells this one. */
+  refresh() {
+    const names = (["localStorage", "sessionStorage"] as const).flatMap((area) =>
+      this.storage.storedKeys(this.prefix, area),
+    );
+    for (const key of new Set([...names.map((name) => name.slice(this.prefix.length)), ...Object.keys(this.all)]))
+      this.load(key);
+  }
+
+  private load(key: string) {
+    if (!this.kind.areaOf(key)) return;
+    const before = this.lastStored.get(key);
+    const stored = this.look(key);
+    // When the storage is full or off, only this page has the newest text.
+    if (this.lastStored.get(key) !== before) this.show(key, this.kind.read(stored, this.all[key]));
+  }
+
+  private look(key: string) {
+    const stored = this.storage.remembered<Partial<T> | undefined>(this.prefix + key, undefined, this.kind.areaOf(key));
+    if (stored) this.lastStored.set(key, JSON.stringify(stored));
+    else this.lastStored.delete(key);
+    return stored;
   }
 
   private show(key: string, value: T | undefined) {
@@ -41,8 +61,9 @@ export class Kept<T extends object> {
   }
 
   set(key: string, value: T | undefined, isStored = Boolean(value)) {
-    if (isStored) this.storage.remember(this.prefix + key, value, this.areaOf(key));
-    else this.storage.forget(this.prefix + key, this.areaOf(key));
+    if (isStored) this.storage.remember(this.prefix + key, value, this.kind.areaOf(key));
+    else this.storage.forget(this.prefix + key, this.kind.areaOf(key));
+    this.look(key);
     this.show(key, value);
   }
 

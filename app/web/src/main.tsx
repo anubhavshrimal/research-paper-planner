@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Component } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.tsx";
+import { holdPage } from "./pages.ts";
 import "./styles.css";
 
 class ErrorScreen extends Component<{ children: ReactNode }, { error?: Error }> {
@@ -23,6 +24,7 @@ class ErrorScreen extends Component<{ children: ReactNode }, { error?: Error }> 
   }
 }
 
+holdPage();
 createRoot(document.getElementById("root") as HTMLElement).render(
   <ErrorScreen>
     <App />

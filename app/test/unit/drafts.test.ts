@@ -110,6 +110,9 @@ interface Request {
 class Tab {
   readonly drafts: Drafts;
   private readonly world: World;
+  readonly page: string;
+  readonly closed: Promise<void>;
+  close = () => {};
   isOpen = true;
   isLate = false;
   index = 0;
@@ -118,10 +121,21 @@ class Tab {
   constructor(world: World) {
     this.world = world;
     this.project = world.app.project();
+    this.page = `page${world.pages.size}`;
+    world.pages.set(this.page, this);
+    this.closed = new Promise((resolve) => {
+      this.close = () => {
+        this.isOpen = false;
+        resolve();
+      };
+    });
     this.drafts = new Drafts(
       "p",
       world.browser.openTab(() => this.isOpen),
+      { PAGE: this.page, whenClosed: (page) => world.pages.get(page)!.closed },
       async (ids) => {
+        const isOfOthers = (id: string) => world.senders.get(id) !== this && world.senders.get(id)?.isOpen;
+        if (this.isOpen && ids.some(isOfOthers)) world.hasInterfered = true;
         const received = (await this.request(() => world.app.settleSubmissions(ids))) as string[] | undefined;
         if (!received) throw new Error("The app is not running.");
         return received;
@@ -139,6 +153,7 @@ class Tab {
     const id = /^proposals\/(\w+)$/.exec(path)?.[1];
     assert.equal(method, "POST");
     if (!id) assert.equal(path, `threads/${MAIN}/messages/moderator`);
+    if (submission) this.world.senders.set(submission, this);
     return this.request(() => app.once(submission, () => (id ? app.decide(id, body) : app.post(body.text, ""))));
   }) as AppContext["act"];
 
@@ -168,7 +183,10 @@ class Tab {
   take(from: "queue" | "chat", text: string) {
     const { app } = this.world;
     for (const word of wordsIn(text)) this.world.meant.set(word, "");
-    const move = (submission: string) => this.request(() => app.once(submission, () => app.take(from, text)));
+    const move = (submission: string) => {
+      this.world.senders.set(submission, this);
+      return this.request(() => app.once(submission, () => app.take(from, text)));
+    };
     return this.drafts.take(BOX, { text, about: "" }, from, move);
   }
 }
@@ -177,6 +195,10 @@ class World {
   readonly app = new App();
   readonly browser = new FakeBrowser();
   requests: Request[] = [];
+  readonly pages = new Map<string, Tab>();
+  readonly senders = new Map<string, Tab>();
+  /** A tab asked about a message that another open tab is still sending. That can cancel the message. */
+  hasInterfered = false;
   /** What each word was about when the author typed it. */
   readonly meant = new Map<string, string>();
   /** Sent after the page said that their suggestion is no longer open. */
@@ -269,13 +291,13 @@ const actions = {
   },
   reload(w: World, a: number) {
     const tab = w.tab(a);
-    tab.isOpen = false;
+    tab.close();
     w.tabs = w.tabs.map((t) => (t === tab ? new Tab(w) : t));
   },
   openOrClose(w: World, a: number) {
     if (w.tabs.length === 1) return void w.tabs.push(new Tab(w));
     const tab = w.tab(a);
-    tab.isOpen = false;
+    tab.close();
     w.tabs = w.tabs.filter((t) => t !== tab);
   },
   late(w: World, a: number) {
@@ -327,6 +349,7 @@ function checkPlace(w: World, { text, about }: { text: string; about: string }) 
 }
 
 function check(w: World) {
+  assert.ok(!w.hasInterfered, "a tab asked about a message that another open tab is sending");
   const inApp = wordsIn(w.app.everything());
   const inTabs = w.tabs.map((tab) => new Set(wordsIn(tab.drafts.all)));
   for (const word of w.meant.keys()) {
@@ -356,12 +379,18 @@ async function play(steps: Step[]) {
   };
   try {
     for (const next of steps) await step(next);
-    // A page finishes what a closed tab left when it opens.
+    const finish = async () => {
+      for (let i = 0; i < 3; i++) {
+        while (w.requests.length) await step(["network", 0, 3]);
+        await step(["askAgain", 0, 0]);
+      }
+      const drafts = w.tabs.flatMap((tab) => Object.values(tab.drafts.all));
+      assert.ok(!drafts.some((d) => Object.keys(d.sending ?? {}).length), "a move never ended");
+    };
+    // The open tabs finish what a closed tab was sending. A reload also finds what was written on old suggestions.
+    await finish();
     for (const [i] of w.tabs.entries()) await step(["reload", i, 0]);
-    for (let i = 0; i < 3; i++) {
-      while (w.requests.length) await step(["network", 0, 3]);
-      await step(["askAgain", 0, 0]);
-    }
+    await finish();
     const inApp = wordsIn(w.app.everything());
     const shown = w.app.proposals.filter((p) => p.status !== "accepted").map(refOf);
     for (const { drafts } of w.tabs) {
@@ -370,7 +399,6 @@ async function play(steps: Step[]) {
         ...(text && key !== BOX ? [key.slice(noteKey("").length)] : []),
       ]);
       for (const ref of refs) assert.ok(shown.includes(ref), `text on ${ref} is out of reach`);
-      assert.ok(!Object.values(drafts.all).some((d) => Object.keys(d.sending ?? {}).length), "a move never ended");
       const inDrafts = wordsIn(Object.values(drafts.all).map(({ text, picks }) => [text, picks]));
       for (const word of w.meant.keys()) {
         const copies = [...inApp, ...inDrafts].filter((x) => x === word).length;

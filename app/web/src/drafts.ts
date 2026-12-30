@@ -3,6 +3,8 @@ import { numberOf } from "../../questionnaire.ts";
 import { call } from "./api.ts";
 import type { PageStorage } from "./kept.ts";
 import { Kept, onePerPaper } from "./kept.ts";
+import type { Pages } from "./pages.ts";
+import * as openPages from "./pages.ts";
 import * as pageStorage from "./storage.ts";
 import { isUnsavedKey } from "./unsaved.ts";
 
@@ -22,6 +24,8 @@ export interface Picks {
 }
 /** A message between the box and the app. */
 interface Move {
+  /** The page that asked. Until it closes, the other pages leave the move to it. */
+  page?: string;
   message: Partial<Message>;
   /** Taken back into the box, instead of sent. */
   isTaken?: true;
@@ -119,6 +123,9 @@ export class Drafts {
   readonly onScreen = new Map<string, string>();
   readonly subscribe: Kept<Draft>["subscribe"];
   private readonly kept: Kept<Draft>;
+  private readonly pages: Pages;
+  private readonly closedPages = new Set<string>();
+  private readonly watchedPages = new Set<string>();
   private readonly askApp: (submissions: string[]) => Promise<string[]>;
   /** The moves whose answer this page itself waits for. */
   private readonly awaited = new Set<string>();
@@ -126,13 +133,15 @@ export class Drafts {
   private seen?: Set<string>;
 
   /** `askApp` answers which of these submissions the app has. The app refuses the others from then on. */
-  constructor(projectId: string, storage: PageStorage, askApp: Drafts["askApp"]) {
+  constructor(projectId: string, storage: PageStorage, pages: Pages, askApp: Drafts["askApp"]) {
+    this.pages = pages;
     this.askApp = askApp;
     this.kept = new Kept<Draft>(projectId, storage, {
       areaOf: (key) => (isUnsavedKey(key) ? undefined : "localStorage"),
       read: (stored, now) => ({ ...NO_DRAFT, areSuggestionsFolded: now?.areSuggestionsFolded, ...stored }),
     });
     this.subscribe = this.kept.subscribe;
+    this.subscribe(() => this.watchOtherPages());
   }
 
   get all(): AllDrafts {
@@ -168,12 +177,16 @@ export class Drafts {
   private start(key: string, move: Move, change: Partial<Draft> = {}) {
     const id = crypto.randomUUID();
     this.awaited.add(id);
-    this.change(key, ({ sending }) => ({ ...change, sending: { ...sending, [id]: move } }));
+    this.change(key, ({ sending }) => ({
+      ...change,
+      sending: { ...sending, [id]: { ...move, page: this.pages.PAGE } },
+    }));
     return id;
   }
 
   /** The message belongs where the app says it is. */
   private settle(key: string, id: string, isReceived: boolean) {
+    this.kept.refresh();
     this.awaited.delete(id);
     const { sending: { [id]: move, ...sending } = {} } = this.all[key] ?? NO_DRAFT;
     const isSettledElsewhere = !move;
@@ -224,11 +237,31 @@ export class Drafts {
     return [];
   }
 
+  private isOfOtherPage({ page }: Move) {
+    return page !== undefined && page !== this.pages.PAGE && !this.closedPages.has(page);
+  }
+
+  private watchOtherPages() {
+    for (const { sending = {} } of Object.values(this.all))
+      for (const move of Object.values(sending)) {
+        const { page } = move;
+        if (!page || !this.isOfOtherPage(move) || this.watchedPages.has(page)) continue;
+        this.watchedPages.add(page);
+        void this.pages.whenClosed(page).then(() => {
+          this.closedPages.add(page);
+          return this.settleMoves();
+        });
+      }
+  }
+
   /** Finishes the moves whose answer no page heard, because it reloaded or closed. */
   async settleMoves() {
     this.isAskingLater = false;
+    this.watchOtherPages();
     const moves = Object.entries(this.all).flatMap(([key, { sending = {} }]) =>
-      Object.keys(sending).flatMap((id) => (this.awaited.has(id) ? [] : { key, id })),
+      Object.entries(sending).flatMap(([id, move]) =>
+        this.awaited.has(id) || this.isOfOtherPage(move) ? [] : { key, id },
+      ),
     );
     if (moves.length) await this.ask(moves);
   }
@@ -238,6 +271,7 @@ export class Drafts {
    * The wording of a rejected one stays, because the author can bring that suggestion back.
    */
   returnNotes({ project, threads }: Pick<ProjectState, "project" | "threads">) {
+    this.kept.refresh();
     const suggestions = new Map(project.proposals.map((p) => [refOf(p), p]));
     const written = Object.entries(this.all).flatMap(writtenIn);
     this.seen = new Set([...(this.seen ?? written.map(({ ref }) => ref)), ...suggestions.keys()]);
@@ -271,7 +305,7 @@ export class Drafts {
 
 export const draftsIn = onePerPaper(
   (projectId) =>
-    new Drafts(projectId, pageStorage, async (ids) => {
+    new Drafts(projectId, pageStorage, openPages, async (ids) => {
       const path = `projects/${projectId}/submissions`;
       return (await call<{ received: string[] }>("POST", path, { ids })).received;
     }),
