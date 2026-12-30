@@ -6,10 +6,9 @@ import { join } from "node:path";
 import { test } from "node:test";
 import type { HarnessId, Message } from "../../model.ts";
 import type { Turn } from "../../server/harness/types.ts";
-import { Store } from "../../server/paper/store.ts";
 import { Room } from "../../server/room/room.ts";
 import { defaultTeam } from "../../server/team/team.ts";
-import { Fake, goBack, tempHome, useTool } from "../helpers.ts";
+import { ConfirmedStore, Fake, goBack, tempHome, useTool } from "../helpers.ts";
 import { randomOrders, settle, shortest } from "../orders.ts";
 
 const ROUNDS = Number(process.env.ROUNDS ?? 60);
@@ -34,7 +33,7 @@ const pick = <T>(list: T[], n: number) => list[n % list.length];
 const asSaved = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 
 class World {
-  store = new Store(tempHome());
+  store = new ConfirmedStore(tempHome());
   room = this.open();
   readonly id = this.store.create("T", "iclr").id;
   readonly paper = join(this.store.dir(this.id), "paper", "main.tex");
@@ -173,7 +172,7 @@ const actions = {
     Object.assign(old, { writeChat() {}, writeThread() {}, writeSettings() {}, save() {} });
     w.room.stopAll();
     w.running = [];
-    w.store = new Store(old.home);
+    w.store = new ConfirmedStore(old.home);
     w.room = w.open();
     for (const chat of ROLES) if (w.live(chat).chat.queue.length) w.held.add(chat);
   },
@@ -197,7 +196,7 @@ function check(w: World) {
       assert.ok(!live.chat.messages.some((m) => isWorking(m) && !m.ask), `a reply of ${chat} never ended`);
       if (!live.chat.messages.some(isWorking))
         assert.deepEqual(
-          w.open(new Store(w.store.home)).chats.open(w.id, w.thread, chat).chat,
+          w.open(new ConfirmedStore(w.store.home)).chats.open(w.id, w.thread, chat).chat,
           asSaved(live.chat),
           "not saved",
         );

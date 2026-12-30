@@ -4,12 +4,11 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { HarnessId, RoomEvent } from "../../model.ts";
 import { createApp } from "../../server/http/app.ts";
-import { Store } from "../../server/paper/store.ts";
 import { defaultTeam } from "../../server/team/team.ts";
-import { goBack, tempHome } from "../helpers.ts";
+import { ConfirmedStore, goBack, tempHome } from "../helpers.ts";
 
 const home = tempHome();
-let app = createApp({ store: new Store(home) });
+let app = createApp({ store: new ConfirmedStore(home) });
 await app.listen(0);
 const { agents } = app;
 const list = agents.list();
@@ -26,7 +25,7 @@ const [mainAgent, otherAgent] = team;
 assert.ok(mainAgent, "no agent is installed");
 app.store.writeSettings({ team: defaultTeam(team), rules: { every: {}, venues: {} }, favourites: [] });
 app.close();
-app = createApp({ store: new Store(home) });
+app = createApp({ store: new ConfirmedStore(home) });
 await app.listen(0);
 
 const p = app.store.create("Bird calls in noisy cities", "eacl");
@@ -336,7 +335,7 @@ await Promise.all(
 await step("everyone remembers after a restart", async () => {
   app.close();
   await new Promise((r) => setTimeout(r, 500));
-  app = createApp({ store: new Store(home) });
+  app = createApp({ store: new ConfirmedStore(home) });
   await app.listen(0);
   await Promise.all(
     roles.map(async (role) => {

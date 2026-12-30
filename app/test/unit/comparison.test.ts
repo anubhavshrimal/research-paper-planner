@@ -2,10 +2,9 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { Store } from "../../server/paper/store.ts";
 import { Room } from "../../server/room/room.ts";
 import { defaultTeam } from "../../server/team/team.ts";
-import { Fake, tempHome } from "../helpers.ts";
+import { ConfirmedStore, Fake, tempHome } from "../helpers.ts";
 
 const settings = { team: defaultTeam(["claude"]), rules: { every: {}, venues: {} }, favourites: [] };
 const until = async (ok: () => boolean) => {
@@ -13,7 +12,7 @@ const until = async (ok: () => boolean) => {
   assert.ok(ok());
 };
 function openRoom(home = tempHome()) {
-  const store = new Store(home);
+  const store = new ConfirmedStore(home);
   const claude = new Fake("claude");
   const room = new Room(store, [claude, new Fake("codex")], () => settings);
   const prompts = (kind: string) => claude.turns.filter((t) => t.context.role.kind === kind).map((t) => t.prompt);

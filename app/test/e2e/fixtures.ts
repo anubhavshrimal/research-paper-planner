@@ -5,8 +5,7 @@ import { extname, join, resolve } from "node:path";
 import type { Page, Route } from "@playwright/test";
 import { test as base, expect } from "@playwright/test";
 import { createApp } from "../../server/http/app.ts";
-import { Store } from "../../server/paper/store.ts";
-import { Fake, tempHome } from "../helpers.ts";
+import { ConfirmedStore, Fake, tempHome } from "../helpers.ts";
 
 process.env.RPP_LATEX_PATH = resolve(import.meta.dirname, "../fakes/latexmk.ts");
 const SITE = resolve(import.meta.dirname, "../../..");
@@ -33,7 +32,7 @@ export async function hold(page: Page, url: string, ...methods: string[]) {
 export class Planner {
   readonly claude = new Fake("claude");
   readonly codex = new Fake("codex");
-  readonly app = createApp({ store: new Store(tempHome()), harnesses: [this.claude, this.codex] });
+  readonly app = createApp({ store: new ConfirmedStore(tempHome()), harnesses: [this.claude, this.codex] });
   readonly page: Page;
   url = "";
   id = "";

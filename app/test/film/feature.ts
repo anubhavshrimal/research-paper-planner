@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Locator, type Page } from "@playwright/test";
 import { createApp } from "../../server/http/app.ts";
-import { Store } from "../../server/paper/store.ts";
-import { Fake } from "../helpers.ts";
+import type { Store } from "../../server/paper/store.ts";
+import { ConfirmedStore, Fake } from "../helpers.ts";
 import { daytimeZone } from "./daytime.ts";
 
 type Point = { x: number; y: number };
@@ -258,7 +258,7 @@ export async function runFeature(feature: Feature) {
     const camera = feature.camera;
     for (const theme of ["light", "dark"] as const) {
       const filename = `${feature.id}-${theme}`;
-      const store = new Store(join(work, filename));
+      const store = new ConfirmedStore(join(work, filename));
       const agent = new FeatureAgent("claude");
       const app = createApp({ store, harnesses: feature.harnesses?.(store, agent) ?? [agent] });
       const context = await browser.newContext({

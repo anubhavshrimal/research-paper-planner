@@ -2,13 +2,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Access, HarnessId } from "../../model.ts";
 import { createApp } from "../../server/http/app.ts";
-import { Store } from "../../server/paper/store.ts";
 import { Room } from "../../server/room/room.ts";
 import { defaultTeam } from "../../server/team/team.ts";
-import { Fake, tempHome } from "../helpers.ts";
+import { ConfirmedStore, Fake, tempHome } from "../helpers.ts";
 
 function setup(access: Access[]) {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const agent = new Fake("claude", access);
   const settings = { team: defaultTeam(["claude"]), rules: { every: {}, venues: {} }, favourites: [] };
   const room = new Room(store, [agent], () => settings);
@@ -56,7 +55,7 @@ test("an agent this version does not know is named", async () => {
 test("the first team uses installed agents that can read without changing anything", async (t) => {
   const [writer, missing, good] = [new Fake("claude", ["edits"]), new Fake("claude"), new Fake("codex")];
   missing.path = "";
-  const app = createApp({ store: new Store(tempHome()), harnesses: [writer, missing, good] });
+  const app = createApp({ store: new ConfirmedStore(tempHome()), harnesses: [writer, missing, good] });
   t.after(() => app.close());
   const { id } = app.store.create("T", "iclr");
   await app.room.send(id, app.room.threads.list(id)[0]!.id, "moderator", "hello");

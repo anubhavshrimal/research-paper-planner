@@ -15,18 +15,17 @@ import { QUESTIONS } from "../../questionnaire.ts";
 import { simpleCommand } from "../../server/harness/types.ts";
 import { checkPaper } from "../../server/paper/checks.ts";
 import { addReference, bibField, bibKeys, merge, searchPapers } from "../../server/paper/literature.ts";
-import { Store } from "../../server/paper/store.ts";
 import { checkSettings, defaultTeam } from "../../server/team/team.ts";
-import { tempHome } from "../helpers.ts";
+import { ConfirmedStore, tempHome } from "../helpers.ts";
 
 test("projects survive a restart, and website exports go in and out unchanged", () => {
   const home = tempHome();
-  const store = new Store(home);
+  const store = new ConfirmedStore(home);
   const p = store.importAnswers(
     { paperTitle: "My paper", answers: { q1_1: "A problem", q3_5: "Yes", nonsense: "x", q1_2: 7 } },
     "iclr",
   );
-  const again = new Store(home);
+  const again = new ConfirmedStore(home);
   assert.equal(again.get(p.id).title, "My paper");
   assert.deepEqual(Object.keys(again.get(p.id).answers), ["q1_1", "q3_5"]);
   const out = again.exportAnswers(p.id);
@@ -38,7 +37,7 @@ test("projects survive a restart, and website exports go in and out unchanged", 
 });
 
 test("a save replaces the whole file, so nobody ever reads half of it", async (t) => {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const p = store.create("First", "iclr");
   const thread = store.threads(p.id)[0]!;
   const chat = store.readChat(p.id, thread.id, "moderator");
@@ -68,7 +67,7 @@ test("a save replaces the whole file, so nobody ever reads half of it", async (t
 });
 
 test("a duplicate has the files, answers, rules and decisions, but not the conversations or suggestions", () => {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const p = store.create("One", "acl");
   store.setAnswer(p.id, "q1_1", "Answer", "you");
   p.rules.abstract = "Rule";
@@ -89,7 +88,7 @@ test("a duplicate has the files, answers, rules and decisions, but not the conve
 
 test("papers in a format this version does not know are listed apart, and left alone", () => {
   const home = tempHome();
-  const good = new Store(home).create("Good", "iclr");
+  const good = new ConfirmedStore(home).create("Good", "iclr");
   const write = (id: string, text: string) => {
     mkdirSync(join(home, "projects", id), { recursive: true });
     writeFileSync(join(home, "projects", id, "project.json"), text);
@@ -98,7 +97,7 @@ test("papers in a format this version does not know are listed apart, and left a
   write("old", old);
   write("broken", "{");
   write("no-chats", readFileSync(join(home, "projects", good.id, "project.json"), "utf8"));
-  const store = new Store(home);
+  const store = new ConfirmedStore(home);
   assert.deepEqual(
     store.list().map((p) => p.id),
     [good.id],
@@ -111,7 +110,7 @@ test("papers in a format this version does not know are listed apart, and left a
 });
 
 test("deleting moves the project to the trash", () => {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const p = store.create("Gone", "arxiv");
   store.remove(p.id);
   assert.equal(store.list().length, 0);
@@ -119,7 +118,7 @@ test("deleting moves the project to the trash", () => {
 });
 
 test("only files in the project folders can be read", () => {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const p = store.create("Files", "arxiv");
   writeFileSync(join(store.dir(p.id), "library", "a.txt"), "hi");
   writeFileSync(join(store.home, "secret"), "no");

@@ -7,14 +7,13 @@ import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { BUILD_LOG, BUILT_PDF } from "../../model.ts";
 import { Builds } from "../../server/paper/builds.ts";
 import { findEngine } from "../../server/paper/latex.ts";
-import { Store } from "../../server/paper/store.ts";
-import { tempHome } from "../helpers.ts";
+import { ConfirmedStore, tempHome } from "../helpers.ts";
 
 const engine = await findEngine();
 console.log(`Engine: ${engine?.id ?? "none"}`);
 assert.equal(engine?.id, "docker", "This test needs Docker with texlive/texlive, and no other LaTeX.");
 
-const store = new Store(tempHome());
+const store = new ConfirmedStore(tempHome());
 const builds = new Builds(store, () => {});
 const containers = () =>
   execFileSync("docker", ["ps", "-q", "--filter", "name=rpp-build-"], { encoding: "utf8" }).trim();

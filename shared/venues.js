@@ -3,6 +3,10 @@ globalThis.RPP_VENUES = {
     "name": "ACL",
     "pages": 8,
     "columns": 2,
+    "aiPolicy": {
+      "name": "ACL policy on generative AI in papers",
+      "url": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Guidelines_for_Generative_Assistance_in_Authorship"
+    },
     "culture": "ACL values the \"Excitement + Soundness\" culture. Papers are rated on both subjective excitement (transformational, innovative, surprising) and rigorous soundness. The community explicitly states \"do not accept papers just because results are better\" and \"do not reject just because results aren't SOTA.\" Contributions are understood very broadly: new methods, analysis, negative results, datasets, and software all count. There is a Main vs Findings distinction — Conference papers need novelty + impact + soundness, while Findings papers need soundness + reproducibility.",
     "criteria": [
       "Soundness (1-5): depth/breadth of research, technical soundness, methodological validity",
@@ -45,6 +49,10 @@ globalThis.RPP_VENUES = {
     "name": "EMNLP",
     "pages": 8,
     "columns": 2,
+    "aiPolicy": {
+      "name": "ACL policy on generative AI in papers",
+      "url": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Guidelines_for_Generative_Assistance_in_Authorship"
+    },
     "culture": "EMNLP shares the ACL Rolling Review system and culture but with stronger emphasis on empirical methods. The name says it — Empirical Methods in NLP. Strong baselines are expected, and the community values rigorous experimental methodology. Like ACL, excitement and soundness are both rated. Negative results and analysis papers are welcomed.",
     "criteria": [
       "Soundness (1-5): technical soundness, methodological validity",
@@ -80,6 +88,10 @@ globalThis.RPP_VENUES = {
     "name": "EMNLP Industry Track",
     "pages": 6,
     "columns": 2,
+    "aiPolicy": {
+      "name": "ACL policy on generative AI in papers",
+      "url": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Guidelines_for_Generative_Assistance_in_Authorship"
+    },
     "culture": "The EMNLP Industry Track (per the EMNLP 2026 call) is for NLP and speech systems used outside controlled environments — that is, in real products, services, or operational settings, including systems \"deployed (or expected to be deployed) for real-world use.\" The call explicitly notes that submitted systems \"are not necessarily state-of-the-art in terms of research, but…demonstrate meaningful use of NLP and/or speech technologies in practice.\" Negative results, lessons learned, and vision/opinion papers grounded in deployment experience are welcomed alongside conventional system papers. Note: the Industry Track does NOT use ARR; submission is via OpenReview and review is double-blind. Topics group into three buckets: (A) system design, efficiency, and scalability; (B) novel applications and use cases; (C) methods for deployed systems including evaluation, interpretability, robustness, ethics, and online learning.",
     "criteria": [
       "Novelty",
@@ -125,6 +137,10 @@ globalThis.RPP_VENUES = {
     "name": "NAACL",
     "pages": 8,
     "columns": 2,
+    "aiPolicy": {
+      "name": "ACL policy on generative AI in papers",
+      "url": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Guidelines_for_Generative_Assistance_in_Authorship"
+    },
     "culture": "NAACL shares the ACL Rolling Review system. As the North American chapter, it has a slightly broader scope and is sometimes seen as more welcoming to application-oriented and interdisciplinary work. The same review form and criteria as ACL/EMNLP apply.",
     "criteria": [
       "Soundness (1-5): technical soundness, methodological validity",
@@ -153,6 +169,10 @@ globalThis.RPP_VENUES = {
     "name": "EACL",
     "pages": 8,
     "columns": 2,
+    "aiPolicy": {
+      "name": "ACL policy on generative AI in papers",
+      "url": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Guidelines_for_Generative_Assistance_in_Authorship"
+    },
     "culture": "EACL is the European chapter of the ACL and shares the ACL Rolling Review (ARR) system and the \"Excitement + Soundness\" culture of ACL/EMNLP/NAACL. The same review form and criteria apply. As the European venue it has a slightly broader scope and is often seen as welcoming to multilingual, cross-lingual, and European-language work, as well as linguistically motivated contributions. Contributions are understood broadly: new methods, analysis, negative results, datasets, and software all count. Main vs Findings distinction applies as at ACL.",
     "criteria": [
       "Soundness (1-5): depth/breadth of research, technical soundness, methodological validity",
@@ -191,6 +211,10 @@ globalThis.RPP_VENUES = {
     "name": "EACL Industry Track",
     "pages": 6,
     "columns": 2,
+    "aiPolicy": {
+      "name": "ACL policy on generative AI in papers",
+      "url": "https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Guidelines_for_Generative_Assistance_in_Authorship"
+    },
     "culture": "The EACL Industry Track (per the EACL 2027 call) is for the deployment of language and speech technologies in real-world settings. Submitted systems \"are not necessarily state-of-the-art in terms of research, but…demonstrate meaningful use of NLP and/or speech technologies in practice.\" Negative results, lessons learned, and vision/opinion papers grounded in deployment experience are welcomed alongside conventional system papers. The 2027 call particularly welcomes work on the \"operational maturity of real-world systems.\" Submission is via OpenReview (NOT ARR) and review is double-blind. Topics group into: (A) system design, efficiency, and scalability (latency/efficiency benchmarks, LLM training/inference at scale, deployment infrastructure, longitudinal studies); (B) governance and evaluation (QA and testing for LLM-based components, data/model governance — versioning, lineage, access control, auditing, compliance); (C) citizen-facing systems and public services; (D) novel applications, case studies, and application-relevant datasets; (E) methods — ethics/bias/fairness, interpretability, online learning, robustness/reliability.",
     "criteria": [
       "Novelty",
@@ -232,6 +256,10 @@ globalThis.RPP_VENUES = {
     "name": "NeurIPS",
     "pages": 9,
     "columns": 1,
+    "aiPolicy": {
+      "name": "NeurIPS 2026 handbook: author use of agents and LLMs",
+      "url": "https://neurips.cc/Conferences/2026/MainTrackHandbook"
+    },
     "culture": "NeurIPS has an \"Insight + Rigor\" culture. Papers are evaluated on 5 criteria: novelty of algorithm, novelty of application/problem, difficulty of application, quality of results, and insight conveyed. The last criterion — insight — is what truly distinguishes NeurIPS. A paper that explains WHY something works, not just THAT it works, is valued far more. Strong papers often bridge communities. Math-heavy writing is expected and welcomed. The conference explicitly states that \"a paper extremely strong on only one criterion may be acceptable.\"",
     "criteria": [
       "Soundness (1-4): technical claims, experimental methodology, evidence",
@@ -273,6 +301,10 @@ globalThis.RPP_VENUES = {
     "name": "ICML",
     "pages": 8,
     "columns": 1,
+    "aiPolicy": {
+      "name": "ICML 2027 policy on generative AI for authors",
+      "url": "https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors"
+    },
     "culture": "ICML has a \"Claims Must Be Substantiated\" culture. The review form has a dedicated Claims and Evidence section where reviewers explicitly check whether claims are supported. The conference values out-of-the-box ideas and bridging fields — \"do not neglect high-level picture in favor of technical correctness.\" Papers should be written so expert readers can understand contributions via \"random access\" — reading problem definition, skimming notation, then checking claims and justification. ICML has the most detailed paper writing checklist of any ML conference.",
     "criteria": [
       "Claims and Evidence: are claims supported? Proof correctness? Experimental soundness?",
@@ -316,6 +348,10 @@ globalThis.RPP_VENUES = {
     "name": "AAAI",
     "pages": 7,
     "columns": 2,
+    "aiPolicy": {
+      "name": "AAAI policy on AI systems in publications",
+      "url": "https://aaai.org/aaai-publications/aaai-publication-policies-guidelines/#ai-systems-policy"
+    },
     "culture": "AAAI has the broadest scope of any AI conference — not just ML, but planning, reasoning, knowledge representation, NLP, vision, robotics, multiagent systems, game theory, search, and constraint satisfaction. The two-phase review process means first impressions are critical: Phase 1 rejects papers with 2 negative reviews without any rebuttal opportunity. This makes the introduction and abstract exceptionally important. With only 7 pages, extreme conciseness is required. Interdisciplinary work connecting ML to broader AI is valued.",
     "criteria": [
       "Significance: importance and impact of the contribution",
@@ -350,6 +386,10 @@ globalThis.RPP_VENUES = {
     "name": "arXiv (no venue constraints)",
     "pages": 99,
     "columns": 1,
+    "aiPolicy": {
+      "name": "arXiv policy on generative AI tools",
+      "url": "https://info.arxiv.org/help/moderation/index.html#policy-for-authors-use-of-generative-ai-language-tools"
+    },
     "culture": "arXiv is a preprint server with no peer review. Use it for early dissemination, establishing priority, or sharing work that doesn't fit conference formats. Without page limits or review constraints, focus on clarity and completeness.",
     "criteria": [],
     "standsOut": [],

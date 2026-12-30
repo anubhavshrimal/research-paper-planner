@@ -5,10 +5,9 @@ import { test } from "node:test";
 import { Acp } from "../../server/harness/acp.ts";
 import { kiro } from "../../server/harness/kiro.ts";
 import { createApp } from "../../server/http/app.ts";
-import { Store } from "../../server/paper/store.ts";
 import { defaultTeam } from "../../server/team/team.ts";
 import { toolsFor } from "../../server/team/tools.ts";
-import { Fake, goBack, tempHome } from "../helpers.ts";
+import { ConfirmedStore, Fake, goBack, tempHome } from "../helpers.ts";
 
 const root = join(import.meta.dirname, "../../..");
 const FEATURES = ".agents/skills/verify/features/README.md";
@@ -130,7 +129,10 @@ test("the files on disk are the ones in docs/architecture.md", async (t) => {
   process.env.RPP_KIRO_PATH = join(root, "app/test/fakes/acp.ts");
   const home = tempHome();
   const kiroAgent = new Acp(kiro(home), () => assert.fail("no turn runs"));
-  const app = createApp({ store: new Store(home), harnesses: [new Fake("claude"), new Fake("codex"), kiroAgent] });
+  const app = createApp({
+    store: new ConfirmedStore(home),
+    harnesses: [new Fake("claude"), new Fake("codex"), kiroAgent],
+  });
   t.after(() => app.close());
   const { store, room } = app;
   await app.agents.status("kiro");

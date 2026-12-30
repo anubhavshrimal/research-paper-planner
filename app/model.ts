@@ -115,6 +115,8 @@ export interface Project {
   decisions: Decision[];
   log: { seq: number; text: string }[];
   example?: boolean;
+  /** When the author confirmed the AI policy of a venue. */
+  aiPolicy?: Record<string, string>;
 }
 
 export const openProposals = ({ proposals }: Project, questionId: string) =>
@@ -267,6 +269,7 @@ export interface Venue {
   name: string;
   pages: number;
   columns: number;
+  aiPolicy: { name: string; url: string };
   culture: string;
   criteria: string[];
   standsOut: string[];
@@ -386,6 +389,8 @@ export interface ProjectState {
   folder: string;
   threads: ThreadInfo[];
   approvals: Approval[];
+  /** Something waits until the author confirms the AI policy of the venue. */
+  isPolicyAsked: boolean;
 }
 
 export type RoomEvent =

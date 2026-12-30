@@ -6,14 +6,14 @@ import type { TestContext } from "node:test";
 import { test } from "node:test";
 import { createApp } from "../../server/http/app.ts";
 import { writeGuides } from "../../server/paper/guides.ts";
-import { Store } from "../../server/paper/store.ts";
-import { Fake, tempHome, useTool } from "../helpers.ts";
+import type { Store } from "../../server/paper/store.ts";
+import { ConfirmedStore, Fake, tempHome, useTool } from "../helpers.ts";
 
 const SETTINGS = { team: [], rules: { every: {}, venues: {} }, favourites: [] };
 
 /** A project where the given folder is a link to a folder elsewhere. */
 function withLink(folder: string) {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const { id } = store.create("T", "iclr");
   const outside = tempHome();
   const path = join(store.dir(id), folder);
@@ -93,7 +93,7 @@ test("conversations are not written through a link", () => {
 });
 
 test("a name cannot climb out of the project", () => {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const { id } = store.create("T", "iclr");
   for (const path of ["../x", "notes/../../x", "/etc/x", ""]) assert.throws(() => store.write(id, path, "x"), path);
   mkdirSync(join(store.dir(id), "notes", "a"));

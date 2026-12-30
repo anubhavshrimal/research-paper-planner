@@ -8,6 +8,7 @@ import { call } from "./api.ts";
 import type { AppContext, AppStart, Page, SideTabs } from "./context.ts";
 import { AppProvider, focusBox, START_TABS, withTab } from "./context.ts";
 import { boxKey, draftsIn } from "./drafts.ts";
+import { PolicyDialog } from "./PolicyDialog.tsx";
 import { Files } from "./pages/Files.tsx";
 import { Guides } from "./pages/Guides.tsx";
 import { Questions } from "./pages/Questions.tsx";
@@ -259,6 +260,7 @@ function Paper({ place, start, checks, refreshStart, fail, error, children }: Pa
           <main className={`page at-${page}`}>
             <View />
           </main>
+          <PolicyDialog />
           {children}
         </div>
       </PaperFiles>

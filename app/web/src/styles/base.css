@@ -297,3 +297,14 @@ dialog header {
 .ok {
   color: var(--good);
 }
+
+.agree {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.agree input {
+  flex: none;
+  width: auto;
+}

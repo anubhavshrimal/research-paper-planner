@@ -6,8 +6,7 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { test } from "node:test";
 import { HARNESS_IDS } from "../../model.ts";
-import { Store } from "../../server/paper/store.ts";
-import { tempHome } from "../helpers.ts";
+import { ConfirmedStore, tempHome } from "../helpers.ts";
 
 const main = join(import.meta.dirname, "../../server/main.ts");
 
@@ -75,7 +74,7 @@ test("a port in use is named, and the folder is free again", async () => {
 
 test("closing the app waits until Docker has stopped the PDF build", async (t) => {
   const home = tempHome();
-  const store = new Store(home);
+  const store = new ConfirmedStore(home);
   const { id } = store.create("Bird calls", "eacl");
   writeFileSync(join(store.dir(id), "paper", "main.tex"), "\\documentclass{article}");
   const bin = join(home, "bin");

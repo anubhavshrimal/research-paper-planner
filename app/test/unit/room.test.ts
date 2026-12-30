@@ -14,13 +14,12 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { HarnessError } from "../../server/harness/types.ts";
 import { checkPaper } from "../../server/paper/checks.ts";
-import { Store } from "../../server/paper/store.ts";
 import { Room } from "../../server/room/room.ts";
 import { defaultTeam } from "../../server/team/team.ts";
-import { Fake, goBack, tempHome, useTool } from "../helpers.ts";
+import { ConfirmedStore, Fake, goBack, tempHome, useTool } from "../helpers.ts";
 
 function setup(home = tempHome()) {
-  const store = new Store(home);
+  const store = new ConfirmedStore(home);
   const claude = new Fake("claude");
   const codex = new Fake("codex");
   const settings = {

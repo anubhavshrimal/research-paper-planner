@@ -14,6 +14,7 @@ import { Approvals } from "./approvals.ts";
 import type { LiveChat } from "./chats.ts";
 import { Chats, failComparison } from "./chats.ts";
 import { handoff } from "./handoff.ts";
+import { Policy } from "./policy.ts";
 import { Rewinds } from "./rewind.ts";
 import { shorten } from "./text.ts";
 import { Threads } from "./threads.ts";
@@ -39,6 +40,7 @@ export class Room {
   readonly threads: Threads;
   readonly rewinds: Rewinds;
   readonly builds: Builds;
+  readonly policy: Policy;
   private readonly store: Store;
   private readonly history: History;
   private readonly harnesses: Harness[];
@@ -49,6 +51,7 @@ export class Room {
     this.history = new History(store);
     this.chats = new Chats(store, settings);
     this.builds = new Builds(store, (id) => this.chats.projectChanged(id));
+    this.policy = new Policy(store, (id) => this.chats.projectChanged(id));
     this.approvals = new Approvals(this.chats);
     this.threads = new Threads(this.chats, this.approvals);
     this.rewinds = new Rewinds(this.chats, this.history);
@@ -133,6 +136,7 @@ export class Room {
           chats,
           approvals: this.approvals,
           builds: this.builds,
+          policy: this.policy,
           history: this.history,
           harnesses: this.harnesses,
           send: this.send.bind(this),
@@ -152,6 +156,15 @@ export class Room {
         this.sendNext(live);
       });
     return turn;
+  }
+
+  build(projectId: string, canDownload: boolean) {
+    const start = () => void this.builds.start(projectId, { canDownload }).catch(console.error);
+    if (this.policy.isConfirmed(projectId)) return start();
+    void this.policy
+      .confirm(projectId)
+      .then((isConfirmed) => isConfirmed && !this.builds.isRunning(projectId) && start())
+      .catch(console.error);
   }
 
   private wake(projectId: string, threadId: string, text: string) {

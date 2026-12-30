@@ -4,13 +4,12 @@ import { join } from "node:path";
 import { chromium, expect } from "@playwright/test";
 import { createApp } from "../server/http/app.ts";
 import { findEngine } from "../server/paper/latex.ts";
-import { Store } from "../server/paper/store.ts";
 import { defaultTeam } from "../server/team/team.ts";
 import { DemoAgent } from "./film/agents.ts";
 import { daytimeZone } from "./film/daytime.ts";
 import { Recorder, screen } from "./film/record.ts";
 import { SHOTS } from "./film/shots.ts";
-import { useTool } from "./helpers.ts";
+import { ConfirmedStore, useTool } from "./helpers.ts";
 
 const [onlyTheme, from] = process.argv.slice(2);
 const firstShot = from ? SHOTS.findIndex((shot) => shot.id === from) : 0;
@@ -47,7 +46,7 @@ async function record(theme: "light" | "dark") {
   const claude = new DemoAgent("claude"),
     codex = new DemoAgent("codex"),
     kiro = new DemoAgent("kiro");
-  const store = new Store(join(work, theme));
+  const store = new ConfirmedStore(join(work, theme));
   const team = defaultTeam(["claude", "codex", "kiro"]).map((role) => {
     const harness = role.id === "advisor-1" ? "kiro" : role.harness;
     return { ...role, harness, model: (harness === "kiro" ? kiro : harness === "codex" ? codex : claude).model.id };
