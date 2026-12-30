@@ -75,7 +75,7 @@ async function parseChange<S extends z.ZodRawShape>(req: IncomingMessage, shape:
 }
 
 export function createApi({ store, room, agents, settings }: ApiDeps) {
-  const { chats, approvals, threads, rewinds, builds } = room;
+  const { chats, approvals, threads, rewinds, builds, policy } = room;
 
   function stream({ req, res }: Request, projectId: string) {
     store.get(projectId);
@@ -108,6 +108,7 @@ export function createApi({ store, room, agents, settings }: ApiDeps) {
       folder: store.dir(id),
       threads: threads.list(id),
       approvals: approvals.of(id),
+      policyAsked: policy.asked(id),
     };
   }
 
@@ -138,6 +139,7 @@ export function createApi({ store, room, agents, settings }: ApiDeps) {
       store.save(project, news.join(" "));
       writeGuides(store, project, settings.current());
       chats.projectChanged(id);
+      if (change.venue) policy.venueChanged(id);
     }
     return project;
   }
@@ -281,6 +283,7 @@ export function createApi({ store, room, agents, settings }: ApiDeps) {
       case "DELETE":
         if (chats.busy(id)) throw new UserError("Someone is still working on this paper. Stop them first.");
         if (builds.isRunning(id)) throw new UserError("The PDF is still being built. Stop that first.");
+        policy.end(id, false);
         chats.forget(id);
         store.remove(id);
         return send(res, {});
@@ -328,7 +331,7 @@ export function createApi({ store, room, agents, settings }: ApiDeps) {
       }
       case "POST build": {
         const { canDownload } = await parse(req, { canDownload: z.boolean().default(false) });
-        void builds.start(id, { canDownload }).catch(console.error);
+        room.build(id, canDownload);
         return send(res, {}, 202);
       }
       case "DELETE build":
@@ -337,6 +340,15 @@ export function createApi({ store, room, agents, settings }: ApiDeps) {
       case "POST approvals": {
         const { ok, always } = await parse(req, { ok: z.boolean(), always: z.boolean().default(false) });
         approvals.answer(id, item, ok, always);
+        return send(res, {});
+      }
+      case "POST policy": {
+        const { asked, venue, isConfirmed } = await parse(req, {
+          asked: z.string(),
+          venue: z.string(),
+          isConfirmed: z.boolean(),
+        });
+        policy.answer(id, asked, venue, isConfirmed);
         return send(res, {});
       }
       case "DELETE decisions":

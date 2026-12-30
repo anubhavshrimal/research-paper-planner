@@ -2,17 +2,16 @@ import assert from "node:assert/strict";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { Store } from "../../server/paper/store.ts";
 import { Room } from "../../server/room/room.ts";
 import { defaultTeam } from "../../server/team/team.ts";
-import { Fake, goBack, tempHome } from "../helpers.ts";
+import { ConfirmedStore, Fake, goBack, tempHome } from "../helpers.ts";
 
 async function until(check: () => boolean) {
   while (!check()) await new Promise((r) => setTimeout(r, 2));
 }
 
 function setup() {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const claude = new Fake("claude");
   const settings = { team: defaultTeam(["claude"]), rules: { every: {}, venues: {} }, favourites: [] };
   const room = new Room(store, [claude], () => settings);

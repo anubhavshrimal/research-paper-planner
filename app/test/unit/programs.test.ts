@@ -5,8 +5,7 @@ import { join, resolve } from "node:path";
 import { after, before, beforeEach, test } from "node:test";
 import type { Access, HarnessId } from "../../model.ts";
 import { createApp } from "../../server/http/app.ts";
-import { Store } from "../../server/paper/store.ts";
-import { goBack, tempHome } from "../helpers.ts";
+import { ConfirmedStore, goBack, tempHome } from "../helpers.ts";
 
 type Json = Record<string, unknown>;
 interface Entry {
@@ -30,7 +29,7 @@ Object.assign(process.env, {
   RPP_ANTIGRAVITY_PATH: "/not-installed",
   CLAUDECODE: "1",
 });
-const app = createApp({ store: new Store(tempHome()) });
+const app = createApp({ store: new ConfirmedStore(tempHome()) });
 const { room, store } = app;
 let id = "";
 let top = "";
@@ -200,7 +199,7 @@ for (const harness of ["claude", "codex"] as const) {
       assert.equal(shown(), count);
     }
     await until(() => !room.chats.busy());
-    const again = createApp({ store: new Store(store.home) });
+    const again = createApp({ store: new ConfirmedStore(store.home) });
     await again.listen(0);
     try {
       await again.room.send(id, other, "advisor-1", "show a page");

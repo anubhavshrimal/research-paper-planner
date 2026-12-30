@@ -4,11 +4,10 @@ import { test } from "node:test";
 import type { HarnessStatus, Settings } from "../../model.ts";
 import { Agents } from "../../server/harness/agents.ts";
 import { createApp } from "../../server/http/app.ts";
-import { Store } from "../../server/paper/store.ts";
-import { Fake, tempHome } from "../helpers.ts";
+import { ConfirmedStore, Fake, tempHome } from "../helpers.ts";
 
 async function open(t: TestContext, harnesses: Fake[]) {
-  const app = createApp({ store: new Store(tempHome()), harnesses });
+  const app = createApp({ store: new ConfirmedStore(tempHome()), harnesses });
   t.after(() => app.close());
   const port = await app.listen(0);
   const origin = `http://127.0.0.1:${port}`;

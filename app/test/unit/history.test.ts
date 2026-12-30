@@ -13,13 +13,12 @@ import {
 import { join } from "node:path";
 import { test } from "node:test";
 import { History } from "../../server/paper/history.ts";
-import { Store } from "../../server/paper/store.ts";
 import { Room } from "../../server/room/room.ts";
 import { defaultTeam } from "../../server/team/team.ts";
-import { Fake, goBack as rewind, tempHome } from "../helpers.ts";
+import { ConfirmedStore, Fake, goBack as rewind, tempHome } from "../helpers.ts";
 
 function openRoom(home: string) {
-  const store = new Store(home);
+  const store = new ConfirmedStore(home);
   const claude = new Fake("claude");
   const settings = { team: defaultTeam(["claude"]), rules: { every: {}, venues: {} }, favourites: [] };
   const room = new Room(store, [claude, new Fake("codex")], () => settings);
@@ -132,7 +131,7 @@ test("messages waiting in the queue stay when the author goes back", async () =>
 });
 
 test("going back leaves files alone that another program saved in the meantime", () => {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const { id } = store.create("T", "iclr");
   const history = new History(store);
   const file = (name: string) => join(store.dir(id), "paper", name);
@@ -194,7 +193,7 @@ test("undo names decisions and suggestions made after going back", async () => {
 });
 
 function twoFiles() {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const { id } = store.create("T", "iclr");
   const history = new History(store);
   const paper = join(store.dir(id), "paper");

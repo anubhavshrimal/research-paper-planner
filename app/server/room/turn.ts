@@ -16,6 +16,8 @@ import { systemPrompt, WEB } from "../team/team.ts";
 import { toolsFor } from "../team/tools.ts";
 import type { Approvals } from "./approvals.ts";
 import type { Chats, LiveChat } from "./chats.ts";
+import type { Policy } from "./policy.ts";
+import { NOT_CONFIRMED } from "./policy.ts";
 import type { PromptParts } from "./prompt.ts";
 import { buildPrompt } from "./prompt.ts";
 import { Transcript } from "./transcript.ts";
@@ -36,6 +38,7 @@ export interface TurnTools {
   chats: Chats;
   approvals: Approvals;
   builds: Builds;
+  policy: Policy;
   history: History;
   harnesses: Harness[];
   send(projectId: string, threadId: string, roleId: string, text: string, options: SendOptions): Promise<string>;
@@ -117,14 +120,19 @@ async function askTeammate(
 }
 
 /** A build outside Docker can read what the agent itself may not, so the author decides. */
-async function buildPdf({ builds, approvals }: TurnTools, live: LiveChat, access: Access, signal: AbortSignal) {
+async function buildPdf({ builds, approvals, policy }: TurnTools, live: LiveChat, access: Access, signal: AbortSignal) {
   const engine = await findEngine();
   if (!engine) throw new UserError(NO_LATEX);
   const request = { title: "Build the PDF", detail: NATIVE_BUILD, always: "PDF builds" };
   if (engine.id !== "docker" && access !== "full" && !(await approvals.ask(live, request, signal)))
     throw new UserError("The author did not allow this build.");
+  // Last, because the venue can change while the author decides.
+  if (!(await policy.confirm(live.projectId, signal))) throw new UserError(NOT_CONFIRMED);
   return builds.startNext(live.projectId, { engine, signal });
 }
+
+/** The explorer writes notes, and the other roles only read unless the author lets them edit. */
+const canWritePaper = (role: Role) => role.kind !== "explorer" && accessOf(role) !== "read";
 
 /** A follow-up question goes to the reviewer who read that copy of the paper. */
 function reviewFolder(chats: Chats, { projectId, roleId, chat }: LiveChat, isFresh: boolean) {
@@ -196,8 +204,7 @@ export async function runTurn(tools: TurnTools, live: LiveChat, text: string, op
     transcript.addCard(extra);
     chats.projectChanged(projectId);
   };
-  const base: Omit<Turn, "cwd" | "prompt" | "resume"> = {
-    system: systemPrompt(role, chats.settings(), project),
+  const base: Omit<Turn, "system" | "cwd" | "prompt" | "resume"> = {
     model: role.model,
     effort: role.effort,
     access,
@@ -247,6 +254,14 @@ export async function runTurn(tools: TurnTools, live: LiveChat, text: string, op
 
   try {
     const harness = harnessFor(role, tools.harnesses);
+    if (canWritePaper(role) && !tools.policy.isConfirmed(projectId)) {
+      base.onActivity("Waiting until you confirm the AI guidelines");
+      if (!(await tools.policy.confirm(projectId, abort.signal)))
+        throw abort.signal.aborted ? new StoppedError() : new UserError(NOT_CONFIRMED);
+      base.onActivity("");
+    }
+    // The venue can change while the question waits.
+    const system = systemPrompt(role, chats.settings(), project);
     Object.assign(record, takeSnapshot(tools.history, projectId));
     writeGuides(store, project, chats.settings());
     const cwd = role.kind === "reviewer" ? reviewFolder(chats, live, Boolean(options.fresh)) : store.dir(projectId);
@@ -256,14 +271,14 @@ export async function runTurn(tools: TurnTools, live: LiveChat, text: string, op
       const resume = last?.session
         ? { session: last.session, branch: Boolean(last.shared), cursor: last.cursor }
         : undefined;
-      await harness.run({ ...base, cwd, prompt: buildPrompt(parts, last, missed), resume });
+      await harness.run({ ...base, system, cwd, prompt: buildPrompt(parts, last, missed), resume });
     } catch (error) {
       const canRestart =
         error instanceof HarnessError && error.lostSession && last && !transcript.reply && !abort.signal.aborted;
       if (!canRestart) throw error;
       delete record.session;
       seen = project.log.at(-1)?.seq ?? 0;
-      await harness.run({ ...base, cwd, prompt: buildPrompt(parts, undefined, earlier) });
+      await harness.run({ ...base, system, cwd, prompt: buildPrompt(parts, undefined, earlier) });
     }
     if (abort.signal.aborted) throw new StoppedError();
     record.seen = seen;

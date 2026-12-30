@@ -14,17 +14,16 @@ import { test } from "node:test";
 import { BUILD_LOG, BUILT_PDF } from "../../model.ts";
 import { Builds } from "../../server/paper/builds.ts";
 import { commandFor, findEngine, findMain, problemsIn } from "../../server/paper/latex.ts";
-import { Store } from "../../server/paper/store.ts";
 import { Room } from "../../server/room/room.ts";
 import { defaultTeam } from "../../server/team/team.ts";
-import { Fake, tempHome, useTool } from "../helpers.ts";
+import { ConfirmedStore, Fake, tempHome, useTool } from "../helpers.ts";
 
 const FAKE = join(import.meta.dirname, "../fakes/latexmk.ts");
 process.env.RPP_LATEX_PATH = FAKE;
 
 const MAIN = "\\documentclass{article}\n\\title{Birds}\n\\begin{document}\nText\n\\end{document}\n";
 function paper(files: Record<string, string> = { "main.tex": MAIN }, timeLimit?: number) {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const { id } = store.create("Birds", "neurips");
   const events: string[] = [];
   const builds = new Builds(store, (p) => events.push(p), timeLimit);
@@ -282,7 +281,7 @@ test("a build folder that links elsewhere gets nothing", async () => {
 });
 
 function room() {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const { id } = store.create("Birds", "neurips");
   writeFileSync(join(store.dir(id), "paper/main.tex"), MAIN);
   const claude = new Fake("claude");

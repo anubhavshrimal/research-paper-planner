@@ -1,9 +1,11 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Access, HarnessId, HarnessStatus } from "../model.ts";
+import type { Access, HarnessId, HarnessStatus, Project } from "../model.ts";
 import { ACCESS_LEVELS } from "../model.ts";
+import { VENUES } from "../questionnaire.ts";
 import type { Harness, Turn } from "../server/harness/types.ts";
+import { Store } from "../server/paper/store.ts";
 import type { Room } from "../server/room/room.ts";
 import { runTool } from "../server/team/tools.ts";
 
@@ -17,6 +19,21 @@ export function tempHome() {
   const folder = mkdtempSync(join(tmpdir(), "rpp-test-"));
   folders.push(folder);
   return folder;
+}
+
+/** Papers whose author has confirmed the AI guidelines of every venue, so that a test does not have to. */
+export class ConfirmedStore extends Store {
+  private confirm(project: Project) {
+    project.aiPolicy = Object.fromEntries(Object.keys(VENUES).map((venue) => [venue, "2026-01-01"]));
+    this.save(project);
+    return project;
+  }
+  override create(title: string, venue: string) {
+    return this.confirm(super.create(title, venue));
+  }
+  override addExample() {
+    return this.confirm(super.addExample());
+  }
 }
 
 export class Fake implements Harness {

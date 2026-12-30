@@ -3,10 +3,9 @@ import { mkdirSync, readdirSync, readFileSync, realpathSync, symlinkSync, writeF
 import { join } from "node:path";
 import { test } from "node:test";
 import { copyPaper } from "../../server/paper/copy.ts";
-import { Store } from "../../server/paper/store.ts";
 import { Room } from "../../server/room/room.ts";
 import { defaultTeam } from "../../server/team/team.ts";
-import { Fake, tempHome } from "../helpers.ts";
+import { ConfirmedStore, Fake, tempHome } from "../helpers.ts";
 
 function folderWith(files: Record<string, string>) {
   const root = tempHome();
@@ -69,7 +68,7 @@ test("a paper folder that is itself a link is copied, not linked", () => {
 });
 
 test("a reviewer gets no built PDF, outline or way out, but does get other PDFs", async () => {
-  const store = new Store(tempHome());
+  const store = new ConfirmedStore(tempHome());
   const claude = new Fake("claude");
   const settings = { team: defaultTeam(["claude"]), rules: { every: {}, venues: {} }, favourites: [] };
   const room = new Room(store, [claude], () => settings);

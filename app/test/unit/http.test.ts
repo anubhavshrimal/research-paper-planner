@@ -5,12 +5,11 @@ import { join } from "node:path";
 import { after, before, test } from "node:test";
 import type { BuildState, RewindPreview, RuleChange, Settings, SettingsChange } from "../../model.ts";
 import { createApp } from "../../server/http/app.ts";
-import { Store } from "../../server/paper/store.ts";
-import { Fake, tempHome } from "../helpers.ts";
+import { ConfirmedStore, Fake, tempHome } from "../helpers.ts";
 
 process.env.RPP_LATEX_PATH = join(import.meta.dirname, "../fakes/latexmk.ts");
 const claude = new Fake("claude");
-const app = createApp({ store: new Store(tempHome()), harnesses: [claude, new Fake("codex")] });
+const app = createApp({ store: new ConfirmedStore(tempHome()), harnesses: [claude, new Fake("codex")] });
 let port = 0;
 before(async () => {
   port = await app.listen(0);
@@ -232,7 +231,7 @@ test("a message sent twice runs once, and one that the page took back is refused
   assert.deepEqual(await ask("two"), { received: [] });
   while (app.room.chats.busy()) await new Promise((r) => setTimeout(r, 5));
   assert.equal(claude.turns.length, before + 1);
-  assert.deepEqual(new Store(app.store.home).submissions(p.id), { received: ["one"], withdrawn: ["two"] });
+  assert.deepEqual(new ConfirmedStore(app.store.home).submissions(p.id), { received: ["one"], withdrawn: ["two"] });
 });
 
 test("a crash right after a message was noted loses nothing", async () => {
@@ -243,7 +242,7 @@ test("a crash right after a message was noted loses nothing", async () => {
   const onDisk: string[] = [];
   app.store.noteSubmission = (...args) => {
     note.apply(app.store, args);
-    const { queue, messages } = new Store(app.store.home).readChat(p.id, top, "moderator");
+    const { queue, messages } = new ConfirmedStore(app.store.home).readChat(p.id, top, "moderator");
     onDisk.push([...queue, ...messages].map((m) => m.text).join());
   };
   let finish = (_: string) => {};
